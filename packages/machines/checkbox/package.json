@@ -1,6 +1,6 @@
 {
   "name": "@code-id-labs/checkbox",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "private": true,
   "description": "Checkbox state machine for code-ui",
   "files": [
