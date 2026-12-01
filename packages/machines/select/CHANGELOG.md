@@ -1,5 +1,15 @@
 # @code-id-labs/select
 
+## 0.0.6
+
+### Patch Changes
+
+- Updated dependencies [ff19b1b]
+  - @code-id-labs/utils@0.0.3
+  - @code-id-labs/core@0.1.2
+  - @code-id-labs/form@0.0.6
+  - @code-id-labs/popover@0.0.6
+
 ## 0.0.5
 
 ### Patch Changes

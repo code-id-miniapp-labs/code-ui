@@ -1,6 +1,6 @@
 {
   "name": "@code-id-labs/modal",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "private": true,
   "description": "Modal state machine for code-ui",
   "files": [
