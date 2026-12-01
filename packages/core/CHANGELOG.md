@@ -1,5 +1,12 @@
 # @code-id-labs/core
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [ff19b1b]
+  - @code-id-labs/utils@0.0.3
+
 ## 0.1.1
 
 ### Patch Changes

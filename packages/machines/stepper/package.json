@@ -1,6 +1,6 @@
 {
   "name": "@code-id-labs/stepper",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "private": true,
   "description": "Stepper state machine for code-ui",
   "files": [

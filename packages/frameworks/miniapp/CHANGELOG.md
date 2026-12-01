@@ -1,5 +1,13 @@
 # @code-id-labs/miniapp
 
+## 0.0.8
+
+### Patch Changes
+
+- Updated dependencies [ff19b1b]
+  - @code-id-labs/utils@0.0.3
+  - @code-id-labs/core@0.1.2
+
 ## 0.0.7
 
 ### Patch Changes

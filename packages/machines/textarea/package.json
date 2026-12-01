@@ -1,6 +1,6 @@
 {
   "name": "@code-id-labs/textarea",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "private": true,
   "description": "Textarea state machine for code-ui",
   "files": [
