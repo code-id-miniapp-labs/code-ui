@@ -1,5 +1,14 @@
 # @code-id-labs/textarea
 
+## 0.0.6
+
+### Patch Changes
+
+- Updated dependencies [02d0828]
+  - @code-id-labs/utils@0.0.2
+  - @code-id-labs/core@0.1.1
+  - @code-id-labs/form@0.0.5
+
 ## 0.0.5
 
 ### Patch Changes
