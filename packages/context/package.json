@@ -1,6 +1,6 @@
 {
   "name": "@code-id-labs/context",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "description": "Dependency injection and event bus context primitives for MiniApp native components",
   "files": [
