@@ -555,9 +555,6 @@ importers:
       '@code-id-labs/core':
         specifier: workspace:*
         version: link:../../core
-      '@code-id-labs/form':
-        specifier: workspace:*
-        version: link:../form
       '@code-id-labs/utils':
         specifier: workspace:*
         version: link:../../utils
