@@ -1,6 +1,6 @@
 {
   "name": "@code-id-labs/accordion",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "private": true,
   "description": "Accordion state machine for code-ui",
   "files": [

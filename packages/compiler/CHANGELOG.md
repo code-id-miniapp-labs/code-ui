@@ -1,5 +1,12 @@
 # @code-id-labs/compiler
 
+## 0.2.0
+
+### Minor Changes
+
+- 1fec551: feat(calendar): add standalone `<c-calendar>` component with single, multiple, and range selection, booking metadata, localization, 5-slide circular swiper, and native `<picker-view>` mode
+- 45f4ee1: feat(date-picker): add `<c-date-picker>` component with sheet, popover, and native wheel modes, form integration, presence-gated `<root-portal>` mounting (`withPresence`), overlay dark-mode fixes, and 60fps calendar range selection optimizations
+
 ## 0.1.0
 
 ### Minor Changes

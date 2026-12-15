@@ -1,5 +1,13 @@
 # @code-id-labs/form
 
+## 0.0.7
+
+### Patch Changes
+
+- Updated dependencies [1fec551]
+- Updated dependencies [45f4ee1]
+  - @code-id-labs/core@0.2.0
+
 ## 0.0.6
 
 ### Patch Changes
