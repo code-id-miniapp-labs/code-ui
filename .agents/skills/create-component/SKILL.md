@@ -81,16 +81,19 @@ Follow `agent/.skilss/fsm-machine-guide.md` for context/computed/state/ref owner
 4. Create `src/<name>.props.ts` with `default<Name>Props`.
    - Include ONLY behavioral/state prop defaults needed by the machine (`value`, `defaultValue`, `open`, `defaultOpen`, `disabled`, `readOnly`, `required`, `name`, `form`, `rules`, callbacks, or narrow geometry/SVG props such as `orientation` in `slider` or `color` SVG fill in `qr-code`). Register all visual, display, and native pass-through props directly in runtime `createProperties(default<Name>Props, { ... })`.
    - **No manual boolean slot flags**: Do NOT define manual slot visibility props such as `showHeader`, `showFooter`, `customIndicator`, `hasLeadingSlot`, `leading`, or `trailing` in machine props or component properties. Active slot presence is declared on the MiniApp component (`slots: { ... }`) and populated automatically at compile time by `@code-ui/compiler` / `@code-ui/plugin-vite`.
-5. Create `src/<name>.dom.ts` using the shared ID generator from `@code-ui/context`:
+5. Create `src/<name>.dom.ts` using `partId` from `@code-id-labs/core` _(note: all workspace packages use the `@code-id-labs/*` scope)_:
    ```ts
-   import { createIds, type Scope } from "@code-ui/context";
+   import { partId, type Scope } from "@code-id-labs/core";
 
    export const dom = {
-     ...createIds("sl", ["root", "track", "thumb"]), // use 2-3 char prefix
+     getRootId: (scope: Scope) => partId(scope, "sl", "root", "r"),
+     getTrackId: (scope: Scope) => partId(scope, "sl", "track", "t"),
+     getThumbId: (scope: Scope) => partId(scope, "sl", "thumb", "h"),
    };
    ```
-   - Only emit IDs on parts that strictly require them (e.g. root for relations, inputs for labels/focus).
+   - Only emit IDs on parts that strictly require them (e.g. root for relations, triggers/inputs for labels/focus).
    - Skip IDs on decorative parts (icons, indicators, separators).
+   - Never import a nonexistent `createIds` helper from `@code-ui/context`.
 6. Create `src/<name>.machine.ts` using `createMachine<<Name>Schema>({ ... })`.
    - **Context Signals**: Only declare `propBindable` for props that machine transitions or guards read or mutate. Do NOT create mirror signals for pass-through or visual/theme props (`variant`, `color`, `size`, `block`, `highlight`, `label`, `icon`, `description`, `ui`).
 7. Create `src/<name>.connect.ts` exporting `connect<Name>(service): <Name>Api`:
@@ -277,6 +280,12 @@ Whenever the component exposes ANY `<slot />` or `<slot name="..." />`:
     ```
 - **Internal Slot Forwarding**: When a container component forwards caller slots into an inner `<c-*>` child component (e.g. `<c-tabs-item><slot name="leading-{{item.value}}" slot="leading" /></c-tabs-item>`), consumer apps running `@code-ui/plugin-vite` / `@code-ui/compiler` compile `<c-*>` slot usage into `slots` metadata (`slots && slots[...]`), while `@code-ui/components` keeps `virtual:cui/theme/*` external during library builds (`cui:external-virtual`) so consumers resolve themes from their `cui.config.ts`.
 - **Compound Loops**: Never hardcode generic `<view>` in data loops. Containers (`c-tabs`, `c-stepper`, `c-accordion`, `c-checkbox-group`, `c-radio-group`) MUST delegate item rendering to their child item component (`c-<name>-item`) in both declarative (`<slot />`) and data-driven (`wx:for="{{items}}"`) modes.
+- **Glass-Easel / Skyline WXML & Reactivity Rules**:
+  - **No inline `<wxs>`**: Never embed inline `<wxs>` blocks inside component `.wxml` files — `weapp-vite`'s HTML minifier corrupts `<`/`>` comparisons inside inline `<wxs>`. Use external `.wxs` files (for touch/drag gestures only, like `drawer`/`slider`/`swipe-cell`) or pure WXML expressions.
+  - **Avoid `<` in WXML attribute expressions**: Prefer `>` comparisons (`a > b` instead of `b < a`) so HTML minifiers never misparse `<` as a tag start.
+  - **Primitive leaf paths for `wx:for` selection state**: `diffSnapshot` emits nested sub-paths (`a.b.start`, `a.map.x`). Glass-Easel updates sub-properties in place and does **not** re-evaluate WXML bindings that read the parent object (`a.b`) or dynamic bracket lookups (`a.map[item.id]`). Expose **primitive leaf paths** (e.g. `selStart`, `selEnd`, `selKey`) on the snapshot so `wx:for` arrays remain untouched (`Object.is` equal, O(1) `setData`) while cells re-render immediately.
+  - **No HTML entities in `<text>`**: Never write `&amp;`, `&lt;`, etc. inside WeChat `<text>` (WeChat renders them literally unless `decode` is set). Write `&` directly.
+- **Keep Component Scope Lean**: Do not bake opinionated sub-features (such as built-in `presets`) into generic inputs when slots (`headerExtra`, `footer`) + `value` / `setValue()` let consumers compose them cleanly.
 
 ### 5.4 Create `packages/components/src/runtime/<name>/index.ts`
 
@@ -495,6 +504,17 @@ Whenever the component exposes ANY `<slot />` or `<slot name="..." />`:
   );
   ```
 
+- **`computed` & `classes()` Performance Hygiene**:
+  - Do **not** read `this.data.<machineKey>` inside `classes()` if no theme variant depends on machine state (otherwise every machine interaction recomputes every theme slot).
+  - Do **not** derive child overlay `ui` props (such as `popoverUi`) from `this.data.classes` when `classes` changes on `open` — that forces the child overlay component to re-render on frame 0 of the open/close animation.
+  - When a machine updates frequently without changing theme inputs, cache `classes()` per instance keyed by the variant inputs + `ui` + `className`.
+
+### 5.4.1 Overlay & `<root-portal>` Rules (`drawer`, `modal`, `popover`, `date-picker`, `select`, etc.)
+
+- **Always use `withPresence()`**: Wire `withPresence({ key: "presence" })` from `@code-id-labs/miniapp/behaviors/presence` into `createMachineBehavior({ plugins: [...] })`, emit `onExitComplete` / `bind:exitcomplete` on `ANIMATION_END`, and gate `<root-portal>` with `wx:if="{{presence.mounted}}"`. Never keep `<root-portal>` mounted in the DOM while closed.
+- **Always apply `themeMode` & `themeCssVars` inside `<root-portal>` even when `portal === false`**: `@media (prefers-color-scheme: dark)` targets `<root-portal>` regardless of `enable="{{portal}}"`. Wrap portal contents in `<view class="{{portal ? 'tw-root ' + themeMode : themeMode}}" style="{{themeCssVars}}">` (using `createAppThemeBehavior()` from `@code-id-labs/miniapp/behaviors/theme`) so light mode never inherits a dark background or loses runtime theme CSS variables.
+- **GPU-composited animations**: Match `<c-drawer>` timing (`300ms cubic-bezier(0.32, 0.72, 0, 1)`) with explicit `@keyframes` (`both` / `forwards`) + `will-change: transform; backface-visibility: hidden`. Avoid `transition-colors` on large `wx:for` cell grids and avoid heavy `shadow-2xl` on sliding sheets (use `shadow-lg`).
+
 ### 5.5 Register the Component Across the Library
 
 - `packages/compiler/src/index.ts`: add `"<name>": [...]` (camelCase slot names) to `COMPONENT_SLOTS_MANIFEST` if the component has slots.
@@ -526,3 +546,18 @@ pnpm size:check
 # 5. Lint touched packages (forbids non-null assertions and inline type imports)
 npx oxlint packages/<name>/src packages/components/src packages/compiler/src
 ```
+
+---
+
+## Step 7: Documentation & Testing Gotchas
+
+### Documentation (`docs/content/4.components/<category>/<name>.md`)
+Match the style and depth of `docs/content/4.components/1.element/calendar.md` and `docs/content/4.components/2.form/select.md`:
+- Crisp, direct developer prose — no marketing filler or repetitive summaries.
+- `::code-group` blocks with both `index.wxml` (`camelCase` props on `<c-*>`) and `index.ts` for each major mode/feature.
+- Complete **API** section: one row per prop (never compress unrelated props into slash-grouped rows like `title / header`), `Types` interfaces, `Slots`, `Events` (exact detail payloads), `Exposed API` (`this.selectComponent("#id")` members), and a `Theme` section with the real `cui.config.ts` `defineConfig({ components: { <camelName>: { slots, defaultVariants } } })` block.
+
+### Testing & Runtime API Gotchas
+- **Async machine sends**: `MiniappMachine.send()` drains via `queueMicrotask`. Always `await flush()` before asserting `connect<Name>(machine.service)`.
+- **`connectToComponent` option name**: Uses `{ omitKeys: [...] }` (not `omitDataKeys`; `omitDataKeys` is the option on `createMachineBehavior`).
+- **Component refs in pages/demos**: `this.selectComponent("#id")` returns the exported API directly (e.g. `form.reset()`, `picker.setValue(...)`), whereas `useComponentRef` returns `{ api }` (not `.current`).

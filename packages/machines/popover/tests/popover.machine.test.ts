@@ -305,4 +305,58 @@ describe("popoverMachine (@code-id-labs/popover)", () => {
 
     machine.stop();
   });
+
+  it("flips tall popovers (e.g. calendar) to top when spaceBelow is less than maxHeight even if >= 160px", () => {
+    const pos = computeFloatingPosition({
+      anchorRect: {
+        left: 16,
+        top: 380,
+        right: 359,
+        bottom: 416,
+        width: 343,
+        height: 36,
+      },
+      viewport: { width: 375, height: 667, safeTop: 0, safeBottom: 0 },
+      portal: false,
+      side: "bottom",
+      align: "start",
+      sideOffset: 4,
+      alignOffset: 0,
+      collisionPadding: 8,
+      avoidCollisions: true,
+      matchTriggerWidth: false,
+      maxHeight: 420,
+    });
+
+    // spaceBelow = 239, spaceAbove = 368 -> flips to top instead of clipping at 239px
+    expect(pos.resolvedSide).toBe("top");
+    expect(pos.maxHeight).toBe(368);
+  });
+
+  it("does not clip non-portal bottom popovers to viewport spaceBelow when staying on bottom", () => {
+    const pos = computeFloatingPosition({
+      anchorRect: {
+        left: 16,
+        top: 300,
+        right: 359,
+        bottom: 336,
+        width: 343,
+        height: 36,
+      },
+      viewport: { width: 375, height: 667, safeTop: 0, safeBottom: 0 },
+      portal: false,
+      side: "bottom",
+      align: "start",
+      sideOffset: 4,
+      alignOffset: 0,
+      collisionPadding: 8,
+      avoidCollisions: true,
+      matchTriggerWidth: false,
+      maxHeight: 420,
+    });
+
+    // spaceBelow = 319 >= spaceAbove = 288 -> stays bottom and preserves safeMaxHeight
+    expect(pos.resolvedSide).toBe("bottom");
+    expect(pos.maxHeight).toBe(420);
+  });
 });

@@ -45,6 +45,7 @@
     "@code-id-labs/calendar": "workspace:*",
     "@code-id-labs/checkbox": "workspace:*",
     "@code-id-labs/checkbox-group": "workspace:*",
+    "@code-id-labs/date-picker": "workspace:*",
     "@code-id-labs/input": "workspace:*",
     "@code-id-labs/pin-input": "workspace:*",
     "@code-id-labs/qr-code": "workspace:*",

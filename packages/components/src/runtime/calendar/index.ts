@@ -14,6 +14,7 @@ import {
   getDecadeStart,
   pad2,
   resolveCalendarLabels,
+  resolveCellSelectionState,
   type CalendarColor,
   type CalendarDateMeta,
   type CalendarFormatterInput,
@@ -21,6 +22,7 @@ import {
   type CalendarMonthSlide,
   type CalendarRangePhase,
   type CalendarRangeValue,
+  type CalendarSelectionMode,
   type CalendarSize,
   type CalendarVariant,
 } from "@code-id-labs/calendar";
@@ -29,6 +31,10 @@ import { resolveSlots } from "../../utils/ui";
 import { tv } from "../../utils/variants";
 
 const calendarTheme = tv(themeConfig);
+
+const EMPTY_CELL_META: Record<string, never> = {};
+const EMPTY_LIST: readonly never[] = [];
+const EMPTY_RANGE_DISPLAY = { startText: "", endText: "" };
 
 const ROW_HEIGHT_BY_SIZE: Record<CalendarSize, number> = {
   xs: 36,
@@ -292,6 +298,7 @@ Component(
       },
 
       resolvedGridHeight(): number {
+        if (this.data.navigation !== "swiper") return 0;
         const explicit = Number(this.data.gridHeight);
         if (Number.isFinite(explicit) && explicit > 0) return explicit;
         const size = this.data.resolvedSize as CalendarSize;
@@ -311,14 +318,22 @@ Component(
       },
 
       slideTitles(): string[] {
-        if (this.data.navigation !== "scroll") return [];
+        if (this.data.navigation !== "scroll") {
+          return EMPTY_LIST as unknown as string[];
+        }
         const rawSlides = (this.data.calendar?.slides ??
-          []) as CalendarMonthSlide[];
-        if (rawSlides.length === 0) return [];
+          EMPTY_LIST) as CalendarMonthSlide[];
+        if (rawSlides.length === 0) {
+          return EMPTY_LIST as unknown as string[];
+        }
         const names = this.data.resolvedMonthNames as string[];
         const fmt = this.data.resolvedLabels.headingFormat;
         return rawSlides.map((slide) =>
-          formatCalendarHeading(names[slide.month - 1] ?? pad2(slide.month), slide.year, fmt),
+          formatCalendarHeading(
+            names[slide.month - 1] ?? pad2(slide.month),
+            slide.year,
+            fmt,
+          ),
         );
       },
 
@@ -349,7 +364,7 @@ Component(
         const todayIso = this.data.calendar?.todayIso ?? "";
 
         if (!datesMap && !formatter && (!showToday || !todayText || !todayIso)) {
-          return {};
+          return EMPTY_CELL_META;
         }
 
         const out: Record<
@@ -406,8 +421,10 @@ Component(
         };
 
         if (formatter) {
-          const rawSlides = (this.data.calendar?.slides ??
-            []) as CalendarMonthSlide[];
+          const api = this.data.calendar;
+          const rawSlides = (api?.slides ?? EMPTY_LIST) as CalendarMonthSlide[];
+          const currentVal = api?.value ?? null;
+          const selMode = (this.data.selectionMode || "single") as CalendarSelectionMode;
           for (let s = 0; s < rawSlides.length; s++) {
             const days = rawSlides[s]?.days ?? [];
             for (let i = 0; i < days.length; i++) {
@@ -419,7 +436,11 @@ Component(
                 year: Number(cell.iso.slice(0, 4)),
                 month: Number(cell.iso.slice(5, 7)),
                 day: cell.day,
-                selState: cell.selState,
+                selState: resolveCellSelectionState(
+                  cell.iso,
+                  currentVal,
+                  selMode,
+                ),
                 today: Boolean(cell.today),
                 outside: Boolean(cell.outside),
                 disabled: Boolean(cell.disabled),
@@ -449,7 +470,8 @@ Component(
 
       resolvedMonthItems() {
         const api = this.data.calendar;
-        const items = api?.monthItems ?? [];
+        const items = api?.monthItems;
+        if (!items || items.length === 0) return EMPTY_LIST;
         const shortNames = this.data.resolvedShortMonthNames as string[];
         return items.map((item: any) => ({
           month: item.month,
@@ -462,6 +484,9 @@ Component(
       },
 
       nativeRangeDisplay(): { startText: string; endText: string } {
+        if (this.data.mode !== "native" || this.data.selectionMode !== "range") {
+          return EMPTY_RANGE_DISPLAY;
+        }
         const val = this.data.calendar?.value;
         const range =
           val && typeof val === "object" && !Array.isArray(val)
@@ -475,9 +500,10 @@ Component(
       },
 
       resolvedPickerColumns() {
+        if (this.data.mode !== "native") return EMPTY_LIST;
         const api = this.data.calendar;
-        const cols = api?.pickerColumns ?? [];
-        if (cols.length === 0) return [];
+        const cols = api?.pickerColumns;
+        if (!cols || cols.length === 0) return EMPTY_LIST;
         const shortNames = this.data.resolvedShortMonthNames as string[];
         const granularity = this.data.granularity ?? "day";
         return cols.map((col: any[], colIdx: number) => {
@@ -493,17 +519,20 @@ Component(
       },
 
       pickerViewHeight(): number {
+        if (this.data.mode !== "native") return 0;
         const h = Number(this.data.itemHeight);
         return Math.max(120, (Number.isFinite(h) && h > 0 ? h : 44) * 5);
       },
 
       pickerMaskStyle(): string {
+        if (this.data.mode !== "native") return "";
         const stop =
           this.data.themeMode === "dark" ? "24, 24, 27" : "255, 255, 255";
         return `background-image: linear-gradient(180deg, rgba(${stop}, 0.94), rgba(${stop}, 0.45)), linear-gradient(0deg, rgba(${stop}, 0.94), rgba(${stop}, 0.45));`;
       },
 
       pickerIndicatorStyle(): string {
+        if (this.data.mode !== "native") return "";
         const h = Number(this.data.itemHeight);
         const height = Number.isFinite(h) && h > 0 ? h : 44;
         const borderColor =
@@ -514,12 +543,11 @@ Component(
       },
 
       classes() {
-        const api = this.data.calendar;
         const themeFns = calendarTheme({
           color: (this.data.color || "primary") as CalendarColor,
           variant: (this.data.variant || "solid") as CalendarVariant,
           size: this.data.resolvedSize,
-          disabled: Boolean(api?.disabled ?? this.data.disabled),
+          disabled: Boolean(this.data.disabled),
           subtext: Boolean(this.data.hasSubtext),
         });
         return resolveSlots(themeFns, this.data.ui, this.data.className);

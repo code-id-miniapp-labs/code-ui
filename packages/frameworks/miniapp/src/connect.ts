@@ -19,29 +19,40 @@ export interface ConnectOptions {
   omitKeys?: ReadonlyArray<string> | undefined;
 }
 
+const hasOwn = Object.prototype.hasOwnProperty;
+
 /**
  * Remove function values and non-WXML helper subtrees (`hiddenInputProps`)
  * before diffing/setData. Connect snapshots expose methods and web/a11y helpers
  * for `__codeUiApi`, but WeChat WXML never renders them.
- * Avoids `delete` to preserve object hidden classes on the hot path.
+ * Avoids `delete` to preserve object hidden classes on the hot path and skips
+ * recursively re-walking top-level fields whose reference matches the previous
+ * raw snapshot.
  */
 function toSerializableSnapshot<T>(
   value: T,
   seen?: WeakSet<object>,
   omitKeySet?: ReadonlySet<string>,
+  prevRaw?: Record<string, any>,
+  prevSerialized?: Record<string, any>,
 ): T {
   if (Array.isArray(value)) {
     const visited = seen ?? new WeakSet<object>();
     if (visited.has(value)) return value;
     visited.add(value);
 
-    let changed = false;
-    const next = value.map((item) => {
+    let copy: unknown[] | null = null;
+    for (let i = 0; i < value.length; i++) {
+      const item = value[i];
       const cleaned = toSerializableSnapshot(item, visited);
-      if (cleaned !== item) changed = true;
-      return cleaned;
-    });
-    return (changed ? next : value) as T;
+      if (cleaned !== item && copy === null) {
+        copy = value.slice(0, i);
+      }
+      if (copy !== null) {
+        copy.push(cleaned);
+      }
+    }
+    return (copy ?? value) as T;
   }
 
   if (!isPlainObject(value)) {
@@ -79,7 +90,13 @@ function toSerializableSnapshot<T>(
       continue;
     }
 
-    const cleaned = toSerializableSnapshot(item, visited);
+    const cleaned =
+      prevRaw &&
+      prevSerialized &&
+      Object.is(prevRaw[k], item) &&
+      hasOwn.call(prevSerialized, k)
+        ? prevSerialized[k]
+        : toSerializableSnapshot(item, visited);
     if (cleaned !== item && !copy) {
       copy = {};
       for (let j = 0; j < i; j++) {
@@ -109,6 +126,7 @@ export function connectToPage<
       : undefined;
   let isMounted = false;
   let disposed = false;
+  let prevRawSnapshot: Record<string, any> | undefined;
   let prevSnapshot: Record<string, any> | undefined;
   let pendingDelta: Record<string, any> = {};
   let isBatchScheduled = false;
@@ -135,8 +153,15 @@ export function connectToPage<
     (instance as any).__codeUiApi = snapshot;
     (instance as any).__codeUiOnSnapshot?.(snapshot);
 
-    const dataSnapshot = toSerializableSnapshot(snapshot, undefined, omitKeySet);
+    const dataSnapshot = toSerializableSnapshot(
+      snapshot,
+      undefined,
+      omitKeySet,
+      prevRawSnapshot,
+      prevSnapshot,
+    );
     const delta = diffSnapshot(prevSnapshot, dataSnapshot, key);
+    prevRawSnapshot = snapshot;
     prevSnapshot = dataSnapshot;
 
     if (!delta) {
@@ -162,6 +187,28 @@ export function connectToPage<
     }
   };
 
+  (instance as any).__cuiQueueSetData = (
+    patch: Record<string, any>,
+  ): boolean => {
+    if (disposed) return false;
+    if (!isMounted) {
+      if (
+        typeof (instance as any).__cuiBufferMountData === "function" &&
+        (instance as any).__cuiBufferMountData(patch)
+      ) {
+        return true;
+      }
+      return false;
+    }
+    Object.assign(pendingDelta, patch);
+    if (!isBatchScheduled) {
+      isBatchScheduled = true;
+      (instance as any).__cuiPendingFlush = true;
+      queueMicrotask(flushSetData);
+    }
+    return true;
+  };
+
   const dispose = effect(update);
 
   return () => {
@@ -169,9 +216,11 @@ export function connectToPage<
     disposed = true;
     dispose();
     pendingDelta = {};
+    prevRawSnapshot = undefined;
     prevSnapshot = undefined;
     isBatchScheduled = false;
     (instance as any).__cuiPendingFlush = false;
+    (instance as any).__cuiQueueSetData = undefined;
   };
 }
 

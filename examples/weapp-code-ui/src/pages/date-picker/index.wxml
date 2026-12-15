@@ -1,0 +1,194 @@
+<view class="min-h-screen bg-muted text-default pb-12">
+  <demo-header title="Date Picker" badge="Form" subtitle="Form-integrated date picker leveraging c-calendar with bottom sheet, popover dropdown, native wheel & ranges." />
+
+  <view class="px-4 flex flex-col gap-4">
+    <!-- 1. Basic Bottom Sheet -->
+    <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
+      <view>
+        <text class="block text-sm font-semibold text-highlighted">Bottom Sheet & Variants</text>
+        <text class="block text-xs text-muted mt-0.5">
+          Single date with token formatting (DD MMM YYYY) & clearable trigger. Value: {{ basicDate || 'None' }}
+        </text>
+      </view>
+      <c-date-picker
+        title="Select Date"
+        placeholder="Pick a date"
+        displayFormat="DD MMM YYYY"
+        clearable="{{true}}"
+        today="{{today}}"
+        value="{{basicDate}}"
+        bind:change="onBasicChange"
+      />
+      <view class="grid grid-cols-2 gap-2">
+        <c-date-picker
+          variant="soft"
+          size="sm"
+          placeholder="Soft sm"
+          value="{{basicDate}}"
+          bind:change="onBasicChange"
+        />
+        <c-date-picker
+          variant="subtle"
+          size="sm"
+          color="secondary"
+          placeholder="Subtle secondary"
+          value="{{basicDate}}"
+          bind:change="onBasicChange"
+        />
+      </view>
+    </view>
+
+    <!-- 2. Date Range with Scrollable Feed & Confirm -->
+    <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
+      <view>
+        <text class="block text-sm font-semibold text-highlighted">Date Range (Scroll + Confirm)</text>
+        <text class="block text-xs text-muted mt-0.5">
+          Min 2 days · max 10 days · stages changes until Confirm
+        </text>
+      </view>
+      <c-date-picker
+        selectionMode="range"
+        navigation="scroll"
+        numberOfMonths="{{4}}"
+        title="Travel Dates"
+        placeholder="Check-in – Check-out"
+        displayFormat="DD MMM"
+        confirmable="{{true}}"
+        clearable="{{true}}"
+        today="{{today}}"
+        minDate="{{today}}"
+        minRange="{{2}}"
+        maxRange="{{10}}"
+        allowSameDay="{{false}}"
+        rangeStartLabel="In"
+        rangeEndLabel="Out"
+        value="{{rangeValue}}"
+        bind:confirm="onRangeConfirm"
+        bind:rangeerror="onRangeError"
+      />
+    </view>
+
+    <!-- 3. Native Wheel Mode (Day & Month Granularity) -->
+    <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
+      <view>
+        <text class="block text-sm font-semibold text-highlighted">Native Wheel Mode (picker-view)</text>
+        <text class="block text-xs text-muted mt-0.5">
+          Powered by c-calendar mode="native" with Cancel / Confirm header
+        </text>
+      </view>
+      <c-date-picker
+        mode="native"
+        title="Date of Birth"
+        placeholder="Select birthday"
+        minDate="1950-01-01"
+        maxDate="{{today}}"
+        today="{{today}}"
+        clearable="{{true}}"
+        value="{{nativeBirthday}}"
+        bind:confirm="onNativeBirthdayConfirm"
+      />
+      <c-date-picker
+        mode="native"
+        granularity="month"
+        title="Billing Month"
+        placeholder="YYYY-MM"
+        displayFormat="MMMM YYYY"
+        today="{{today}}"
+        value="{{nativeMonth}}"
+        bind:confirm="onNativeMonthConfirm"
+      />
+    </view>
+
+    <!-- 4. Popover Mode & Multiple Selection -->
+    <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
+      <view>
+        <text class="block text-sm font-semibold text-highlighted">Popover Dropdown & Multiple Dates</text>
+        <text class="block text-xs text-muted mt-0.5">
+          Anchored c-popover dropdown & multi-date overflow display (+N)
+        </text>
+      </view>
+      <c-date-picker
+        mode="popover"
+        placeholder="Meeting date (popover)"
+        displayFormat="MMM D, YYYY"
+        clearable="{{true}}"
+        today="{{today}}"
+        value="{{popoverDate}}"
+        bind:change="onPopoverChange"
+      />
+      <c-date-picker
+        selectionMode="multiple"
+        title="Event Dates"
+        placeholder="Select multiple dates"
+        confirmable="{{true}}"
+        clearable="{{true}}"
+        maxDisplayDates="{{2}}"
+        today="{{today}}"
+        color="secondary"
+        calendarVariant="soft"
+        value="{{multipleDates}}"
+        bind:change="onMultipleChange"
+      />
+    </view>
+
+    <!-- 5. Custom Trigger Slot -->
+    <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
+      <view>
+        <text class="block text-sm font-semibold text-highlighted">Custom Trigger Slot</text>
+        <text class="block text-xs text-muted mt-0.5">
+          Replace the default input box with any custom card layout
+        </text>
+      </view>
+      <c-date-picker
+        selectionMode="range"
+        title="Select Stay Dates"
+        today="{{today}}"
+        minDate="{{today}}"
+        value="{{customStay}}"
+        bind:change="onCustomStayChange"
+      >
+        <view slot="trigger" class="rounded-xl border border-accented bg-elevated px-4 py-3 flex items-center justify-between">
+          <view>
+            <text class="block text-[11px] uppercase tracking-wide text-muted">Hotel Stay</text>
+            <text class="block text-sm font-semibold text-highlighted mt-0.5">
+              {{customStayLabel}}
+            </text>
+          </view>
+          <c-icon name="calendar" className="size-5 text-primary" />
+        </view>
+      </c-date-picker>
+    </view>
+
+    <!-- 6. Form Validation -->
+    <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
+      <view>
+        <text class="block text-sm font-semibold text-highlighted">Form Integration</text>
+        <text class="block text-xs text-muted mt-0.5">
+          Validates with c-form & c-form-field, inheriting size and error ring
+        </text>
+      </view>
+      <c-form id="dpForm">
+        <view class="flex flex-col gap-3">
+          <c-form-field name="departure" label="Departure Date" required="{{true}}">
+            <c-date-picker
+              name="departure"
+              title="Departure Date"
+              placeholder="Choose departure date"
+              minDate="{{today}}"
+              today="{{today}}"
+              clearable="{{true}}"
+              rules="{{formRules}}"
+            />
+          </c-form-field>
+          <view class="flex items-center gap-2">
+            <c-button size="sm" label="Submit" bind:tap="onSubmitForm" />
+            <c-button size="sm" variant="outline" color="neutral" label="Reset" bind:tap="onResetForm" />
+          </view>
+          <text wx:if="{{formSubmittedText}}" class="text-xs text-muted">
+            Submitted: {{formSubmittedText}}
+          </text>
+        </view>
+      </c-form>
+    </view>
+  </view>
+</view>

@@ -35,7 +35,7 @@ export default function popoverTheme(_options: ThemeOptions = {}) {
       open: {
         true: {
           backdrop: "pointer-events-auto",
-          content: "opacity-100 scale-100 pointer-events-auto",
+          content: "cui-popover-enter opacity-100 scale-100 pointer-events-auto",
         },
         false: {
           backdrop: "pointer-events-none",

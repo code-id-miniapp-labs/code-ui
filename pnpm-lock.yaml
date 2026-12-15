@@ -57,6 +57,9 @@ importers:
       '@code-id-labs/checkbox-group':
         specifier: workspace:*
         version: link:../../packages/machines/checkbox-group
+      '@code-id-labs/date-picker':
+        specifier: workspace:*
+        version: link:../../packages/machines/date-picker
       '@code-id-labs/file-upload':
         specifier: workspace:*
         version: link:../../packages/machines/file-upload
@@ -208,6 +211,9 @@ importers:
       '@code-id-labs/core':
         specifier: workspace:*
         version: link:../core
+      '@code-id-labs/date-picker':
+        specifier: workspace:*
+        version: link:../machines/date-picker
       '@code-id-labs/drawer':
         specifier: workspace:*
         version: link:../machines/drawer
@@ -614,6 +620,40 @@ importers:
       '@code-id-labs/form':
         specifier: workspace:*
         version: link:../form
+      '@code-id-labs/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@types/node':
+        specifier: ^26.2.0
+        version: 26.6.2
+      alien-signals:
+        specifier: ^3.2.1
+        version: 3.2.1
+      tsdown:
+        specifier: ^0.23.0
+        version: 0.23.0(@volar/typescript@2.4.28(typescript@5.9.3))(@vue/language-core@3.3.13)(oxc-resolver@11.24.2)(typescript@5.9.3)(vue-tsc@3.3.13(typescript@5.9.3))
+      typescript:
+        specifier: ^5.5.4
+        version: 5.9.3
+
+  packages/machines/date-picker:
+    dependencies:
+      '@code-id-labs/anatomy':
+        specifier: workspace:*
+        version: link:../../anatomy
+      '@code-id-labs/calendar':
+        specifier: workspace:*
+        version: link:../calendar
+      '@code-id-labs/core':
+        specifier: workspace:*
+        version: link:../../core
+      '@code-id-labs/form':
+        specifier: workspace:*
+        version: link:../form
+      '@code-id-labs/popover':
+        specifier: workspace:*
+        version: link:../popover
       '@code-id-labs/utils':
         specifier: workspace:*
         version: link:../../utils

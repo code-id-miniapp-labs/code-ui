@@ -38,6 +38,7 @@ describe("Calendar runtime, slots, and theme resolution", () => {
     expect(solidPrimary.root).toContain("rounded-xl");
     expect(solidPrimary.cellSelected).toContain("bg-primary");
     expect(solidPrimary.cellRangeMiddle).toContain("bg-primary_f15");
+    expect(solidPrimary.cellTrigger).not.toContain("transition-colors");
 
     const softNeutral = resolveSlots(
       calendarTheme({
@@ -77,6 +78,11 @@ describe("Calendar runtime, slots, and theme resolution", () => {
     expect(wxml).toContain('<scroll-view');
     expect(wxml).toContain('resolvedRangeStartTitle');
     expect(wxml).toContain('resolvedRangeEndTitle');
+    expect(wxml).not.toContain('<wxs');
+    expect(wxml).toContain('calendar.selStart');
+    expect(wxml).toContain('calendar.selEnd');
+    expect(wxml).toContain('calendar.selKey');
+    expect(wxml).toContain('calendar.selMap');
   });
 
   it("resolves custom week/month labels, Bahasa Indonesia Monday-first rotation, auto-derived short months, and headingFormat", () => {
@@ -243,6 +249,160 @@ describe("Calendar runtime, slots, and theme resolution", () => {
     expect(calls[0]?.bytes ?? Infinity).toBeLessThan(3072);
     expect(calls[0]?.payload["calendar.viewMonth"]).toBe(2);
     expect(calls[0]?.payload["calendar.slides"]).toBeUndefined();
+
+    dispose();
+    machine.stop();
+  });
+
+  it.each(["swiper", "scroll"] as const)(
+    "keeps calendar.slides untouched with tiny O(1) setData payloads on 21-day range selection (%s)",
+    async (navigation) => {
+      const calls: Array<{ bytes: number; payload: Record<string, any> }> = [];
+      const data: Record<string, any> = {};
+      const instance: any = {
+        data,
+        properties: data,
+        triggerEvent: vi.fn(),
+        setData(patch: Record<string, any>) {
+          Object.assign(data, patch);
+          calls.push({
+            bytes: Buffer.byteLength(JSON.stringify(patch), "utf8"),
+            payload: patch,
+          });
+        },
+      };
+
+      const machine = new MiniappMachine(calendarMachine, {
+        selectionMode: "range",
+        navigation,
+        numberOfMonths: 4,
+        defaultPlaceholder: "2026-12-01",
+      });
+      machine.start();
+      const dispose = connectToComponent(
+        machine,
+        instance,
+        connectCalendar,
+        "calendar",
+      );
+
+      const initialSlides = instance.__codeUiApi.slides;
+      expect(initialSlides.length).toBeGreaterThan(0);
+      calls.length = 0;
+
+      // Tap start date
+      instance.__codeUiApi.selectDate("2026-12-05");
+      await flush();
+
+      expect(calls.length).toBe(1);
+      expect(calls[0]?.bytes ?? Infinity).toBeLessThan(256);
+      expect(calls[0]?.payload["calendar.selStart"]).toBe("2026-12-05");
+      expect(
+        Object.keys(calls[0]?.payload ?? {}).every(
+          (k) => !k.startsWith("calendar.slides"),
+        ),
+      ).toBe(true);
+      expect(Object.is(instance.__codeUiApi.slides, initialSlides)).toBe(true);
+
+      // Tap end date 21 days later -> emits primitive calendar.selEnd for Glass-Easel reactivity
+      calls.length = 0;
+      instance.__codeUiApi.selectDate("2026-12-25");
+      await flush();
+
+      expect(calls.length).toBe(1);
+      expect(calls[0]?.bytes ?? Infinity).toBeLessThan(256);
+      expect(calls[0]?.payload["calendar.selEnd"]).toBe("2026-12-25");
+      expect(
+        Object.keys(calls[0]?.payload ?? {}).every(
+          (k) => !k.startsWith("calendar.slides"),
+        ),
+      ).toBe(true);
+      expect(Object.is(instance.__codeUiApi.slides, initialSlides)).toBe(true);
+
+      // Starting a new range from an existing completed range updates BOTH primitive selStart & selEnd
+      calls.length = 0;
+      instance.__codeUiApi.selectDate("2026-12-10");
+      await flush();
+
+      expect(calls.length).toBe(1);
+      expect(calls[0]?.bytes ?? Infinity).toBeLessThan(256);
+      expect(calls[0]?.payload["calendar.selStart"]).toBe("2026-12-10");
+      expect(calls[0]?.payload["calendar.selEnd"]).toBe("");
+      expect(Object.is(instance.__codeUiApi.slides, initialSlides)).toBe(true);
+
+      // Complete again and verify controlled prop echo triggers zero redundant setData
+      instance.__codeUiApi.selectDate("2026-12-25");
+      await flush();
+      calls.length = 0;
+      machine.updateProps({
+        value: { start: "2026-12-10", end: "2026-12-25" },
+      });
+      await flush();
+      expect(calls.length).toBe(0);
+
+      dispose();
+      machine.stop();
+    },
+  );
+
+  it("emits primitive calendar.selKey and selMap updates in multiple mode without touching slides", async () => {
+    const calls: Array<{ bytes: number; payload: Record<string, any> }> = [];
+    const data: Record<string, any> = {};
+    const instance: any = {
+      data,
+      properties: data,
+      triggerEvent: vi.fn(),
+      setData(patch: Record<string, any>) {
+        Object.assign(data, patch);
+        calls.push({
+          bytes: Buffer.byteLength(JSON.stringify(patch), "utf8"),
+          payload: patch,
+        });
+      },
+    };
+
+    const machine = new MiniappMachine(calendarMachine, {
+      selectionMode: "multiple",
+      defaultPlaceholder: "2026-12-01",
+      defaultValue: ["2026-12-15", "2026-12-18"],
+    });
+    machine.start();
+    const dispose = connectToComponent(
+      machine,
+      instance,
+      connectCalendar,
+      "calendar",
+    );
+
+    const initialSlides = instance.__codeUiApi.slides;
+    expect(instance.__codeUiApi.selKey).toBe("2026-12-15,2026-12-18");
+    expect(instance.__codeUiApi.selMap).toEqual({
+      "d2026-12-15": true,
+      "d2026-12-18": true,
+    });
+    calls.length = 0;
+
+    // Add a date
+    instance.__codeUiApi.selectDate("2026-12-20");
+    await flush();
+    expect(calls.length).toBe(1);
+    expect(calls[0]?.payload["calendar.selKey"]).toBe(
+      "2026-12-15,2026-12-18,2026-12-20",
+    );
+    expect(calls[0]?.payload["calendar.selMap.d2026-12-20"]).toBe(true);
+    expect(Object.is(instance.__codeUiApi.slides, initialSlides)).toBe(true);
+
+    // Deselect a date
+    calls.length = 0;
+    instance.__codeUiApi.selectDate("2026-12-18");
+    await flush();
+    expect(calls.length).toBe(1);
+    expect(calls[0]?.payload["calendar.selKey"]).toBe("2026-12-15,2026-12-20");
+    expect(calls[0]?.payload["calendar.selMap"]).toEqual({
+      "d2026-12-15": true,
+      "d2026-12-20": true,
+    });
+    expect(Object.is(instance.__codeUiApi.slides, initialSlides)).toBe(true);
 
     dispose();
     machine.stop();

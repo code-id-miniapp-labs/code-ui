@@ -4,6 +4,7 @@ import {
   createProperties,
   getApi,
 } from "../_shared/machine";
+import { withPresence } from "@code-id-labs/miniapp/behaviors/presence";
 import { createAppThemeBehavior } from "@code-id-labs/miniapp/behaviors/theme";
 import {
   connectPopover,
@@ -20,6 +21,7 @@ const popoverBehavior = createMachineBehavior({
   machine: popoverMachine,
   connect: connectPopover,
   key: "popover",
+  plugins: [withPresence({ key: "presence" })],
   exportApi: true,
   exportApiKeys: [
     "open",
@@ -61,13 +63,7 @@ Component(
 
     computed: {
       wrapperStyle(): string {
-        const visible = Boolean(this.data.popover?.visible);
-        const base = this.data.portal ? this.data.themeCssVars || "" : "";
-        if (visible) return base;
-        if (!base) return "display:none;";
-        return base.endsWith(";")
-          ? `${base}display:none;`
-          : `${base};display:none;`;
+        return this.data.themeCssVars || "";
       },
 
       bodyStyle(): string {

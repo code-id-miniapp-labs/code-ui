@@ -182,26 +182,28 @@
               >
                 <view
                   wx:if="{{!(item.outside && resolvedOutsideDays === 'hide')}}"
-                  class="{{classes.cellTrigger}} {{item.selState === 'selected' || item.selState === 'start-end' ? classes.cellSelected : item.selState === 'start' ? classes.cellRangeStart : item.selState === 'end' ? classes.cellRangeEnd : item.selState === 'middle' ? classes.cellRangeMiddle : ''}} {{showToday && item.today && item.selState === '' ? classes.cellToday : ''}} {{item.outside && item.selState === '' ? classes.cellOutside : ''}} {{item.unavailable ? classes.cellUnavailable : item.disabled ? classes.cellDisabled : ''}} {{cellMeta[item.iso].c || ''}}"
+                  class="{{classes.cellTrigger}} {{(item.iso === calendar.selStart && item.iso === calendar.selEnd) || (calendar.selKey && calendar.selMap['d' + item.iso]) ? classes.cellSelected : item.iso === calendar.selStart ? classes.cellRangeStart : item.iso === calendar.selEnd ? classes.cellRangeEnd : (calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso) ? classes.cellRangeMiddle : ''}} {{showToday && item.today && !(item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) || (calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)) ? classes.cellToday : ''}} {{item.outside && !(item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) || (calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)) ? classes.cellOutside : ''}} {{item.unavailable ? classes.cellUnavailable : item.disabled ? classes.cellDisabled : ''}} {{hasSubtext ? (cellMeta[item.iso].c || '') : ''}}"
                   data-scope="calendar"
                   data-part="cell-trigger"
                   data-iso="{{item.iso}}"
-                  data-selected="{{item.selState !== ''}}"
+                  data-selected="{{item.iso === calendar.selStart || item.iso === calendar.selEnd || (!!calendar.selKey && !!calendar.selMap['d' + item.iso]) || (!!calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)}}"
                   data-disabled="{{!!item.disabled}}"
                   aria-role="button"
                   aria-label="{{item.iso}}"
-                  aria-selected="{{item.selState !== ''}}"
+                  aria-selected="{{item.iso === calendar.selStart || item.iso === calendar.selEnd || (!!calendar.selKey && !!calendar.selMap['d' + item.iso]) || (!!calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)}}"
                   aria-disabled="{{!!item.disabled}}"
                   aria-current="{{item.today ? 'date' : ''}}"
                   catchtap="handleDayTap"
                 >
-                  <text wx:if="{{cellMeta[item.iso].t}}" class="{{classes.cellTop}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].tc || '')}}">{{cellMeta[item.iso].t}}</text>
+                  <text wx:if="{{hasSubtext && cellMeta[item.iso].t}}" class="{{classes.cellTop}} {{item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) ? 'opacity-90' : (cellMeta[item.iso].tc || '')}}">{{cellMeta[item.iso].t}}</text>
                   <text class="{{classes.cellDay}}">{{item.day}}</text>
-                  <text wx:if="{{item.selState === 'start-end' && rangeSameDayLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeSameDayLabel}}</text>
-                  <text wx:elif="{{item.selState === 'start' && rangeStartLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeStartLabel}}</text>
-                  <text wx:elif="{{item.selState === 'end' && rangeEndLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeEndLabel}}</text>
-                  <text wx:elif="{{cellMeta[item.iso].b}}" class="{{classes.cellBottom}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].bc || '')}}">{{cellMeta[item.iso].b}}</text>
-                  <view wx:if="{{cellMeta[item.iso].dot}}" class="{{classes.cellDot}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'bg-current opacity-85' : (cellMeta[item.iso].dc || '')}}" aria-hidden="{{true}}" />
+                  <block wx:if="{{hasSubtext}}">
+                    <text wx:if="{{selectionMode === 'range' && item.iso === calendar.selStart && item.iso === calendar.selEnd && rangeSameDayLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeSameDayLabel}}</text>
+                    <text wx:elif="{{selectionMode === 'range' && item.iso === calendar.selStart && rangeStartLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeStartLabel}}</text>
+                    <text wx:elif="{{selectionMode === 'range' && item.iso === calendar.selEnd && rangeEndLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeEndLabel}}</text>
+                    <text wx:elif="{{cellMeta[item.iso].b}}" class="{{classes.cellBottom}} {{item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) ? 'opacity-90' : (cellMeta[item.iso].bc || '')}}">{{cellMeta[item.iso].b}}</text>
+                    <view wx:if="{{cellMeta[item.iso].dot}}" class="{{classes.cellDot}} {{item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) ? 'bg-current opacity-85' : (cellMeta[item.iso].dc || '')}}" aria-hidden="{{true}}" />
+                  </block>
                 </view>
               </view>
             </view>
@@ -239,27 +241,29 @@
                 data-part="cell"
               >
                 <view
-                  wx:if="{{!(item.outside && resolvedOutsideDays === 'hide')}}"
-                  class="{{classes.cellTrigger}} {{item.selState === 'selected' || item.selState === 'start-end' ? classes.cellSelected : item.selState === 'start' ? classes.cellRangeStart : item.selState === 'end' ? classes.cellRangeEnd : item.selState === 'middle' ? classes.cellRangeMiddle : ''}} {{showToday && item.today && item.selState === '' ? classes.cellToday : ''}} {{item.outside && item.selState === '' ? classes.cellOutside : ''}} {{item.unavailable ? classes.cellUnavailable : item.disabled ? classes.cellDisabled : ''}} {{cellMeta[item.iso].c || ''}}"
+                  wx:if="{{!item.outside}}"
+                  class="{{classes.cellTrigger}} {{(item.iso === calendar.selStart && item.iso === calendar.selEnd) || (calendar.selKey && calendar.selMap['d' + item.iso]) ? classes.cellSelected : item.iso === calendar.selStart ? classes.cellRangeStart : item.iso === calendar.selEnd ? classes.cellRangeEnd : (calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso) ? classes.cellRangeMiddle : ''}} {{showToday && item.today && !(item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) || (calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)) ? classes.cellToday : ''}} {{item.outside && !(item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) || (calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)) ? classes.cellOutside : ''}} {{item.unavailable ? classes.cellUnavailable : item.disabled ? classes.cellDisabled : ''}} {{hasSubtext ? (cellMeta[item.iso].c || '') : ''}}"
                   data-scope="calendar"
                   data-part="cell-trigger"
                   data-iso="{{item.iso}}"
-                  data-selected="{{item.selState !== ''}}"
+                  data-selected="{{item.iso === calendar.selStart || item.iso === calendar.selEnd || (!!calendar.selKey && !!calendar.selMap['d' + item.iso]) || (!!calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)}}"
                   data-disabled="{{!!item.disabled}}"
                   aria-role="button"
                   aria-label="{{item.iso}}"
-                  aria-selected="{{item.selState !== ''}}"
+                  aria-selected="{{item.iso === calendar.selStart || item.iso === calendar.selEnd || (!!calendar.selKey && !!calendar.selMap['d' + item.iso]) || (!!calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)}}"
                   aria-disabled="{{!!item.disabled}}"
                   aria-current="{{item.today ? 'date' : ''}}"
                   catchtap="handleDayTap"
                 >
-                  <text wx:if="{{cellMeta[item.iso].t}}" class="{{classes.cellTop}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].tc || '')}}">{{cellMeta[item.iso].t}}</text>
+                  <text wx:if="{{hasSubtext && cellMeta[item.iso].t}}" class="{{classes.cellTop}} {{item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) ? 'opacity-90' : (cellMeta[item.iso].tc || '')}}">{{cellMeta[item.iso].t}}</text>
                   <text class="{{classes.cellDay}}">{{item.day}}</text>
-                  <text wx:if="{{item.selState === 'start-end' && rangeSameDayLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeSameDayLabel}}</text>
-                  <text wx:elif="{{item.selState === 'start' && rangeStartLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeStartLabel}}</text>
-                  <text wx:elif="{{item.selState === 'end' && rangeEndLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeEndLabel}}</text>
-                  <text wx:elif="{{cellMeta[item.iso].b}}" class="{{classes.cellBottom}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].bc || '')}}">{{cellMeta[item.iso].b}}</text>
-                  <view wx:if="{{cellMeta[item.iso].dot}}" class="{{classes.cellDot}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'bg-current opacity-85' : (cellMeta[item.iso].dc || '')}}" aria-hidden="{{true}}" />
+                  <block wx:if="{{hasSubtext}}">
+                    <text wx:if="{{selectionMode === 'range' && item.iso === calendar.selStart && item.iso === calendar.selEnd && rangeSameDayLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeSameDayLabel}}</text>
+                    <text wx:elif="{{selectionMode === 'range' && item.iso === calendar.selStart && rangeStartLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeStartLabel}}</text>
+                    <text wx:elif="{{selectionMode === 'range' && item.iso === calendar.selEnd && rangeEndLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeEndLabel}}</text>
+                    <text wx:elif="{{cellMeta[item.iso].b}}" class="{{classes.cellBottom}} {{item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) ? 'opacity-90' : (cellMeta[item.iso].bc || '')}}">{{cellMeta[item.iso].b}}</text>
+                    <view wx:if="{{cellMeta[item.iso].dot}}" class="{{classes.cellDot}} {{item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) ? 'bg-current opacity-85' : (cellMeta[item.iso].dc || '')}}" aria-hidden="{{true}}" />
+                  </block>
                 </view>
               </view>
             </view>
@@ -283,26 +287,28 @@
           >
             <view
               wx:if="{{!(item.outside && resolvedOutsideDays === 'hide')}}"
-              class="{{classes.cellTrigger}} {{item.selState === 'selected' || item.selState === 'start-end' ? classes.cellSelected : item.selState === 'start' ? classes.cellRangeStart : item.selState === 'end' ? classes.cellRangeEnd : item.selState === 'middle' ? classes.cellRangeMiddle : ''}} {{showToday && item.today && item.selState === '' ? classes.cellToday : ''}} {{item.outside && item.selState === '' ? classes.cellOutside : ''}} {{item.unavailable ? classes.cellUnavailable : item.disabled ? classes.cellDisabled : ''}} {{cellMeta[item.iso].c || ''}}"
+              class="{{classes.cellTrigger}} {{(item.iso === calendar.selStart && item.iso === calendar.selEnd) || (calendar.selKey && calendar.selMap['d' + item.iso]) ? classes.cellSelected : item.iso === calendar.selStart ? classes.cellRangeStart : item.iso === calendar.selEnd ? classes.cellRangeEnd : (calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso) ? classes.cellRangeMiddle : ''}} {{showToday && item.today && !(item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) || (calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)) ? classes.cellToday : ''}} {{item.outside && !(item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) || (calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)) ? classes.cellOutside : ''}} {{item.unavailable ? classes.cellUnavailable : item.disabled ? classes.cellDisabled : ''}} {{hasSubtext ? (cellMeta[item.iso].c || '') : ''}}"
               data-scope="calendar"
               data-part="cell-trigger"
               data-iso="{{item.iso}}"
-              data-selected="{{item.selState !== ''}}"
+              data-selected="{{item.iso === calendar.selStart || item.iso === calendar.selEnd || (!!calendar.selKey && !!calendar.selMap['d' + item.iso]) || (!!calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)}}"
               data-disabled="{{!!item.disabled}}"
               aria-role="button"
               aria-label="{{item.iso}}"
-              aria-selected="{{item.selState !== ''}}"
+              aria-selected="{{item.iso === calendar.selStart || item.iso === calendar.selEnd || (!!calendar.selKey && !!calendar.selMap['d' + item.iso]) || (!!calendar.selEnd && item.iso > calendar.selStart && calendar.selEnd > item.iso)}}"
               aria-disabled="{{!!item.disabled}}"
               aria-current="{{item.today ? 'date' : ''}}"
               catchtap="handleDayTap"
             >
-              <text wx:if="{{cellMeta[item.iso].t}}" class="{{classes.cellTop}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].tc || '')}}">{{cellMeta[item.iso].t}}</text>
+              <text wx:if="{{hasSubtext && cellMeta[item.iso].t}}" class="{{classes.cellTop}} {{item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) ? 'opacity-90' : (cellMeta[item.iso].tc || '')}}">{{cellMeta[item.iso].t}}</text>
               <text class="{{classes.cellDay}}">{{item.day}}</text>
-              <text wx:if="{{item.selState === 'start-end' && rangeSameDayLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeSameDayLabel}}</text>
-              <text wx:elif="{{item.selState === 'start' && rangeStartLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeStartLabel}}</text>
-              <text wx:elif="{{item.selState === 'end' && rangeEndLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeEndLabel}}</text>
-              <text wx:elif="{{cellMeta[item.iso].b}}" class="{{classes.cellBottom}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].bc || '')}}">{{cellMeta[item.iso].b}}</text>
-              <view wx:if="{{cellMeta[item.iso].dot}}" class="{{classes.cellDot}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'bg-current opacity-85' : (cellMeta[item.iso].dc || '')}}" aria-hidden="{{true}}" />
+              <block wx:if="{{hasSubtext}}">
+                <text wx:if="{{selectionMode === 'range' && item.iso === calendar.selStart && item.iso === calendar.selEnd && rangeSameDayLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeSameDayLabel}}</text>
+                <text wx:elif="{{selectionMode === 'range' && item.iso === calendar.selStart && rangeStartLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeStartLabel}}</text>
+                <text wx:elif="{{selectionMode === 'range' && item.iso === calendar.selEnd && rangeEndLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeEndLabel}}</text>
+                <text wx:elif="{{cellMeta[item.iso].b}}" class="{{classes.cellBottom}} {{item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) ? 'opacity-90' : (cellMeta[item.iso].bc || '')}}">{{cellMeta[item.iso].b}}</text>
+                <view wx:if="{{cellMeta[item.iso].dot}}" class="{{classes.cellDot}} {{item.iso === calendar.selStart || item.iso === calendar.selEnd || (calendar.selKey && calendar.selMap['d' + item.iso]) ? 'bg-current opacity-85' : (cellMeta[item.iso].dc || '')}}" aria-hidden="{{true}}" />
+              </block>
             </view>
           </view>
         </view>

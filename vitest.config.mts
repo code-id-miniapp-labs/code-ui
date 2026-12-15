@@ -49,6 +49,10 @@ export default defineConfig({
         import.meta.dirname,
         "packages/machines/checkbox-group/src",
       ),
+      "@code-id-labs/date-picker": resolve(
+        import.meta.dirname,
+        "packages/machines/date-picker/src",
+      ),
       "@code-id-labs/drawer": resolve(
         import.meta.dirname,
         "packages/machines/drawer/src",

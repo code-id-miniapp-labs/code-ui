@@ -347,6 +347,7 @@ What machine authors must still do:
 - **Return only what WXML reads.** Every extra field costs diffing and payload.
 - **Prefer stable shapes.** Keep the same keys across states. Removed or `undefined` keys force a whole-object write.
 - **Avoid large arrays that change length often.** A length change sends the whole array.
+- **Expose primitive leaf paths for `wx:for` selection state.** `diffSnapshot` emits nested sub-paths (`a.b.start`, `a.map.x`), which Glass-Easel updates in place without re-evaluating WXML bindings on the parent object (`a.b`) or dynamic lookups (`a.map[item.id]`). Expose primitive leaf fields (`selStart`, `selEnd`, `selKey`) so large `wx:for` lists stay untouched (`Object.is` equal) while cells re-render immediately.
 - **No per-frame context writes** for drag, pull, or slider positions. Let WXS drive the view and report on start, end, and thresholds (see the gesture section above).
 - **No `watch` on the hot path.** Each read inside `watch` is a dependency that re-runs it.
 - **Add a no-op test.** A transition that changes nothing must produce a `null` delta.

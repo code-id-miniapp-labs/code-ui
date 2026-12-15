@@ -14,6 +14,7 @@ export const bindable: BindableFn = Object.assign(
     }
 
     const _signal = signal<T>(initial as T);
+    let currentValue: T = initial as T;
     let lastSeenProp: T | undefined = init.value;
 
     const syncProp = () => {
@@ -24,7 +25,10 @@ export const bindable: BindableFn = Object.assign(
         !eq(currentProp as T, lastSeenProp as T)
       ) {
         lastSeenProp = currentProp as T;
-        _signal(currentProp as T);
+        if (!eq(currentProp as T, currentValue)) {
+          currentValue = currentProp as T;
+          _signal(currentProp as T);
+        }
       }
     };
 
@@ -60,9 +64,9 @@ export const bindable: BindableFn = Object.assign(
             console.log(`[bindable > ${init.debug}] setValue`, { next, prev });
           }
 
-          _signal(next);
-
           if (!eq(next, prev)) {
+            currentValue = next;
+            _signal(next);
             shouldInvoke = true;
             onChange = _params().onChange;
           }

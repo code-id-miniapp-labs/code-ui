@@ -1,0 +1,320 @@
+<view
+  id="{{datePicker.rootProps.id}}"
+  class="{{classes.root}}"
+  data-scope="date-picker"
+  data-part="root"
+  data-mode="{{mode}}"
+  data-state="{{datePicker.state}}"
+  data-disabled="{{datePicker.disabled}}"
+  data-readonly="{{datePicker.readOnly}}"
+  data-invalid="{{datePicker.invalid}}"
+>
+  <c-popover
+    open="{{mode === 'popover' && datePicker.open}}"
+    disabled="{{mode !== 'popover' || datePicker.disabled || datePicker.readOnly}}"
+    closeOnBackdropClick="{{closeOnBackdropClick}}"
+    triggerMode="manual"
+    block="{{popoverConfig.block}}"
+    portal="{{resolvedPortal}}"
+    arrow="{{arrow}}"
+    side="{{popoverConfig.side}}"
+    align="{{popoverConfig.align}}"
+    sideOffset="{{popoverConfig.sideOffset}}"
+    alignOffset="{{popoverConfig.alignOffset}}"
+    collisionPadding="{{popoverConfig.collisionPadding}}"
+    avoidCollisions="{{popoverConfig.avoidCollisions}}"
+    matchTriggerWidth="{{popoverConfig.matchTriggerWidth}}"
+    maxHeight="{{popoverConfig.maxHeight}}"
+    duration="{{duration}}"
+    ui="{{popoverUi}}"
+    bind:openchange="handlePopoverOpenChange"
+  >
+    <view
+      slot="trigger"
+      id="{{datePicker.triggerProps.id}}"
+      class="{{slots.trigger ? classes.trigger : classes.base}}"
+      data-scope="date-picker"
+      data-part="{{slots.trigger ? 'trigger' : 'base'}}"
+      data-state="{{datePicker.state}}"
+      data-open="{{datePicker.open}}"
+      data-disabled="{{datePicker.disabled}}"
+      data-readonly="{{datePicker.readOnly}}"
+      data-invalid="{{datePicker.invalid}}"
+      aria-role="combobox"
+      aria-expanded="{{datePicker.open}}"
+      aria-disabled="{{datePicker.disabled}}"
+      aria-invalid="{{datePicker.invalid}}"
+      aria-haspopup="dialog"
+      catchtap="handleTriggerTap"
+    >
+      <slot wx:if="{{slots.trigger}}" name="trigger" />
+      <block wx:else>
+        <view wx:if="{{icons.isLeading}}" class="{{classes.leading}}" data-scope="date-picker" data-part="leading" aria-hidden="{{true}}">
+          <slot wx:if="{{icons.hasLeadingSlot}}" name="leading" />
+          <view wx:elif="{{icons.leadingIconName}}" class="{{classes.leadingIcon}}">
+            <c-icon name="{{icons.leadingIconName}}" className="{{classes.iconInner}}" />
+          </view>
+        </view>
+        <slot wx:if="{{slots.value}}" name="value" />
+        <view wx:elif="{{datePicker.hasValue}}" class="{{classes.value}}" data-scope="date-picker" data-part="value">
+          {{displayLabel}}
+        </view>
+        <view wx:else class="{{classes.placeholder}}" data-scope="date-picker" data-part="placeholder">
+          {{placeholder}}
+        </view>
+        <view wx:if="{{icons.isTrailing || datePicker.isClearable}}" class="{{classes.trailing}}" data-scope="date-picker" data-part="trailing" aria-hidden="{{true}}">
+          <view wx:if="{{icons.trailingLoading}}" class="{{classes.trailingIcon}}">
+            <slot wx:if="{{icons.hasLoadingSlot}}" name="loadingIcon" />
+            <c-icon wx:else name="{{icons.trailingIconName}}" className="{{classes.loadingIcon}}" />
+          </view>
+          <view
+            wx:elif="{{datePicker.isClearable}}"
+            class="{{classes.trailingIcon}}"
+            data-scope="date-picker"
+            data-part="clear"
+            aria-role="button"
+            aria-label="Clear date"
+            catchtap="handleClear"
+          >
+            <c-icon name="{{clearIcon}}" className="{{classes.iconInner}}" />
+          </view>
+          <slot wx:elif="{{icons.hasTrailingSlot}}" name="trailing" />
+          <view wx:elif="{{icons.trailingIconName}}" class="{{classes.trailingIcon}}">
+            <c-icon name="{{icons.trailingIconName}}" className="{{classes.iconInner}}" />
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <block wx:if="{{mode === 'popover' && presence.mounted}}">
+      <view wx:if="{{slots.header}}" class="{{classes.header}}" data-scope="date-picker" data-part="header">
+        <slot name="header" />
+      </view>
+      <view wx:if="{{slots.headerExtra}}" class="{{classes.headerExtra}}" data-scope="date-picker" data-part="header-extra">
+        <slot name="headerExtra" />
+      </view>
+      <view class="{{classes.popoverBody}}" data-scope="date-picker" data-part="popover-body">
+        <c-calendar
+          value="{{datePicker.calendarValue}}"
+          mode="default"
+          selectionMode="{{selectionMode}}"
+          granularity="{{granularity}}"
+          navigation="{{navigation}}"
+          swipeDirection="{{swipeDirection}}"
+          placeholder="{{calendarPlaceholder}}"
+          minDate="{{minDate}}"
+          maxDate="{{maxDate}}"
+          today="{{today}}"
+          weekStartsOn="{{weekStartsOn}}"
+          fixedWeeks="{{fixedWeeks}}"
+          outsideDays="{{outsideDays}}"
+          dates="{{dates}}"
+          disabledDates="{{disabledDates}}"
+          disabledWeekdays="{{disabledWeekdays}}"
+          isDateDisabled="{{isDateDisabled}}"
+          dayFormatter="{{dayFormatter}}"
+          minRange="{{minRange}}"
+          maxRange="{{maxRange}}"
+          allowSameDay="{{allowSameDay}}"
+          allowDisabledInRange="{{allowDisabledInRange}}"
+          maxSelect="{{maxSelect}}"
+          numberOfMonths="{{numberOfMonths}}"
+          viewControl="{{viewControl}}"
+          monthControls="{{monthControls}}"
+          yearControls="{{yearControls}}"
+          showToday="{{showToday}}"
+          todayText="{{todayText}}"
+          rangeStartLabel="{{rangeStartLabel}}"
+          rangeEndLabel="{{rangeEndLabel}}"
+          rangeSameDayLabel="{{rangeSameDayLabel}}"
+          rangeStartTitle="{{rangeStartTitle}}"
+          rangeEndTitle="{{rangeEndTitle}}"
+          labels="{{labels}}"
+          headingFormat="{{headingFormat}}"
+          monthNames="{{monthNames}}"
+          shortMonthNames="{{shortMonthNames}}"
+          weekdayLabels="{{weekdayLabels}}"
+          itemHeight="{{itemHeight}}"
+          gridHeight="{{gridHeight}}"
+          scrollHeight="{{scrollHeight}}"
+          swiperDuration="{{swiperDuration}}"
+          color="{{color}}"
+          variant="{{calendarVariant}}"
+          size="{{resolvedCalendarSize}}"
+          disabled="{{datePicker.disabled}}"
+          readOnly="{{datePicker.readOnly}}"
+          ui="{{calendarUi}}"
+          bind:change="handleCalendarChange"
+          bind:select="handleCalendarSelect"
+          bind:monthchange="handleCalendarMonthChange"
+          bind:viewchange="handleCalendarViewChange"
+          bind:rangeerror="handleCalendarRangeError"
+        />
+      </view>
+      <view wx:if="{{slots.footer}}" class="{{classes.footer}}" data-scope="date-picker" data-part="footer">
+        <slot name="footer" />
+      </view>
+      <view wx:elif="{{datePicker.confirmable}}" class="{{classes.footer}}" data-scope="date-picker" data-part="footer">
+        <view
+          wx:if="{{resolvedCancelBtn}}"
+          class="{{classes.sheetCancel}}"
+          data-scope="date-picker"
+          data-part="sheet-cancel"
+          aria-role="button"
+          catchtap="handleCancel"
+        >
+          {{resolvedCancelBtn}}
+        </view>
+        <view
+          wx:if="{{resolvedConfirmBtn}}"
+          class="{{classes.sheetConfirm}} {{!datePicker.canConfirm ? classes.sheetConfirmDisabled : ''}}"
+          data-scope="date-picker"
+          data-part="sheet-confirm"
+          aria-role="button"
+          aria-disabled="{{!datePicker.canConfirm}}"
+          catchtap="handleConfirm"
+        >
+          {{resolvedConfirmBtn}}
+        </view>
+      </view>
+    </block>
+  </c-popover>
+
+  <root-portal wx:if="{{mode !== 'popover' && presence.mounted}}" enable="{{resolvedPortal}}">
+    <view
+      class="{{resolvedPortal ? 'tw-root ' + themeMode : themeMode}} {{classes.sheetRoot}}"
+      style="{{sheetThemeStyle}}"
+      data-scope="date-picker"
+      data-part="sheet-root"
+      data-state="{{datePicker.state}}"
+    >
+      <view
+        class="{{classes.sheetBackdrop}}"
+        data-scope="date-picker"
+        data-part="sheet-backdrop"
+        data-state="{{datePicker.open ? 'open' : 'closed'}}"
+        aria-hidden="{{true}}"
+        catchtap="handleBackdropTap"
+        catchtouchmove="noop"
+      />
+      <view
+        class="{{classes.sheetContent}}"
+        data-scope="date-picker"
+        data-part="sheet-content"
+        data-state="{{datePicker.state}}"
+        aria-role="dialog"
+        aria-modal="{{true}}"
+        aria-hidden="{{!datePicker.open}}"
+      >
+        <view wx:if="{{header}}" class="{{classes.sheetHeader}}" data-scope="date-picker" data-part="sheet-header" catchtouchmove="noop">
+          <view
+            wx:if="{{datePicker.confirmable && resolvedCancelBtn}}"
+            class="{{classes.sheetCancel}}"
+            data-scope="date-picker"
+            data-part="sheet-cancel"
+            aria-role="button"
+            catchtap="handleCancel"
+          >
+            {{resolvedCancelBtn}}
+          </view>
+          <slot wx:if="{{slots.header}}" name="header" />
+          <view wx:elif="{{title}}" class="{{classes.sheetTitle}} {{!datePicker.confirmable ? 'text-left px-0' : ''}}" data-scope="date-picker" data-part="sheet-title">
+            {{title}}
+          </view>
+          <view wx:else class="{{classes.sheetTitle}}" />
+          <view
+            wx:if="{{datePicker.confirmable && resolvedConfirmBtn}}"
+            class="{{classes.sheetConfirm}} {{!datePicker.canConfirm ? classes.sheetConfirmDisabled : ''}}"
+            data-scope="date-picker"
+            data-part="sheet-confirm"
+            aria-role="button"
+            aria-disabled="{{!datePicker.canConfirm}}"
+            catchtap="handleConfirm"
+          >
+            {{resolvedConfirmBtn}}
+          </view>
+          <view
+            wx:elif="{{!datePicker.confirmable}}"
+            class="{{classes.sheetClose}}"
+            data-scope="date-picker"
+            data-part="sheet-close"
+            aria-role="button"
+            aria-label="Close"
+            catchtap="handleClose"
+          >
+            <c-icon name="{{closeIcon}}" className="{{classes.iconInner}}" />
+          </view>
+        </view>
+
+        <view wx:if="{{slots.headerExtra}}" class="{{classes.headerExtra}}" data-scope="date-picker" data-part="header-extra">
+          <slot name="headerExtra" />
+        </view>
+
+        <view class="{{classes.sheetBody}}" data-scope="date-picker" data-part="sheet-body">
+          <c-calendar
+            value="{{datePicker.calendarValue}}"
+            mode="{{resolvedCalendarMode}}"
+            selectionMode="{{selectionMode}}"
+            granularity="{{granularity}}"
+            navigation="{{navigation}}"
+            swipeDirection="{{swipeDirection}}"
+            placeholder="{{calendarPlaceholder}}"
+            minDate="{{minDate}}"
+            maxDate="{{maxDate}}"
+            today="{{today}}"
+            weekStartsOn="{{weekStartsOn}}"
+            fixedWeeks="{{fixedWeeks}}"
+            outsideDays="{{outsideDays}}"
+            dates="{{dates}}"
+            disabledDates="{{disabledDates}}"
+            disabledWeekdays="{{disabledWeekdays}}"
+            isDateDisabled="{{isDateDisabled}}"
+            dayFormatter="{{dayFormatter}}"
+            minRange="{{minRange}}"
+            maxRange="{{maxRange}}"
+            allowSameDay="{{allowSameDay}}"
+            allowDisabledInRange="{{allowDisabledInRange}}"
+            maxSelect="{{maxSelect}}"
+            numberOfMonths="{{numberOfMonths}}"
+            viewControl="{{viewControl}}"
+            monthControls="{{monthControls}}"
+            yearControls="{{yearControls}}"
+            showToday="{{showToday}}"
+            todayText="{{todayText}}"
+            rangeStartLabel="{{rangeStartLabel}}"
+            rangeEndLabel="{{rangeEndLabel}}"
+            rangeSameDayLabel="{{rangeSameDayLabel}}"
+            rangeStartTitle="{{rangeStartTitle}}"
+            rangeEndTitle="{{rangeEndTitle}}"
+            labels="{{labels}}"
+            headingFormat="{{headingFormat}}"
+            monthNames="{{monthNames}}"
+            shortMonthNames="{{shortMonthNames}}"
+            weekdayLabels="{{weekdayLabels}}"
+            itemHeight="{{itemHeight}}"
+            gridHeight="{{gridHeight}}"
+            scrollHeight="{{scrollHeight}}"
+            swiperDuration="{{swiperDuration}}"
+            color="{{color}}"
+            variant="{{calendarVariant}}"
+            size="{{resolvedCalendarSize}}"
+            disabled="{{datePicker.disabled}}"
+            readOnly="{{datePicker.readOnly}}"
+            ui="{{calendarUi}}"
+            bind:change="handleCalendarChange"
+            bind:select="handleCalendarSelect"
+            bind:monthchange="handleCalendarMonthChange"
+            bind:viewchange="handleCalendarViewChange"
+            bind:rangeerror="handleCalendarRangeError"
+            bind:pickstart="handlePickerStart"
+            bind:pickend="handlePickerEnd"
+          />
+        </view>
+
+        <view wx:if="{{slots.footer}}" class="{{classes.sheetFooter}}" data-scope="date-picker" data-part="sheet-footer" catchtouchmove="noop">
+          <slot name="footer" />
+        </view>
+      </view>
+    </view>
+  </root-portal>
+</view>

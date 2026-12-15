@@ -29,7 +29,7 @@ export default function calendarTheme(options: ThemeOptions = {}) {
       grid: "grid grid-cols-7 w-full box-border",
       cell: "relative flex items-center justify-center py-0.5 px-0 box-border",
       cellTrigger:
-        "relative flex flex-col items-center justify-center rounded-lg font-medium transition-colors cursor-pointer box-border",
+        "relative flex flex-col items-center justify-center rounded-lg font-medium cursor-pointer box-border",
       cellDay: "leading-none",
       cellTop: "leading-none text-[9px] font-medium truncate max-w-full",
       cellBottom: "leading-none text-[10px] truncate max-w-full",

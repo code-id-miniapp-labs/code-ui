@@ -1,0 +1,113 @@
+@keyframes cui-dp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes cui-dp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cui-dp-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@-webkit-keyframes cui-dp-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes cui-dp-slide-up {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@-webkit-keyframes cui-dp-slide-up {
+  from {
+    -webkit-transform: translate3d(0, 100%, 0);
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cui-dp-slide-down {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@-webkit-keyframes cui-dp-slide-down {
+  from {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    -webkit-transform: translate3d(0, 100%, 0);
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+.cui-dp-backdrop-enter {
+  -webkit-animation: cui-dp-fade-in 300ms ease-out both;
+  animation: cui-dp-fade-in 300ms ease-out both;
+  will-change: opacity;
+}
+
+.cui-dp-backdrop-exit {
+  -webkit-animation: cui-dp-fade-out 280ms ease-out forwards;
+  animation: cui-dp-fade-out 280ms ease-out forwards;
+  will-change: opacity;
+}
+
+.cui-dp-sheet-open {
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.cui-dp-sheet-enter {
+  -webkit-animation: cui-dp-slide-up 300ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  animation: cui-dp-slide-up 300ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.cui-dp-sheet-closed {
+  -webkit-transform: translate3d(0, 100%, 0);
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.cui-dp-sheet-exit {
+  -webkit-animation: cui-dp-slide-down 280ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  animation: cui-dp-slide-down 280ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}

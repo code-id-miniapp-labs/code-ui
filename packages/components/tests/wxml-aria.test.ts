@@ -152,6 +152,7 @@ describe("WeChat WXML ARIA compliance & attribute allowlist", () => {
       ["stepper-item/index.wxml", 'aria-role="tab"'],
       ["drawer/index.wxml", 'aria-role="dialog"'],
       ["select/index.wxml", 'aria-role="combobox"'],
+      ["date-picker/index.wxml", 'aria-role="combobox"'],
       ["select-item/index.wxml", 'aria-role="option"'],
       ["modal/index.wxml", 'aria-role="dialog"'],
       ["progress/index.wxml", 'aria-role="progressbar"'],

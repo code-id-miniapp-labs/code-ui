@@ -18,6 +18,7 @@
     "cui-checkbox": "runtime/checkbox/index",
     "cui-checkbox-group": "runtime/checkbox-group/index",
     "cui-chip": "runtime/chip/index",
+    "cui-date-picker": "runtime/date-picker/index",
     "cui-drawer": "runtime/drawer/index",
     "cui-file-upload": "runtime/file-upload/index",
     "cui-popover": "runtime/popover/index",

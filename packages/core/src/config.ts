@@ -207,6 +207,8 @@ export interface IconsConfig {
   upload?: string | undefined;
   /** File icon for uploaded file items */
   file?: string | undefined;
+  /** Calendar icon for date picker triggers */
+  calendar?: string | undefined;
   /** Allow custom icon aliases */
   [iconName: string]: unknown;
 }

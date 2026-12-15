@@ -6,6 +6,7 @@
     "pages/avatar-group/index",
     "pages/button/index",
     "pages/calendar/index",
+    "pages/date-picker/index",
     "pages/card/index",
     "pages/chip/index",
     "pages/drawer/index",

@@ -112,6 +112,12 @@
       "require": "./dist/runtime/chip/index.js"
     },
     "./chip/*": "./dist/runtime/chip/*",
+    "./date-picker": {
+      "types": "./dist/runtime/date-picker/index.d.ts",
+      "import": "./dist/runtime/date-picker/index.js",
+      "require": "./dist/runtime/date-picker/index.js"
+    },
+    "./date-picker/*": "./dist/runtime/date-picker/*",
     "./drawer": {
       "types": "./dist/runtime/drawer/index.d.ts",
       "import": "./dist/runtime/drawer/index.js",
@@ -346,6 +352,7 @@
     "@code-id-labs/checkbox-group": "workspace:*",
     "@code-id-labs/context": "workspace:*",
     "@code-id-labs/core": "workspace:*",
+    "@code-id-labs/date-picker": "workspace:*",
     "@code-id-labs/drawer": "workspace:*",
     "@code-id-labs/file-upload": "workspace:*",
     "@code-id-labs/popover": "workspace:*",

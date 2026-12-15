@@ -70,20 +70,52 @@ function isValidDateParts(year: number, month: number, day: number): boolean {
   return day <= daysInMonth(year, month);
 }
 
+function parseFastIsoDay(s: string): CalendarDateParts | null {
+  if (s.length !== 10 || s.charCodeAt(4) !== 45 || s.charCodeAt(7) !== 45) {
+    return null;
+  }
+  const y0 = s.charCodeAt(0) - 48;
+  const y1 = s.charCodeAt(1) - 48;
+  const y2 = s.charCodeAt(2) - 48;
+  const y3 = s.charCodeAt(3) - 48;
+  const m0 = s.charCodeAt(5) - 48;
+  const m1 = s.charCodeAt(6) - 48;
+  const d0 = s.charCodeAt(8) - 48;
+  const d1 = s.charCodeAt(9) - 48;
+  if (
+    y0 < 0 || y0 > 9 ||
+    y1 < 0 || y1 > 9 ||
+    y2 < 0 || y2 > 9 ||
+    y3 < 0 || y3 > 9 ||
+    m0 < 0 || m0 > 9 ||
+    m1 < 0 || m1 > 9 ||
+    d0 < 0 || d0 > 9 ||
+    d1 < 0 || d1 > 9
+  ) {
+    return null;
+  }
+  const year = y0 * 1000 + y1 * 100 + y2 * 10 + y3;
+  const month = m0 * 10 + m1;
+  const day = d0 * 10 + d1;
+  return isValidDateParts(year, month, day) ? { year, month, day } : null;
+}
+
 export function parseIsoDate(
   input: CalendarDateInput,
 ): CalendarDateParts | null {
   if (input === null || input === undefined || input === "") return null;
 
-  if (input instanceof Date) {
+  if (typeof input === "string") {
+    if (input.length === 10 && input.charCodeAt(4) === 45 && input.charCodeAt(7) === 45) {
+      return parseFastIsoDay(input);
+    }
+  } else if (input instanceof Date) {
     if (Number.isNaN(input.getTime())) return null;
     const year = input.getFullYear();
     const month = input.getMonth() + 1;
     const day = input.getDate();
     return isValidDateParts(year, month, day) ? { year, month, day } : null;
-  }
-
-  if (typeof input === "number") {
+  } else if (typeof input === "number") {
     if (!Number.isFinite(input)) return null;
     const d = new Date(input);
     if (Number.isNaN(d.getTime())) return null;
@@ -92,9 +124,7 @@ export function parseIsoDate(
       month: d.getMonth() + 1,
       day: d.getDate(),
     };
-  }
-
-  if (typeof input === "object") {
+  } else if (typeof input === "object") {
     const year = Number(input.year);
     const month = Number(input.month);
     const day = Number(input.day);
@@ -102,6 +132,8 @@ export function parseIsoDate(
   }
 
   const trimmed = String(input).trim();
+  const fast = parseFastIsoDay(trimmed);
+  if (fast) return fast;
   const fullMatch = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:$|T|\s)/.exec(trimmed);
   if (fullMatch) {
     const year = Number(fullMatch[1]);
@@ -218,13 +250,35 @@ export function clampYearMonth(
 export function eachDateInRange(
   startIso: string,
   endIso: string,
-  cb: (iso: string) => boolean | void,
+  cb: (iso: string, year: number, month: number, day: number) => boolean | void,
 ): boolean {
-  const total = diffDays(startIso, endIso);
-  if (total < 0) return false;
+  const startParts = parseIsoDate(startIso);
+  const endParts = parseIsoDate(endIso);
+  if (!startParts || !endParts) {
+    return false;
+  }
+  const startMs = Date.UTC(
+    startParts.year,
+    startParts.month - 1,
+    startParts.day,
+  );
+  const endMs = Date.UTC(endParts.year, endParts.month - 1, endParts.day);
+  if (endMs < startMs) {
+    return false;
+  }
+  const total = Math.round((endMs - startMs) / MS_PER_DAY);
   for (let i = 0; i <= total; i++) {
-    const current = i === 0 ? startIso : addDays(startIso, i);
-    if (cb(current) === true) return true;
+    if (i === 0) {
+      if (cb(startIso, startParts.year, startParts.month, startParts.day) === true) {
+        return true;
+      }
+      continue;
+    }
+    const d = new Date(startMs + i * MS_PER_DAY);
+    const y = d.getUTCFullYear();
+    const m = d.getUTCMonth() + 1;
+    const day = d.getUTCDate();
+    if (cb(formatIsoDate(y, m, day), y, m, day) === true) return true;
   }
   return false;
 }
@@ -246,12 +300,16 @@ export function buildMonthDays(
   const prevMonthDays = daysInMonth(prevYm.year, prevYm.month);
   const nextYm = addMonths({ year, month }, 1);
 
+  const prevPrefix = `${pad4(prevYm.year)}-${pad2(prevYm.month)}-`;
+  const curPrefix = `${pad4(year)}-${pad2(month)}-`;
+  const nextPrefix = `${pad4(nextYm.year)}-${pad2(nextYm.month)}-`;
+
   const cells: RawCalendarDayCell[] = [];
   for (let i = 0; i < totalCells; i++) {
     if (i < leadingCount) {
       const day = prevMonthDays - leadingCount + 1 + i;
       cells.push({
-        iso: formatIsoDate(prevYm.year, prevYm.month, day),
+        iso: `${prevPrefix}${pad2(day)}`,
         year: prevYm.year,
         month: prevYm.month,
         day,
@@ -260,7 +318,7 @@ export function buildMonthDays(
     } else if (i < rawTotal) {
       const day = i - leadingCount + 1;
       cells.push({
-        iso: formatIsoDate(year, month, day),
+        iso: `${curPrefix}${pad2(day)}`,
         year,
         month,
         day,
@@ -269,7 +327,7 @@ export function buildMonthDays(
     } else {
       const day = i - rawTotal + 1;
       cells.push({
-        iso: formatIsoDate(nextYm.year, nextYm.month, day),
+        iso: `${nextPrefix}${pad2(day)}`,
         year: nextYm.year,
         month: nextYm.month,
         day,

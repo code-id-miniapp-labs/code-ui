@@ -64,6 +64,12 @@ declare module "virtual:cui/theme/chip" {
   export default theme;
 }
 
+declare module "virtual:cui/theme/date-picker" {
+  import type { default as datePickerTheme } from "@code-id-labs/core/src/theme/definitions/date-picker";
+  const theme: ReturnType<typeof datePickerTheme>;
+  export default theme;
+}
+
 declare module "virtual:cui/theme/drawer" {
   import type { default as drawerTheme } from "@code-id-labs/core/src/theme/definitions/drawer";
   const theme: ReturnType<typeof drawerTheme>;

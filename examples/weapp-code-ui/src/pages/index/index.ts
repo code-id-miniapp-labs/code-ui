@@ -133,6 +133,16 @@ const COMPONENT_CATALOG: ComponentCatalogItem[] = [
     highlights: ["range", "booking", "native"],
   },
   {
+    id: "date-picker",
+    name: "Date Picker",
+    path: "/pages/date-picker/index",
+    category: "form",
+    categoryLabel: "Form",
+    desc: "Form-integrated date picker powered by c-calendar with bottom sheet, popover dropdown, native wheel, ranges & custom triggers.",
+    icon: "i-lucide-calendar-days",
+    highlights: ["sheet/popover", "native wheel", "FormField"],
+  },
+  {
     id: "switch",
     name: "Switch",
     path: "/pages/switch/index",
