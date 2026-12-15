@@ -534,7 +534,7 @@ Click any active transition or event button below to simulate the `select` state
 | `itemHeight` | `number` | `44` | Height in `px` for each row inside `<picker-view>` in `"picker"` mode. |
 | `emptyText` | `string` | `"No options"` | Fallback text rendered when no options exist and the `empty` slot is not provided. |
 | `ui` | `Record<string, string>` | `{}` | Per-slot class overrides merged over theme slot classes. |
-| `className` | `string` | `""` | Additional class string applied to the `root` slot (pass `className` in WXML). |
+| `className` | `string` | `""` | Additional class string applied to the `root` slot. |
 
 ## Slots
 
@@ -645,7 +645,7 @@ Page({
 | `index` | `number \| null` | `null` | Explicit item index override. |
 | `managed` | `boolean` | `false` | Internal flag indicating the item is rendered by parent `c-select` via `wx:for`. |
 | `ui` | `Record<string, string>` | `{}` | Per-slot utility class overrides keyed by theme slot name. |
-| `className` | `string` | `""` | Additional class string applied to the `root` slot (pass `className` in WXML). |
+| `className` | `string` | `""` | Additional class string applied to the `root` slot. |
 
 ### Item Slots
 

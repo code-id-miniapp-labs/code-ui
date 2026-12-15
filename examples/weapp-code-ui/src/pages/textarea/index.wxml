@@ -15,7 +15,7 @@
       <c-textarea
         value="{{ controlledValue }}"
         placeholder="Write bio or multi-line message..."
-        auto-height="{{ true }}"
+        autoHeight="{{ true }}"
         clearable="{{ true }}"
         count="{{ true }}"
         maxlength="{{ 200 }}"
@@ -37,7 +37,7 @@
         <text class="block text-sm font-semibold text-highlighted">Icons, Loading & Custom Count Slot</text>
         <text class="block text-xs text-muted mt-0.5">Demonstrates leadingIcon, trailingIcon, loading and slot='count'.</text>
       </view>
-      <c-textarea leading-icon="i-lucide-message-circle" trailing-icon="i-lucide-sparkles" color="secondary" highlight="{{ true }}" placeholder="AI prompt notes..." />
+      <c-textarea leadingIcon="i-lucide-message-circle" trailingIcon="i-lucide-sparkles" color="secondary" highlight="{{ true }}" placeholder="AI prompt notes..." />
       <c-textarea loading="{{ true }}" value="Saving draft..." placeholder="Draft..." />
       <c-textarea placeholder="Custom count badge slot..." maxlength="{{ 120 }}">
         <view slot="leading">
@@ -73,7 +73,7 @@
         <text class="block text-xs text-muted mt-0.5">Disabled, readOnly, invalid & validated FormField feedback.</text>
       </view>
       <c-textarea disabled="{{ true }}" value="Disabled textarea" />
-      <c-textarea read-only="{{ true }}" value="Read-only system notice" />
+      <c-textarea readOnly="{{ true }}" value="Read-only system notice" />
       <c-textarea invalid="{{ true }}" value="Invalid content" />
 
       <c-form id="feedback-form" bind:submit="handleFormSubmit" bind:error="handleFormError">

@@ -40,10 +40,10 @@
         className="h-full"
         disabled="{{ disabled }}"
         threshold="{{ threshold }}"
-        max-pull-distance="{{ maxPullDistance }}"
-        success-duration="{{ successDuration }}"
-        loading-icon="{{ loadingIcon }}"
-        loading-texts="{{ loadingTexts }}"
+        maxPullDistance="{{ maxPullDistance }}"
+        successDuration="{{ successDuration }}"
+        loadingIcon="{{ loadingIcon }}"
+        loadingTexts="{{ loadingTexts }}"
         bind:refresh="onRefresh"
       >
         <view slot="header" class="px-4 py-2 bg-primary/10 border-b border-muted">

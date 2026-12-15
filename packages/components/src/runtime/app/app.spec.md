@@ -84,11 +84,11 @@ Defined in `packages/core/src/theme/definitions/app.ts`:
 
 ```xml
 <c-app
-  safe-area="all"
-  color-mode="{{ colorMode }}"
+  safeArea="all"
+  colorMode="{{ colorMode }}"
   scaleFactor="{{ 0.94 }}"
   scaleBackground="bg-black"
-  max-toasts="{{ 2 }}"
+  maxToasts="{{ 2 }}"
   className="min-h-screen"
   ui="{{ appUi }}"
 >

@@ -90,8 +90,8 @@
 
       <c-presence
         present="{{ panelPresent }}"
-        lazy-mount="{{ true }}"
-        unmount-on-exit="{{ unmountOnExit }}"
+        lazyMount="{{ true }}"
+        unmountOnExit="{{ unmountOnExit }}"
         duration="{{ 250 }}"
         className="block transition-all duration-250 ease-out"
         ui="{{ { root: panelPresent ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-2 scale-95' } }}"

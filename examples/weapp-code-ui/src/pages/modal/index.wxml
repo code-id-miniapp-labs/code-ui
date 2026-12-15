@@ -76,13 +76,13 @@
         <c-switch checked="{{ pgLongContent }}" size="sm" label="Long Scrollable Body (16 items)" bind:change="togglePgLongContent" />
       </view>
 
-      <c-button block="{{ true }}" color="primary" leading-icon="i-lucide-app-window" label="Open Playground Modal" bind:tap="openPlayground" />
+      <c-button block="{{ true }}" color="primary" leadingIcon="i-lucide-app-window" label="Open Playground Modal" bind:tap="openPlayground" />
 
       <view class="grid grid-cols-2 gap-2 pt-1">
-        <c-button size="xs" color="neutral" variant="soft" leading-icon="i-lucide-maximize-2" label="Preset: Fullscreen" bind:tap="openPresetFullscreen" />
-        <c-button size="xs" color="neutral" variant="soft" leading-icon="i-lucide-file-text" label="Preset: Outer Scroll" bind:tap="openPresetOuterScroll" />
-        <c-button size="xs" color="neutral" variant="soft" leading-icon="i-lucide-eye-off" label="Preset: No Overlay" bind:tap="openPresetNoOverlay" />
-        <c-button size="xs" color="neutral" variant="soft" leading-icon="i-lucide-clock" label="Preset: Instant" bind:tap="openPresetInstant" />
+        <c-button size="xs" color="neutral" variant="soft" leadingIcon="i-lucide-maximize-2" label="Preset: Fullscreen" bind:tap="openPresetFullscreen" />
+        <c-button size="xs" color="neutral" variant="soft" leadingIcon="i-lucide-file-text" label="Preset: Outer Scroll" bind:tap="openPresetOuterScroll" />
+        <c-button size="xs" color="neutral" variant="soft" leadingIcon="i-lucide-eye-off" label="Preset: No Overlay" bind:tap="openPresetNoOverlay" />
+        <c-button size="xs" color="neutral" variant="soft" leadingIcon="i-lucide-clock" label="Preset: Instant" bind:tap="openPresetInstant" />
       </view>
     </view>
 
@@ -99,10 +99,10 @@
       </view>
 
       <view class="grid grid-cols-2 gap-2.5">
-        <c-button size="sm" color="primary" variant="soft" leading-icon="i-lucide-archive" label="Confirm Alert" bind:tap="openConfirmAlert" />
-        <c-button size="sm" color="danger" variant="soft" leading-icon="i-lucide-trash" label="Destructive Async" bind:tap="openDestructiveAlert" />
-        <c-button size="sm" color="success" variant="soft" leading-icon="i-lucide-circle-check" label="Success Notice" bind:tap="openSuccessAlert" />
-        <c-button size="sm" color="warning" variant="outline" leading-icon="i-lucide-shield-alert" label="Strict Backdrop" bind:tap="openStrictNoticeAlert" />
+        <c-button size="sm" color="primary" variant="soft" leadingIcon="i-lucide-archive" label="Confirm Alert" bind:tap="openConfirmAlert" />
+        <c-button size="sm" color="danger" variant="soft" leadingIcon="i-lucide-trash" label="Destructive Async" bind:tap="openDestructiveAlert" />
+        <c-button size="sm" color="success" variant="soft" leadingIcon="i-lucide-circle-check" label="Success Notice" bind:tap="openSuccessAlert" />
+        <c-button size="sm" color="warning" variant="outline" leadingIcon="i-lucide-shield-alert" label="Strict Backdrop" bind:tap="openStrictNoticeAlert" />
       </view>
     </view>
 
@@ -119,8 +119,8 @@
       </view>
 
       <view class="grid grid-cols-2 gap-2.5">
-        <c-button size="sm" color="primary" leading-icon="i-lucide-user-plus" label="Invite Form" bind:tap="openInviteFormModal" />
-        <c-button size="sm" color="secondary" variant="soft" leading-icon="i-lucide-key-round" label="PIN Verify Form" bind:tap="openPinFormModal" />
+        <c-button size="sm" color="primary" leadingIcon="i-lucide-user-plus" label="Invite Form" bind:tap="openInviteFormModal" />
+        <c-button size="sm" color="secondary" variant="soft" leadingIcon="i-lucide-key-round" label="PIN Verify Form" bind:tap="openPinFormModal" />
       </view>
 
       <view
@@ -146,7 +146,7 @@
       <!-- Uncontrolled Modal with declarative slot="trigger" -->
       <c-modal
         id="trigger-modal"
-        default-open="{{ false }}"
+        defaultOpen="{{ false }}"
         size="md"
         bind:openChange="onUncontrolledOpenChange"
         bind:close="onModalCloseEvent"
@@ -206,7 +206,7 @@
         <c-button size="sm" color="neutral" variant="outline" label="Header-Only" bind:tap="openHeaderOnlyModal" />
         <c-button size="sm" color="neutral" variant="outline" label="No-Footer Full" bind:tap="openNoFooterModal" />
       </view>
-      <c-button size="sm" color="primary" variant="soft" leading-icon="i-lucide-palette" label="Custom ui &amp; className Theme" bind:tap="openThemedModal" />
+      <c-button size="sm" color="primary" variant="soft" leadingIcon="i-lucide-palette" label="Custom ui &amp; className Theme" bind:tap="openThemedModal" />
     </view>
 
     <!-- 5. Imperative useComponentRef() API & Lifecycle Event Inspector -->
@@ -260,7 +260,7 @@
     transition="{{ pgTransition }}"
     duration="{{ pgDuration }}"
     close="{{ pgCloseProp }}"
-    close-icon="{{ pgCloseIcon }}"
+    closeIcon="{{ pgCloseIcon }}"
     title="{{ pgTitle }}"
     description="{{ pgDescription }}"
     bind:openChange="onPlaygroundOpenChange"
@@ -309,7 +309,7 @@
     open="{{ alertOpen }}"
     size="{{ alertSize }}"
     dismissible="{{ alertDismissible }}"
-    close-on-backdrop-click="{{ alertCloseOnBackdrop }}"
+    closeOnBackdropClick="{{ alertCloseOnBackdrop }}"
     close="{{ alertClose }}"
     description="{{ alertDescription }}"
     ui="{{ alertUi }}"
@@ -366,25 +366,25 @@
   >
     <c-form
       id="modal-invite-form"
-      validate-on="{{ ['input', 'change', 'blur'] }}"
+      validateOn="{{ ['input', 'change', 'blur'] }}"
       bind:submit="onInviteFormSubmit"
       bind:error="onInviteFormError"
     >
       <view class="flex flex-col gap-3">
         <c-form-field name="fullName" label="Full Name" required="{{ true }}" rules="{{ nameRules }}">
-          <c-input placeholder="e.g. Alice Wang" leading-icon="i-lucide-user" clearable="{{ true }}" />
+          <c-input placeholder="e.g. Alice Wang" leadingIcon="i-lucide-user" clearable="{{ true }}" />
         </c-form-field>
 
         <c-form-field name="email" label="Work Email" required="{{ true }}" rules="{{ emailRules }}">
-          <c-input placeholder="alice@code-ui.dev" leading-icon="i-lucide-mail" clearable="{{ true }}" />
+          <c-input placeholder="alice@code-ui.dev" leadingIcon="i-lucide-mail" clearable="{{ true }}" />
         </c-form-field>
 
         <c-form-field name="role" label="Workspace Role" required="{{ true }}" rules="{{ roleRules }}">
-          <c-select mode="picker" title="Select Workspace Role" items="{{ roleOptions }}" placeholder="Choose role..." leading-icon="i-lucide-shield" />
+          <c-select mode="picker" title="Select Workspace Role" items="{{ roleOptions }}" placeholder="Choose role..." leadingIcon="i-lucide-shield" />
         </c-form-field>
 
         <c-form-field name="access" label="Access Level">
-          <c-radio-group items="{{ accessOptions }}" orientation="horizontal" default-value="editor" />
+          <c-radio-group items="{{ accessOptions }}" orientation="horizontal" defaultValue="editor" />
         </c-form-field>
 
         <c-form-field name="notes" label="Welcome Note" hint="Optional">
@@ -392,7 +392,7 @@
         </c-form-field>
 
         <c-form-field name="sendInvite">
-          <c-switch default-checked="{{ true }}" label="Send email invitation immediately" />
+          <c-switch defaultChecked="{{ true }}" label="Send email invitation immediately" />
         </c-form-field>
       </view>
     </c-form>
@@ -404,7 +404,7 @@
       </view>
       <view class="flex items-center gap-2">
         <c-button size="sm" color="neutral" variant="outline" disabled="{{ formSubmitting }}" label="Cancel" bind:tap="closeInviteFormModal" />
-        <c-button size="sm" color="primary" loading="{{ formSubmitting }}" leading-icon="i-lucide-send" label="Send Invite" bind:tap="submitInviteForm" />
+        <c-button size="sm" color="primary" loading="{{ formSubmitting }}" leadingIcon="i-lucide-send" label="Send Invite" bind:tap="submitInviteForm" />
       </view>
     </view>
   </c-modal>
@@ -432,7 +432,7 @@
 
     <view slot="footer" class="flex items-center justify-center gap-2.5 w-full">
       <c-button size="sm" color="neutral" variant="outline" disabled="{{ pinSubmitting }}" label="Cancel" bind:tap="closePinFormModal" />
-      <c-button size="sm" color="primary" loading="{{ pinSubmitting }}" leading-icon="i-lucide-lock" label="Verify PIN" bind:tap="submitPinForm" />
+      <c-button size="sm" color="primary" loading="{{ pinSubmitting }}" leadingIcon="i-lucide-lock" label="Verify PIN" bind:tap="submitPinForm" />
     </view>
   </c-modal>
 
@@ -539,7 +539,7 @@
     title="Themed Slot Overrides"
     description="Customized overlay, content, header, title, description, body, footer, closeTrigger &amp; className."
     ui="{{ themedUi }}"
-    class-name="ring-2 ring-primary/25"
+    className="ring-2 ring-primary/25"
     bind:openChange="onThemedOpenChange"
     bind:close="onModalCloseEvent"
   >

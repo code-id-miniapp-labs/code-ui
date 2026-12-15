@@ -88,15 +88,15 @@ Control matching behavior with `ignoreCase` (default `true`), `matchAll` (defaul
 <c-highlight
   text="Highlight the light in sunlight."
   query="light"
-  exact-match="{{ true }}"
+  exactMatch="{{ true }}"
 />
 
 <!-- Highlight only the first match, case-sensitively -->
 <c-highlight
   text="Code code CODE"
   query="code"
-  ignore-case="{{ false }}"
-  match-all="{{ false }}"
+  ignoreCase="{{ false }}"
+  matchAll="{{ false }}"
 />
 ```
 
@@ -120,10 +120,10 @@ Compose `c-highlight` inside the default slot of `c-input-menu-item` to highligh
 ```html [index.wxml]
 <c-input-menu
   value="{{ value }}"
-  search-term="{{ searchTerm }}"
+  searchTerm="{{ searchTerm }}"
   placeholder="Search bank or method..."
   clearable="{{ true }}"
-  leading-icon="i-lucide-search"
+  leadingIcon="i-lucide-search"
   bind:change="onChange"
   bind:searchTermChange="onSearchTermChange"
 >
@@ -141,7 +141,7 @@ Compose `c-highlight` inside the default slot of `c-input-menu-item` to highligh
         color="primary"
         variant="soft"
         size="sm"
-        class-name="text-highlighted font-medium"
+        className="text-highlighted font-medium"
       />
       <c-highlight
         text="{{ item.description }}"
@@ -149,7 +149,7 @@ Compose `c-highlight` inside the default slot of `c-input-menu-item` to highligh
         color="warning"
         variant="text"
         size="xs"
-        class-name="text-muted"
+        className="text-muted"
       />
     </view>
   </c-input-menu-item>

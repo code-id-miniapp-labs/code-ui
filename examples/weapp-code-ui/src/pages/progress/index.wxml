@@ -17,7 +17,7 @@
         id="demo-progress"
         value="{{ indeterminate ? null : value }}"
         label="Bundle Upload"
-        show-value="{{ true }}"
+        showValue="{{ true }}"
         inverted="{{ inverted }}"
         color="primary"
         size="md"
@@ -27,7 +27,7 @@
         <c-progress
           type="circular"
           value="{{ indeterminate ? null : value }}"
-          show-value="{{ true }}"
+          showValue="{{ true }}"
           inverted="{{ inverted }}"
           size="xl"
           color="primary"
@@ -37,8 +37,8 @@
           value="{{ indeterminate ? null : value }}"
           size="2xl"
           color="secondary"
-          stroke-width="{{ 10 }}"
-          track-color="rgba(120,113,108,0.2)"
+          strokeWidth="{{ 10 }}"
+          trackColor="rgba(120,113,108,0.2)"
         >
           <view class="flex flex-col items-center">
             <text class="text-sm font-bold text-highlighted">{{ value }}</text>
@@ -76,7 +76,7 @@
       </view>
 
       <view class="flex flex-col gap-2.5">
-        <c-progress wx:for="{{ colors }}" wx:key="*this" value="{{ 72 }}" color="{{ item }}" label="{{ item }}" show-value="{{ true }}" size="sm" />
+        <c-progress wx:for="{{ colors }}" wx:key="*this" value="{{ 72 }}" color="{{ item }}" label="{{ item }}" showValue="{{ true }}" size="sm" />
       </view>
 
       <view class="flex items-end justify-around h-32 pt-4 mt-2 border-t border-muted">
@@ -99,8 +99,8 @@
       </view>
 
       <view class="flex flex-col gap-2.5 pt-2 border-t border-muted">
-        <c-progress value="{{ 50 }}" min="{{ 20 }}" max="{{ 80 }}" label="Bounded Range (min=20, max=80, val=50)" show-value="{{ true }}" color="info" />
-        <c-progress value="{{ 75 }}" striped="{{ true }}" animated="{{ true }}" color="success" label="Striped + Animated" show-value="{{ true }}" />
+        <c-progress value="{{ 50 }}" min="{{ 20 }}" max="{{ 80 }}" label="Bounded Range (min=20, max=80, val=50)" showValue="{{ true }}" color="info" />
+        <c-progress value="{{ 75 }}" striped="{{ true }}" animated="{{ true }}" color="success" label="Striped + Animated" showValue="{{ true }}" />
       </view>
     </view>
 

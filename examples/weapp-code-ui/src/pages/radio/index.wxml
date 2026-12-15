@@ -30,7 +30,7 @@
         <text class="block text-sm font-semibold text-highlighted">Programmatic useComponentRef() Control</text>
         <text class="block text-xs text-muted mt-0.5">API synced snapshot: {{ componentRefLastValue }}</text>
       </view>
-      <c-radio-group id="programmatic-radio-group" default-value="pro">
+      <c-radio-group id="programmatic-radio-group" defaultValue="pro">
         <c-radio value="starter" label="Starter" />
         <c-radio value="pro" label="Pro" />
         <c-radio value="enterprise" label="Enterprise" />
@@ -77,13 +77,13 @@
       </view>
 
       <view class="flex flex-wrap gap-3">
-        <c-radio-group wx:for="{{ colors }}" wx:key="*this" color="{{ item }}" default-value="{{ item }}">
+        <c-radio-group wx:for="{{ colors }}" wx:key="*this" color="{{ item }}" defaultValue="{{ item }}">
           <c-radio value="{{ item }}" label="{{ item }}" />
         </c-radio-group>
       </view>
 
       <view class="flex flex-wrap items-center gap-4 pt-2 border-t border-muted">
-        <c-radio-group wx:for="{{ sizes }}" wx:key="*this" size="{{ item }}" default-value="{{ item }}">
+        <c-radio-group wx:for="{{ sizes }}" wx:key="*this" size="{{ item }}" defaultValue="{{ item }}">
           <c-radio value="{{ item }}" label="{{ item }}" />
         </c-radio-group>
       </view>
@@ -104,14 +104,14 @@
         </c-radio-group>
 
         <view class="flex flex-wrap gap-3 pt-2 border-t border-muted">
-          <c-radio-group default-value="" invalid="{{ true }}">
+          <c-radio-group defaultValue="" invalid="{{ true }}">
             <c-radio value="err" invalid="{{ true }}" label="Invalid" />
           </c-radio-group>
-          <c-radio-group default-value="dis" disabled="{{ true }}">
+          <c-radio-group defaultValue="dis" disabled="{{ true }}">
             <c-radio value="dis" disabled="{{ true }}" label="Disabled" />
           </c-radio-group>
-          <c-radio-group default-value="ro" read-only="{{ true }}">
-            <c-radio value="ro" read-only="{{ true }}" label="Read-Only" />
+          <c-radio-group defaultValue="ro" readOnly="{{ true }}">
+            <c-radio value="ro" readOnly="{{ true }}" label="Read-Only" />
           </c-radio-group>
         </view>
       </view>

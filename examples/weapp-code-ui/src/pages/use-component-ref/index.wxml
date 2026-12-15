@@ -14,7 +14,7 @@
       </view>
 
       <c-form-field label="Username (#userInput)" help="Snapshot value synced to page.data.user">
-        <c-input id="userInput" placeholder="Enter handle..." leading-icon="i-lucide-user" clearable="{{ true }}" />
+        <c-input id="userInput" placeholder="Enter handle..." leadingIcon="i-lucide-user" clearable="{{ true }}" />
       </c-form-field>
 
       <c-pin-input id="otpInput" label="4-Digit Security OTP (#otpInput)" length="{{ 4 }}" highlight="{{ true }}" />

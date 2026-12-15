@@ -60,7 +60,7 @@
           <text class="text-xs text-muted leading-relaxed">
             Semantic dark-mode tokens and runtime CSS palette generation compiled across 36 components.
           </text>
-          <c-progress value="{{ 100 }}" color="success" size="xs" show-value="{{ true }}" />
+          <c-progress value="{{ 100 }}" color="success" size="xs" showValue="{{ true }}" />
         </view>
 
         <view slot="footer" class="flex items-center justify-end gap-2">

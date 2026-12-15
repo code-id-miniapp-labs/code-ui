@@ -380,9 +380,9 @@ Page({
 ```
 ::
 
-### Lazy Mounting & True Unmounting with Presence
+### Lazy Mounting & Unmounting with Presence
 
-Pair `wx:if="{{actionSheet.mounted}}"` with [`usePresence`](/composables/use-presence) and `bind:exitcomplete` so closed action sheets (or custom components extending `<c-action-sheet>`) stay unmounted until opened and detach cleanly after sliding out:
+Pair `wx:if="{{actionSheet.mounted}}"` with [`usePresence`](/composables/use-presence) and `bind:exitcomplete` so closed action sheets (or custom components wrapping `<c-action-sheet>`) stay unmounted until opened and unmount after sliding out:
 
 ::code-group
 ```html [index.wxml]

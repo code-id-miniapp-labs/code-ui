@@ -1,6 +1,6 @@
 ---
 title: Presence
-description: Mount/unmount animation primitive (<c-presence>) and parent-level presence helpers (usePresence, createPresenceBehavior) for animating exit transitions and truly unmounting heavy overlays such as custom <c-drawer>, <c-modal>, and <c-action-sheet> components.
+description: Mount/unmount animation component (<c-presence>) and helpers (usePresence, createPresenceBehavior) for running exit transitions before removing overlays from the tree.
 ---
 
 ## Overview
@@ -29,15 +29,15 @@ Use `<c-presence>` directly when animating inline panels, banners, or conditiona
 
 <c-presence
   present="{{ showPanel }}"
-  lazy-mount="{{ true }}"
-  unmount-on-exit="{{ true }}"
+  lazyMount="{{ true }}"
+  unmountOnExit="{{ true }}"
   duration="{{ 250 }}"
   className="block transition-all duration-250 ease-out"
   ui="{{ { root: showPanel ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-2 scale-95' } }}"
   bind:exitcomplete="onPanelExitComplete"
 >
   <view class="p-4 rounded-xl bg-elevated border border-default">
-    Animated content stays mounted during the 250ms exit animation, then unmounts cleanly.
+    Content stays mounted during the 250ms exit animation, then unmounts.
   </view>
 </c-presence>
 ```
@@ -60,11 +60,11 @@ Page({
 
 ::
 
-### Leveraging Presence with `<c-drawer>`, `<c-modal>`, and `<c-action-sheet>`
+### Using Presence with `<c-drawer>`, `<c-modal>`, and `<c-action-sheet>`
 
-All built-in overlay components (`<c-drawer>`, `<c-modal>`, `<c-action-sheet>`, `<c-popover>`, `<c-toast>`) emit `bind:exitcomplete` once their exit animation transitions from `closing` → `closed`.
+All overlay components (`<c-drawer>`, `<c-modal>`, `<c-action-sheet>`, `<c-popover>`, `<c-toast>`) emit `bind:exitcomplete` once their exit animation finishes (`closing` → `closed`).
 
-Use `usePresence` on the parent page to keep closed overlays completely unmounted (`mounted: false`) until opened, keep them mounted while animating out (`open: false, mounted: true`), and truly detach them once `bind:exitcomplete` fires (`mounted: false`):
+Use `usePresence` on the parent page to keep closed overlays unmounted (`mounted: false`), keep them mounted while animating out (`open: false, mounted: true`), and remove them once `bind:exitcomplete` fires (`mounted: false`):
 
 ::code-group
 
@@ -75,7 +75,7 @@ Use `usePresence` on the parent page to keep closed overlays completely unmounte
   <c-button label="Open Action Sheet" variant="outline" bind:tap="openSheet" />
 </view>
 
-<!-- Truly unmounted when closed; smooth slide-out before wx:if removes the subtree -->
+<!-- Unmounted when closed; animates out before wx:if removes the subtree -->
 <c-drawer
   wx:if="{{ drawer.mounted }}"
   open="{{ drawer.open }}"
@@ -93,7 +93,7 @@ Use `usePresence` on the parent page to keep closed overlays completely unmounte
   bind:close="closeModal"
   bind:exitcomplete="onModalExitComplete"
 >
-  <view>Modal subtree is detached cleanly after leave animation ends.</view>
+  <view>Modal subtree is removed after the leave animation ends.</view>
 </c-modal>
 
 <c-action-sheet
@@ -156,7 +156,7 @@ Page({
 
 ::
 
-### Leveraging Presence on Custom Components Wrapping `<c-drawer>` or `<c-modal>`
+### Using Presence on Custom Components Wrapping `<c-drawer>` or `<c-modal>`
 
 In real MiniProgram apps, complex overlays (such as a payment drawer, filter sheet, or confirmation modal) are commonly encapsulated inside their own custom components (for example `<filter-drawer>` extending `<c-drawer>` or `<confirm-modal>` extending `<c-modal>`).
 
@@ -187,7 +187,7 @@ Without Presence, keeping 5–10 closed custom drawers in page WXML mounts **all
     <c-input
       value="{{ keyword }}"
       placeholder="Search keyword..."
-      adjust-position="{{ false }}"
+      adjustPosition="{{ false }}"
       bind:change="onKeywordChange"
     />
     <c-switch checked="{{ onlyInStock }}" label="In stock only" bind:change="onStockChange" />

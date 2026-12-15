@@ -19,7 +19,7 @@
     </view>
     <slot wx:else name="description" />
     <view wx:if="{{mode !== 'native' && resolvedActions.length > 0}}" class="{{classes.actions}}" data-scope="toast" data-part="actions">
-      <c-button wx:for="{{resolvedActions}}" wx:key="index" label="{{item.label}}" icon="{{item.icon || ''}}" leading-icon="{{item.leadingIcon || ''}}" trailing-icon="{{item.trailingIcon || ''}}" loading="{{item.loading}}" loading-icon="{{item.loadingIcon}}" disabled="{{item.disabled}}" size="{{item.size}}" color="{{item.color}}" variant="{{item.variant}}" ui="{{item.ui}}" className="{{item.className}}" data-index="{{item.index}}" catch:tap="handleActionTap" />
+      <c-button wx:for="{{resolvedActions}}" wx:key="index" label="{{item.label}}" icon="{{item.icon || ''}}" leadingIcon="{{item.leadingIcon || ''}}" trailingIcon="{{item.trailingIcon || ''}}" loading="{{item.loading}}" loadingIcon="{{item.loadingIcon}}" disabled="{{item.disabled}}" size="{{item.size}}" color="{{item.color}}" variant="{{item.variant}}" ui="{{item.ui}}" className="{{item.className}}" data-index="{{item.index}}" catch:tap="handleActionTap" />
     </view>
     <slot wx:elif="{{mode !== 'native' && slots.actions}}" name="actions" />
   </view>
@@ -27,6 +27,6 @@
     <view wx:if="{{slots.close}}" aria-role="button" aria-label="Close" catchtap="handleCloseTap">
       <slot name="close" />
     </view>
-    <c-button wx:elif="{{resolvedClose}}" icon="{{resolvedClose.icon || ''}}" leading-icon="{{resolvedClose.leadingIcon || ''}}" trailing-icon="{{resolvedClose.trailingIcon || ''}}" label="{{resolvedClose.label || ''}}" loading="{{resolvedClose.loading || false}}" loading-icon="{{resolvedClose.loadingIcon || 'loading'}}" color="{{resolvedClose.color}}" variant="{{resolvedClose.variant}}" size="{{resolvedClose.size}}" disabled="{{resolvedClose.disabled || false}}" ui="{{resolvedClose.ui}}" className="{{resolvedClose.className}}" aria-label="Close" catch:tap="handleCloseTap" />
+    <c-button wx:elif="{{resolvedClose}}" icon="{{resolvedClose.icon || ''}}" leadingIcon="{{resolvedClose.leadingIcon || ''}}" trailingIcon="{{resolvedClose.trailingIcon || ''}}" label="{{resolvedClose.label || ''}}" loading="{{resolvedClose.loading || false}}" loadingIcon="{{resolvedClose.loadingIcon || 'loading'}}" color="{{resolvedClose.color}}" variant="{{resolvedClose.variant}}" size="{{resolvedClose.size}}" disabled="{{resolvedClose.disabled || false}}" ui="{{resolvedClose.ui}}" className="{{resolvedClose.className}}" aria-label="Close" catch:tap="handleCloseTap" />
   </view>
 </view>

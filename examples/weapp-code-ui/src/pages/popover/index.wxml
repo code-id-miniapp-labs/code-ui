@@ -4,7 +4,7 @@
     <!-- 1. Basic (Tap Trigger + Arrow) -->
     <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
       <text class="text-sm font-semibold text-highlighted">Basic (Tap Trigger & Arrow)</text>
-      <c-popover trigger-mode="tap" arrow="{{true}}" matchTriggerWidth="{{false}}">
+      <c-popover triggerMode="tap" arrow="{{true}}" matchTriggerWidth="{{false}}">
         <view slot="trigger" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-primary text-inverted text-sm font-medium">
           <text>Open Menu</text>
           <c-icon name="i-lucide-chevron-down" size="sm" />
@@ -45,7 +45,7 @@
       </text>
       <view class="flex justify-end">
         <view class="w-full">
-          <c-popover trigger-mode="tap" side="top" align="end" side-offset="{{8}}" arrow="{{true}}">
+          <c-popover triggerMode="tap" side="top" align="end" sideOffset="{{8}}" arrow="{{true}}">
             <view slot="trigger" class="w-full text-center px-3 py-2 rounded-lg border border-default bg-default text-sm font-medium">
               Top End
             </view>
@@ -59,7 +59,7 @@
     <!-- 4. Portal Mode -->
     <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
       <text class="text-sm font-semibold text-highlighted">Portal (&lt;root-portal&gt;)</text>
-      <c-popover trigger-mode="tap" portal="{{true}}" arrow="{{true}}">
+      <c-popover triggerMode="tap" portal="{{true}}" arrow="{{true}}">
         <view slot="trigger" class="inline-flex items-center px-3 py-2 rounded-lg bg-elevated text-default text-sm font-medium">
           Open in Portal
         </view>

@@ -30,17 +30,17 @@
       <c-form
         id="registration-form"
         disabled="{{ formDisabled }}"
-        validate-on="{{ validateOn }}"
+        validateOn="{{ validateOn }}"
         bind:submit="handleRegistrationSubmit"
         bind:error="handleRegistrationError"
       >
         <view class="flex flex-col gap-3.5">
           <c-form-field name="username" label="Username" description="Your public display handle" hint="Min 3 chars" help="Letters, numbers, and underscores only" required="{{ true }}" rules="{{ usernameRules }}">
-            <c-input placeholder="e.g. alice_w" leading-icon="i-lucide-user" />
+            <c-input placeholder="e.g. alice_w" leadingIcon="i-lucide-user" />
           </c-form-field>
 
           <c-form-field name="email" label="Email Address" description="Account recovery notifications" required="{{ true }}" rules="{{ emailRules }}">
-            <c-input placeholder="name@example.com" leading-icon="i-lucide-mail" />
+            <c-input placeholder="name@example.com" leadingIcon="i-lucide-mail" />
           </c-form-field>
 
           <c-form-field name="pin" label="4-Digit Security PIN" description="Required for payout requests" required="{{ true }}" rules="{{ pinRules }}">
@@ -48,23 +48,23 @@
           </c-form-field>
 
           <c-form-field name="role" label="Workspace Role" required="{{ true }}" rules="{{ roleRules }}">
-            <c-radio-group items="{{ roleItems }}" orientation="horizontal" default-value="developer" />
+            <c-radio-group items="{{ roleItems }}" orientation="horizontal" defaultValue="developer" />
           </c-form-field>
 
           <c-form-field name="department" label="Department" description="Primary engineering group" required="{{ true }}" rules="{{ departmentRules }}">
-            <c-select items="{{ departmentItems }}" placeholder="Select department..." leading-icon="i-lucide-building-2" clearable="{{ true }}" />
+            <c-select items="{{ departmentItems }}" placeholder="Select department..." leadingIcon="i-lucide-building-2" clearable="{{ true }}" />
           </c-form-field>
 
           <c-form-field name="primaryStack" label="Primary Tech Stack (InputMenu)" description="Searchable combobox inside Form" required="{{ true }}" rules="{{ primaryStackRules }}">
-            <c-input-menu items="{{ skillItems }}" placeholder="Search stack..." leading-icon="i-lucide-layers" clearable="{{ true }}" />
+            <c-input-menu items="{{ skillItems }}" placeholder="Search stack..." leadingIcon="i-lucide-layers" clearable="{{ true }}" />
           </c-form-field>
 
           <c-form-field name="topics" label="Interests (Custom Rule)" required="{{ true }}" rules="{{ topicsRules }}">
-            <c-checkbox-group items="{{ topicItems }}" default-value="{{ ['components'] }}" />
+            <c-checkbox-group items="{{ topicItems }}" defaultValue="{{ ['components'] }}" />
           </c-form-field>
 
           <c-form-field name="satisfaction" label="Experience Rating (Slider)" hint="0-100">
-            <c-slider default-value="{{ 75 }}" min="{{ 0 }}" max="{{ 100 }}" show-value="{{ true }}" />
+            <c-slider defaultValue="{{ 75 }}" min="{{ 0 }}" max="{{ 100 }}" showValue="{{ true }}" />
           </c-form-field>
 
           <c-form-field name="newsletter">
@@ -132,7 +132,7 @@
 
       <c-form id="transfer-form" bind:submit="handleTransferSubmit" bind:error="handleTransferError">
         <c-form-field name="transferPin" label="6-Digit Transfer Authorization" required="{{ true }}" rules="{{ transferPinRules }}">
-          <c-pin-input length="{{ 6 }}" separator="{{ 3 }}" separator-char="-" />
+          <c-pin-input length="{{ 6 }}" separator="{{ 3 }}" separatorChar="-" />
         </c-form-field>
       </c-form>
       <view class="flex gap-2">
@@ -144,9 +144,9 @@
       <view class="pt-3 border-t border-muted">
         <c-form id="preferences-form" bind:submit="handlePreferencesSubmit">
           <view class="flex flex-col divide-y divide-muted">
-            <c-form-field name="notifications" className="py-2"><c-switch default-checked="{{ true }}" label="Push Notifications" /></c-form-field>
-            <c-form-field name="biometrics" className="py-2"><c-switch default-checked="{{ false }}" label="Biometric Login" /></c-form-field>
-            <c-form-field name="twoFactor" className="py-2"><c-switch default-checked="{{ true }}" label="2FA Recovery Prompts" /></c-form-field>
+            <c-form-field name="notifications" className="py-2"><c-switch defaultChecked="{{ true }}" label="Push Notifications" /></c-form-field>
+            <c-form-field name="biometrics" className="py-2"><c-switch defaultChecked="{{ false }}" label="Biometric Login" /></c-form-field>
+            <c-form-field name="twoFactor" className="py-2"><c-switch defaultChecked="{{ true }}" label="2FA Recovery Prompts" /></c-form-field>
           </view>
         </c-form>
         <view class="flex flex-wrap gap-2 mt-2">
@@ -170,21 +170,21 @@
       <c-form
         id="select-form"
         disabled="{{ formDisabled }}"
-        validate-on="{{ validateOn }}"
+        validateOn="{{ validateOn }}"
         bind:submit="handleSelectFormSubmit"
         bind:error="handleSelectFormError"
       >
         <view class="flex flex-col gap-3.5">
           <c-form-field name="country" label="Country / Region" description="Required single dropdown selection" required="{{ true }}" rules="{{ countryRules }}">
-            <c-select items="{{ countryItems }}" placeholder="Choose country..." leading-icon="i-lucide-globe" clearable="{{ true }}" />
+            <c-select items="{{ countryItems }}" placeholder="Choose country..." leadingIcon="i-lucide-globe" clearable="{{ true }}" />
           </c-form-field>
 
           <c-form-field name="skills" label="Core Skills (Min 2)" description="Multiple selection with custom validator" hint="Select >= 2" required="{{ true }}" rules="{{ skillsRules }}">
-            <c-select multiple="{{ true }}" items="{{ skillItems }}" placeholder="Pick at least 2 skills..." leading-icon="i-lucide-tags" clearable="{{ true }}" />
+            <c-select multiple="{{ true }}" items="{{ skillItems }}" placeholder="Pick at least 2 skills..." leadingIcon="i-lucide-tags" clearable="{{ true }}" />
           </c-form-field>
 
           <c-form-field name="city" label="Office City (Picker Mode)" description="WeChat picker-view bottom sheet inside Form" required="{{ true }}" rules="{{ cityRules }}">
-            <c-select mode="picker" title="Select City" items="{{ cityItems }}" placeholder="Choose city..." leading-icon="i-lucide-map-pin" />
+            <c-select mode="picker" title="Select City" items="{{ cityItems }}" placeholder="Choose city..." leadingIcon="i-lucide-map-pin" />
           </c-form-field>
         </view>
       </c-form>
@@ -215,21 +215,21 @@
       <c-form
         id="input-menu-form"
         disabled="{{ formDisabled }}"
-        validate-on="{{ validateOn }}"
+        validateOn="{{ validateOn }}"
         bind:submit="handleInputMenuFormSubmit"
         bind:error="handleInputMenuFormError"
       >
         <view class="flex flex-col gap-3.5">
           <c-form-field name="framework" label="Target Framework" description="Searchable single-select combobox" required="{{ true }}" rules="{{ frameworkRules }}">
-            <c-input-menu items="{{ frameworkItems }}" placeholder="Search framework..." leading-icon="i-lucide-code" clearable="{{ true }}" />
+            <c-input-menu items="{{ frameworkItems }}" placeholder="Search framework..." leadingIcon="i-lucide-code" clearable="{{ true }}" />
           </c-form-field>
 
           <c-form-field name="labels" label="Issue Labels (Min 2, Creatable)" description="Search or create new tags on the fly" hint="Select >= 2" required="{{ true }}" rules="{{ labelsRules }}">
-            <c-input-menu id="input-menu-labels" multiple="{{ true }}" items="{{ labelItems }}" create-item="always" create-icon="i-lucide-plus" placeholder="Search or create labels..." leading-icon="i-lucide-tags" clearable="{{ true }}" bind:create="onCreateFormLabel" />
+            <c-input-menu id="input-menu-labels" multiple="{{ true }}" items="{{ labelItems }}" createItem="always" createIcon="i-lucide-plus" placeholder="Search or create labels..." leadingIcon="i-lucide-tags" clearable="{{ true }}" bind:create="onCreateFormLabel" />
           </c-form-field>
 
           <c-form-field name="reviewer" label="Code Reviewer" description="Declarative c-input-menu-item children" required="{{ true }}" rules="{{ reviewerRules }}">
-            <c-input-menu placeholder="Search reviewer..." leading-icon="i-lucide-user-check" clearable="{{ true }}">
+            <c-input-menu placeholder="Search reviewer..." leadingIcon="i-lucide-user-check" clearable="{{ true }}">
               <c-input-menu-item value="alice" label="Alice Wang" description="Design Systems">
                 <c-avatar slot="leading" size="xs" text="Alice Wang" color="primary" />
               </c-input-menu-item>

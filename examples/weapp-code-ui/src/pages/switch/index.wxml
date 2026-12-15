@@ -41,10 +41,10 @@
         <text class="block text-sm font-semibold text-highlighted">Checked/Unchecked Icons, Loading & Slots</text>
         <text class="block text-xs text-muted mt-0.5">Thumb icons, spinner state & custom label/description slots.</text>
       </view>
-      <c-switch default-checked="{{ true }}" checked-icon="i-lucide-check" unchecked-icon="i-lucide-x" label="Confirm / Cancel Thumb Icons" />
-      <c-switch default-checked="{{ true }}" checked-icon="i-lucide-moon" unchecked-icon="i-lucide-sun" color="secondary" label="Day / Night Theme Icons" />
+      <c-switch defaultChecked="{{ true }}" checkedIcon="i-lucide-check" uncheckedIcon="i-lucide-x" label="Confirm / Cancel Thumb Icons" />
+      <c-switch defaultChecked="{{ true }}" checkedIcon="i-lucide-moon" uncheckedIcon="i-lucide-sun" color="secondary" label="Day / Night Theme Icons" />
       <c-switch checked="{{ true }}" loading="{{ true }}" color="primary" label="Loading State (Syncing...)" />
-      <c-switch default-checked="{{ true }}" color="success">
+      <c-switch defaultChecked="{{ true }}" color="success">
         <view slot="label" class="flex items-center gap-1.5">
           <text class="text-sm font-medium text-highlighted">Two-Factor Security</text>
           <c-badge label="Recommended" size="xs" color="success" variant="soft" />
@@ -61,13 +61,13 @@
       </view>
       <view class="flex flex-wrap gap-3">
         <view wx:for="{{ colors }}" wx:key="*this" class="flex items-center gap-1.5">
-          <c-switch default-checked="{{ true }}" color="{{ item }}" size="sm" />
+          <c-switch defaultChecked="{{ true }}" color="{{ item }}" size="sm" />
           <text class="text-xs text-muted">{{ item }}</text>
         </view>
       </view>
       <view class="flex flex-wrap items-center gap-4 pt-2 border-t border-muted">
         <view wx:for="{{ sizes }}" wx:key="*this" class="flex items-center gap-1.5">
-          <c-switch default-checked="{{ true }}" size="{{ item }}" color="primary" />
+          <c-switch defaultChecked="{{ true }}" size="{{ item }}" color="primary" />
           <text class="text-xs font-mono text-dimmed">{{ item }}</text>
         </view>
       </view>
@@ -81,7 +81,7 @@
       </view>
       <view class="flex flex-col gap-2">
         <c-switch disabled="{{ true }}" checked="{{ true }}" label="Disabled (Checked)" />
-        <c-switch read-only="{{ true }}" checked="{{ false }}" label="Read-Only Switch" />
+        <c-switch readOnly="{{ true }}" checked="{{ false }}" label="Read-Only Switch" />
         <c-switch invalid="{{ true }}" required="{{ true }}" label="Invalid / Required Switch" />
       </view>
 
@@ -91,7 +91,7 @@
             <c-switch checked="{{ formEmailNotifications }}" label="Email Digests" bind:change="onFormEmailNotificationsChange" />
           </c-form-field>
           <c-form-field name="agreement" required="{{ true }}" rules="{{ agreementRules }}">
-            <c-switch default-checked="{{ false }}" label="Accept Release Terms *" />
+            <c-switch defaultChecked="{{ false }}" label="Accept Release Terms *" />
           </c-form-field>
         </view>
       </c-form>

@@ -18,7 +18,7 @@
       description="{{item.description}}"
       content="{{item.content}}"
       icon="{{item.icon}}"
-      trailing-icon="{{item.trailingIcon}}"
+      trailingIcon="{{item.trailingIcon}}"
       disabled="{{item.disabled}}"
       open="{{item.isOpen}}"
       collapsible="{{collapsible}}"

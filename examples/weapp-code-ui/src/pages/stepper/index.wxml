@@ -53,8 +53,8 @@
         size="{{ size }}"
         bind:change="onStepChange"
       >
-        <c-stepper-item title="Cart" description="Review items" icon="i-lucide-shopping-cart" completed-icon="i-lucide-check" />
-        <c-stepper-item title="Shipping" description="Address info" icon="i-lucide-truck" completed-icon="i-lucide-sparkles" />
+        <c-stepper-item title="Cart" description="Review items" icon="i-lucide-shopping-cart" completedIcon="i-lucide-check" />
+        <c-stepper-item title="Shipping" description="Address info" icon="i-lucide-truck" completedIcon="i-lucide-sparkles" />
         <c-stepper-item title="Payment" description="Method & billing" icon="i-lucide-credit-card" />
         <c-stepper-item title="Locked Step" description="Disabled step" icon="i-lucide-lock" disabled="{{ true }}" />
       </c-stepper>

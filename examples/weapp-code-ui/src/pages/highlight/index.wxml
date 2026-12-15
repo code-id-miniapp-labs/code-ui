@@ -9,7 +9,7 @@
           Type a keyword to highlight matches in real time.
         </text>
       </view>
-      <c-input value="{{ searchQuery }}" placeholder="Type to highlight (e.g. payment, daily)..." leading-icon="i-lucide-search" clearable="{{ true }}" bind:change="onSearchInput" bind:clear="onSearchClear" />
+      <c-input value="{{ searchQuery }}" placeholder="Type to highlight (e.g. payment, daily)..." leadingIcon="i-lucide-search" clearable="{{ true }}" bind:change="onSearchInput" bind:clear="onSearchClear" />
       <view class="flex flex-wrap gap-3 pt-1">
         <c-switch checked="{{ ignoreCase }}" size="sm" label="ignoreCase" bind:change="onIgnoreCaseChange" />
         <c-switch checked="{{ matchAll }}" size="sm" label="matchAll" bind:change="onMatchAllChange" />
@@ -17,8 +17,8 @@
       </view>
       <view class="flex flex-col gap-2 pt-1">
         <view wx:for="{{ searchItems }}" wx:key="id" class="p-3 rounded-xl bg-muted border border-muted flex flex-col gap-1">
-          <c-highlight text="{{ item.title }}" query="{{ searchQuery }}" ignore-case="{{ ignoreCase }}" match-all="{{ matchAll }}" exact-match="{{ exactMatch }}" color="primary" variant="soft" class-name="text-sm font-semibold text-highlighted" />
-          <c-highlight text="{{ item.desc }}" query="{{ searchQuery }}" ignore-case="{{ ignoreCase }}" match-all="{{ matchAll }}" exact-match="{{ exactMatch }}" color="warning" variant="soft" size="xs" class-name="text-muted" />
+          <c-highlight text="{{ item.title }}" query="{{ searchQuery }}" ignoreCase="{{ ignoreCase }}" matchAll="{{ matchAll }}" exactMatch="{{ exactMatch }}" color="primary" variant="soft" className="text-sm font-semibold text-highlighted" />
+          <c-highlight text="{{ item.desc }}" query="{{ searchQuery }}" ignoreCase="{{ ignoreCase }}" matchAll="{{ matchAll }}" exactMatch="{{ exactMatch }}" color="warning" variant="soft" size="xs" className="text-muted" />
         </view>
       </view>
     </view>

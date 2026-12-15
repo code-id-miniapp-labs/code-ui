@@ -31,7 +31,7 @@
         value="{{ textValue }}"
         placeholder="Enter URL or text..."
         clearable="{{ true }}"
-        leading-icon="i-lucide-qr-code"
+        leadingIcon="i-lucide-qr-code"
         bind:change="onInputChange"
       />
 

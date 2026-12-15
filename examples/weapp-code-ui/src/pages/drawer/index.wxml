@@ -71,10 +71,10 @@
   slot="overlay"
   open="{{ drawerOpen }}"
   placement="{{ placement }}"
-  should-scale-background="{{ shouldScaleBackground }}"
-  scale-background="{{ scaleBackground }}"
-  scale-factor="{{ scaleFactor }}"
-  close-on-backdrop-click="{{ closeOnBackdropClick }}"
+  shouldScaleBackground="{{ shouldScaleBackground }}"
+  scaleBackground="{{ scaleBackground }}"
+  scaleFactor="{{ scaleFactor }}"
+  closeOnBackdropClick="{{ closeOnBackdropClick }}"
   close="{{ scenario === 'modal' ? customCloseProps : true }}"
   bind:openChange="onOpenChange"
   bind:close="onDrawerClose"
@@ -100,12 +100,12 @@
     <c-form id="drawer-form" bind:submit="onFormSubmit">
       <view class="flex flex-col gap-3">
         <c-form-field name="subject" label="Subject" required="{{ true }}">
-          <c-input adjust-position="{{ false }}" placeholder="Enter short subject..." />
+          <c-input adjustPosition="{{ false }}" placeholder="Enter short subject..." />
         </c-form-field>
         <c-form-field name="notes" label="Notes">
-          <c-textarea adjust-position="{{ false }}" placeholder="Keyboard height auto-adjusts drawer padding..." count="{{ true }}" maxlength="{{ 140 }}" />
+          <c-textarea adjustPosition="{{ false }}" placeholder="Keyboard height auto-adjusts drawer padding..." count="{{ true }}" maxlength="{{ 140 }}" />
         </c-form-field>
-        <c-button form-type="submit" block="{{ true }}" color="primary" label="Submit Feedback" />
+        <c-button formType="submit" block="{{ true }}" color="primary" label="Submit Feedback" />
       </view>
     </c-form>
   </view>
@@ -122,7 +122,7 @@
       type="number"
       otp="{{ true }}"
       label="Verification Code"
-      adjust-position="{{ false }}"
+      adjustPosition="{{ false }}"
       value="{{ otpCode }}"
       bind:change="onOtpChange"
       bind:complete="onOtpComplete"
@@ -144,7 +144,7 @@
       </text>
     </view>
     <c-input
-      adjust-position="{{ false }}"
+      adjustPosition="{{ false }}"
       placeholder="Layer 1 input (lifts Layer 1 when topmost)..."
       value="{{ stackedNote }}"
       bind:input="onStackedNoteInput"
@@ -177,8 +177,8 @@
   slot="overlay"
   open="{{ stackedDrawerOpen }}"
   placement="bottom"
-  should-scale-background="{{ false }}"
-  close-on-backdrop-click="{{ true }}"
+  shouldScaleBackground="{{ false }}"
+  closeOnBackdropClick="{{ true }}"
   bind:close="closeSecondStackedDrawer"
 >
   <view slot="header">
@@ -192,7 +192,7 @@
       type="number"
       otp="{{ true }}"
       label="Verification Code"
-      adjust-position="{{ false }}"
+      adjustPosition="{{ false }}"
       value="{{ stackedOtpCode }}"
       bind:change="onStackedOtpChange"
       bind:complete="onStackedOtpComplete"
