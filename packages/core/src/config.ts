@@ -199,6 +199,10 @@ export interface IconsConfig {
   chevronLeft?: string | undefined;
   /** Chevron for collapse / pagination */
   chevronUp?: string | undefined;
+  /** Double chevron for previous year navigation */
+  chevronsLeft?: string | undefined;
+  /** Double chevron for next year navigation */
+  chevronsRight?: string | undefined;
   /** Upload icon for dropzone / file-upload */
   upload?: string | undefined;
   /** File icon for uploaded file items */

@@ -123,6 +123,16 @@ const COMPONENT_CATALOG: ComponentCatalogItem[] = [
     highlights: ["autocomplete", "multiple tags", "createItem"],
   },
   {
+    id: "calendar",
+    name: "Calendar",
+    path: "/pages/calendar/index",
+    category: "form",
+    categoryLabel: "Form",
+    desc: "Zero-dependency standalone calendar with vertical/horizontal swiper, scrollable booking feed, header month/year switching & native picker-view mode.",
+    icon: "i-lucide-calendar",
+    highlights: ["range", "booking", "native"],
+  },
+  {
     id: "switch",
     name: "Switch",
     path: "/pages/switch/index",

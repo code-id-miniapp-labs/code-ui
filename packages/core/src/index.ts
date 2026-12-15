@@ -131,6 +131,7 @@ export { default as avatarGroupTheme } from "./theme/definitions/avatar-group";
 export { default as badgeTheme } from "./theme/definitions/badge";
 export { default as bannerTheme } from "./theme/definitions/banner";
 export { default as buttonTheme } from "./theme/definitions/button";
+export { default as calendarTheme } from "./theme/definitions/calendar";
 export { default as cardTheme } from "./theme/definitions/card";
 export { default as checkboxTheme } from "./theme/definitions/checkbox";
 export { default as checkboxGroupTheme } from "./theme/definitions/checkbox-group";

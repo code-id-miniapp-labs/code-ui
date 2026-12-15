@@ -1,0 +1,372 @@
+<view
+  id="{{calendar.rootProps.id}}"
+  class="{{classes.root}}"
+  data-scope="calendar"
+  data-part="root"
+  data-mode="{{mode}}"
+  data-view="{{calendar.view}}"
+  data-disabled="{{calendar.disabled}}"
+  data-readonly="{{calendar.readOnly}}"
+>
+  <block wx:if="{{mode === 'native'}}">
+    <view wx:if="{{slots.header}}" class="{{classes.header}}" data-scope="calendar" data-part="header">
+      <slot name="header" />
+    </view>
+    <view wx:if="{{slots.headerExtra}}" class="{{classes.headerExtra}}" data-scope="calendar" data-part="header-extra">
+      <slot name="headerExtra" />
+    </view>
+    <view wx:if="{{selectionMode === 'range'}}" class="{{classes.nativeRangeTabs}}" data-scope="calendar" data-part="native-range-tabs">
+      <view
+        class="{{classes.nativeRangeTab}} {{calendar.rangePhase === 'start' ? classes.nativeRangeTabActive : ''}}"
+        data-phase="start"
+        aria-role="button"
+        aria-selected="{{calendar.rangePhase === 'start'}}"
+        catchtap="handleRangePhaseTap"
+      >
+        <text class="{{classes.nativeRangeLabel}}">{{resolvedRangeStartTitle}}</text>
+        <text class="{{classes.nativeRangeValue}}">{{nativeRangeDisplay.startText}}</text>
+      </view>
+      <view
+        class="{{classes.nativeRangeTab}} {{calendar.rangePhase === 'end' ? classes.nativeRangeTabActive : ''}}"
+        data-phase="end"
+        aria-role="button"
+        aria-selected="{{calendar.rangePhase === 'end'}}"
+        catchtap="handleRangePhaseTap"
+      >
+        <text class="{{classes.nativeRangeLabel}}">{{resolvedRangeEndTitle}}</text>
+        <text class="{{classes.nativeRangeValue}}">{{nativeRangeDisplay.endText}}</text>
+      </view>
+    </view>
+    <view class="{{classes.body}}" data-scope="calendar" data-part="body">
+      <picker-view
+        wx:if="{{resolvedPickerColumns.length > 0}}"
+        class="{{classes.pickerView}}"
+        style="width: 100%; height: {{pickerViewHeight}}px;"
+        indicator-style="{{pickerIndicatorStyle}}"
+        mask-style="{{pickerMaskStyle}}"
+        value="{{calendar.pickerIndices}}"
+        bindchange="handlePickerChange"
+        bindpickstart="handlePickerStart"
+        bindpickend="handlePickerEnd"
+      >
+        <picker-view-column
+          wx:for="{{resolvedPickerColumns}}"
+          wx:for-item="col"
+          wx:for-index="colIndex"
+          wx:key="colIndex"
+          class="{{classes.pickerColumn}}"
+        >
+          <view
+            wx:for="{{col}}"
+            wx:key="value"
+            class="{{item.disabled ? classes.pickerItemDisabled : classes.pickerItem}}"
+            style="height: {{itemHeight}}px; line-height: {{itemHeight}}px;"
+          >
+            {{item.label}}
+          </view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+    <view wx:if="{{slots.footer}}" class="{{classes.footer}}" data-scope="calendar" data-part="footer">
+      <slot name="footer" />
+    </view>
+  </block>
+
+  <block wx:else>
+    <slot wx:if="{{slots.header}}" name="header" />
+    <view wx:elif="{{navigation !== 'scroll' || calendar.view !== 'day'}}" class="{{classes.header}}" data-scope="calendar" data-part="header">
+      <view class="{{classes.headerNav}}">
+        <view
+          wx:if="{{yearControls && navigation !== 'scroll'}}"
+          class="{{classes.navButton}} {{!calendar.canGoPrevYear ? classes.navButtonDisabled : ''}}"
+          data-scope="calendar"
+          data-part="prev-year"
+          aria-role="button"
+          aria-label="Previous year"
+          aria-disabled="{{!calendar.canGoPrevYear}}"
+          catchtap="handlePrevYear"
+        >
+          <slot wx:if="{{slots.prevYearIcon}}" name="prevYearIcon" />
+          <c-icon wx:else name="{{prevYearIcon}}" className="{{classes.navIcon}}" />
+        </view>
+        <view
+          wx:if="{{monthControls && navigation !== 'scroll'}}"
+          class="{{classes.navButton}} {{!calendar.canGoPrev ? classes.navButtonDisabled : ''}}"
+          data-scope="calendar"
+          data-part="prev-month"
+          aria-role="button"
+          aria-label="Previous month"
+          aria-disabled="{{!calendar.canGoPrev}}"
+          catchtap="handlePrevMonth"
+        >
+          <slot wx:if="{{slots.prevMonthIcon}}" name="prevMonthIcon" />
+          <c-icon wx:else name="{{prevMonthIcon}}" className="{{classes.navIcon}}" />
+        </view>
+      </view>
+
+      <view
+        class="{{classes.heading}}"
+        data-scope="calendar"
+        data-part="heading"
+        aria-role="button"
+        aria-label="{{headingText}}"
+        catchtap="handleHeadingTap"
+      >
+        <slot wx:if="{{slots.heading}}" name="heading" />
+        <text wx:else>{{headingText}}</text>
+      </view>
+
+      <view class="{{classes.headerNav}}">
+        <view
+          wx:if="{{monthControls && navigation !== 'scroll'}}"
+          class="{{classes.navButton}} {{!calendar.canGoNext ? classes.navButtonDisabled : ''}}"
+          data-scope="calendar"
+          data-part="next-month"
+          aria-role="button"
+          aria-label="Next month"
+          aria-disabled="{{!calendar.canGoNext}}"
+          catchtap="handleNextMonth"
+        >
+          <slot wx:if="{{slots.nextMonthIcon}}" name="nextMonthIcon" />
+          <c-icon wx:else name="{{nextMonthIcon}}" className="{{classes.navIcon}}" />
+        </view>
+        <view
+          wx:if="{{yearControls && navigation !== 'scroll'}}"
+          class="{{classes.navButton}} {{!calendar.canGoNextYear ? classes.navButtonDisabled : ''}}"
+          data-scope="calendar"
+          data-part="next-year"
+          aria-role="button"
+          aria-label="Next year"
+          aria-disabled="{{!calendar.canGoNextYear}}"
+          catchtap="handleNextYear"
+        >
+          <slot wx:if="{{slots.nextYearIcon}}" name="nextYearIcon" />
+          <c-icon wx:else name="{{nextYearIcon}}" className="{{classes.navIcon}}" />
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{slots.headerExtra}}" class="{{classes.headerExtra}}" data-scope="calendar" data-part="header-extra">
+      <slot name="headerExtra" />
+    </view>
+
+    <view class="{{classes.body}}" data-scope="calendar" data-part="body">
+      <block wx:if="{{calendar.view === 'day'}}">
+        <view class="{{classes.weekdays}}" data-scope="calendar" data-part="weekdays">
+          <view wx:for="{{resolvedWeekdays}}" wx:key="*this" class="{{classes.headCell}}" data-scope="calendar" data-part="head-cell">
+            {{item}}
+          </view>
+        </view>
+
+        <swiper
+          wx:if="{{navigation === 'swiper'}}"
+          vertical="{{swipeDirection === 'vertical'}}"
+          circular="{{true}}"
+          current="{{calendar.swiperIndex}}"
+          duration="{{swiperDuration}}"
+          class="{{classes.swiper}}"
+          style="height: {{resolvedGridHeight}}px;"
+          aria-role="grid"
+          aria-multiselectable="{{selectionMode === 'multiple'}}"
+          bindchange="handleSwiperChange"
+          bindanimationfinish="handleSwiperAnimationFinish"
+        >
+          <swiper-item wx:for="{{calendar.slides}}" wx:for-item="slide" wx:key="key">
+            <view class="{{classes.grid}}" data-scope="calendar" data-part="grid">
+              <view
+                wx:for="{{slide.days}}"
+                wx:key="iso"
+                class="{{classes.cell}}"
+                data-scope="calendar"
+                data-part="cell"
+              >
+                <view
+                  wx:if="{{!(item.outside && resolvedOutsideDays === 'hide')}}"
+                  class="{{classes.cellTrigger}} {{item.selState === 'selected' || item.selState === 'start-end' ? classes.cellSelected : item.selState === 'start' ? classes.cellRangeStart : item.selState === 'end' ? classes.cellRangeEnd : item.selState === 'middle' ? classes.cellRangeMiddle : ''}} {{showToday && item.today && item.selState === '' ? classes.cellToday : ''}} {{item.outside && item.selState === '' ? classes.cellOutside : ''}} {{item.unavailable ? classes.cellUnavailable : item.disabled ? classes.cellDisabled : ''}} {{cellMeta[item.iso].c || ''}}"
+                  data-scope="calendar"
+                  data-part="cell-trigger"
+                  data-iso="{{item.iso}}"
+                  data-selected="{{item.selState !== ''}}"
+                  data-disabled="{{!!item.disabled}}"
+                  aria-role="button"
+                  aria-label="{{item.iso}}"
+                  aria-selected="{{item.selState !== ''}}"
+                  aria-disabled="{{!!item.disabled}}"
+                  aria-current="{{item.today ? 'date' : ''}}"
+                  catchtap="handleDayTap"
+                >
+                  <text wx:if="{{cellMeta[item.iso].t}}" class="{{classes.cellTop}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].tc || '')}}">{{cellMeta[item.iso].t}}</text>
+                  <text class="{{classes.cellDay}}">{{item.day}}</text>
+                  <text wx:if="{{item.selState === 'start-end' && rangeSameDayLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeSameDayLabel}}</text>
+                  <text wx:elif="{{item.selState === 'start' && rangeStartLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeStartLabel}}</text>
+                  <text wx:elif="{{item.selState === 'end' && rangeEndLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeEndLabel}}</text>
+                  <text wx:elif="{{cellMeta[item.iso].b}}" class="{{classes.cellBottom}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].bc || '')}}">{{cellMeta[item.iso].b}}</text>
+                  <view wx:if="{{cellMeta[item.iso].dot}}" class="{{classes.cellDot}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'bg-current opacity-85' : (cellMeta[item.iso].dc || '')}}" aria-hidden="{{true}}" />
+                </view>
+              </view>
+            </view>
+          </swiper-item>
+        </swiper>
+
+        <scroll-view
+          wx:elif="{{navigation === 'scroll'}}"
+          scroll-y="{{true}}"
+          enhanced="{{true}}"
+          scroll-into-view="{{calendar.scrollIntoViewId}}"
+          scroll-with-animation="{{true}}"
+          class="{{classes.scrollView}}"
+          style="height: {{scrollHeight}}px;"
+          aria-role="grid"
+          aria-multiselectable="{{selectionMode === 'multiple'}}"
+        >
+          <view
+            wx:for="{{calendar.slides}}"
+            wx:for-item="slide"
+            wx:for-index="slideIndex"
+            wx:key="key"
+            id="{{slide.domId}}"
+            class="{{classes.monthSection}}"
+          >
+            <view class="{{classes.monthTitle}}" data-scope="calendar" data-part="month-title">
+              {{slideTitles[slideIndex]}}
+            </view>
+            <view class="{{classes.grid}}" data-scope="calendar" data-part="grid">
+              <view
+                wx:for="{{slide.days}}"
+                wx:key="iso"
+                class="{{classes.cell}}"
+                data-scope="calendar"
+                data-part="cell"
+              >
+                <view
+                  wx:if="{{!(item.outside && resolvedOutsideDays === 'hide')}}"
+                  class="{{classes.cellTrigger}} {{item.selState === 'selected' || item.selState === 'start-end' ? classes.cellSelected : item.selState === 'start' ? classes.cellRangeStart : item.selState === 'end' ? classes.cellRangeEnd : item.selState === 'middle' ? classes.cellRangeMiddle : ''}} {{showToday && item.today && item.selState === '' ? classes.cellToday : ''}} {{item.outside && item.selState === '' ? classes.cellOutside : ''}} {{item.unavailable ? classes.cellUnavailable : item.disabled ? classes.cellDisabled : ''}} {{cellMeta[item.iso].c || ''}}"
+                  data-scope="calendar"
+                  data-part="cell-trigger"
+                  data-iso="{{item.iso}}"
+                  data-selected="{{item.selState !== ''}}"
+                  data-disabled="{{!!item.disabled}}"
+                  aria-role="button"
+                  aria-label="{{item.iso}}"
+                  aria-selected="{{item.selState !== ''}}"
+                  aria-disabled="{{!!item.disabled}}"
+                  aria-current="{{item.today ? 'date' : ''}}"
+                  catchtap="handleDayTap"
+                >
+                  <text wx:if="{{cellMeta[item.iso].t}}" class="{{classes.cellTop}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].tc || '')}}">{{cellMeta[item.iso].t}}</text>
+                  <text class="{{classes.cellDay}}">{{item.day}}</text>
+                  <text wx:if="{{item.selState === 'start-end' && rangeSameDayLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeSameDayLabel}}</text>
+                  <text wx:elif="{{item.selState === 'start' && rangeStartLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeStartLabel}}</text>
+                  <text wx:elif="{{item.selState === 'end' && rangeEndLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeEndLabel}}</text>
+                  <text wx:elif="{{cellMeta[item.iso].b}}" class="{{classes.cellBottom}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].bc || '')}}">{{cellMeta[item.iso].b}}</text>
+                  <view wx:if="{{cellMeta[item.iso].dot}}" class="{{classes.cellDot}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'bg-current opacity-85' : (cellMeta[item.iso].dc || '')}}" aria-hidden="{{true}}" />
+                </view>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+
+        <view
+          wx:elif="{{calendar.slides.length > 0}}"
+          class="{{classes.grid}}"
+          data-scope="calendar"
+          data-part="grid"
+          aria-role="grid"
+          aria-multiselectable="{{selectionMode === 'multiple'}}"
+        >
+          <view
+            wx:for="{{calendar.slides[0].days}}"
+            wx:key="iso"
+            class="{{classes.cell}}"
+            data-scope="calendar"
+            data-part="cell"
+          >
+            <view
+              wx:if="{{!(item.outside && resolvedOutsideDays === 'hide')}}"
+              class="{{classes.cellTrigger}} {{item.selState === 'selected' || item.selState === 'start-end' ? classes.cellSelected : item.selState === 'start' ? classes.cellRangeStart : item.selState === 'end' ? classes.cellRangeEnd : item.selState === 'middle' ? classes.cellRangeMiddle : ''}} {{showToday && item.today && item.selState === '' ? classes.cellToday : ''}} {{item.outside && item.selState === '' ? classes.cellOutside : ''}} {{item.unavailable ? classes.cellUnavailable : item.disabled ? classes.cellDisabled : ''}} {{cellMeta[item.iso].c || ''}}"
+              data-scope="calendar"
+              data-part="cell-trigger"
+              data-iso="{{item.iso}}"
+              data-selected="{{item.selState !== ''}}"
+              data-disabled="{{!!item.disabled}}"
+              aria-role="button"
+              aria-label="{{item.iso}}"
+              aria-selected="{{item.selState !== ''}}"
+              aria-disabled="{{!!item.disabled}}"
+              aria-current="{{item.today ? 'date' : ''}}"
+              catchtap="handleDayTap"
+            >
+              <text wx:if="{{cellMeta[item.iso].t}}" class="{{classes.cellTop}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].tc || '')}}">{{cellMeta[item.iso].t}}</text>
+              <text class="{{classes.cellDay}}">{{item.day}}</text>
+              <text wx:if="{{item.selState === 'start-end' && rangeSameDayLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeSameDayLabel}}</text>
+              <text wx:elif="{{item.selState === 'start' && rangeStartLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeStartLabel}}</text>
+              <text wx:elif="{{item.selState === 'end' && rangeEndLabel}}" class="{{classes.cellBottom}} opacity-90">{{rangeEndLabel}}</text>
+              <text wx:elif="{{cellMeta[item.iso].b}}" class="{{classes.cellBottom}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'opacity-90' : (cellMeta[item.iso].bc || '')}}">{{cellMeta[item.iso].b}}</text>
+              <view wx:if="{{cellMeta[item.iso].dot}}" class="{{classes.cellDot}} {{item.selState === 'selected' || item.selState === 'start' || item.selState === 'end' || item.selState === 'start-end' ? 'bg-current opacity-85' : (cellMeta[item.iso].dc || '')}}" aria-hidden="{{true}}" />
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <view
+        wx:elif="{{calendar.view === 'month'}}"
+        class="{{classes.panelGrid}}"
+        data-scope="calendar"
+        data-part="panel-grid"
+        aria-role="grid"
+      >
+        <view
+          wx:for="{{resolvedMonthItems}}"
+          wx:key="month"
+          class="{{classes.panelCell}}"
+          data-scope="calendar"
+          data-part="panel-cell"
+        >
+          <view
+            class="{{classes.panelTrigger}} {{item.selected ? classes.panelTriggerSelected : ''}} {{item.current && !item.selected ? classes.panelTriggerToday : ''}} {{item.disabled ? classes.panelTriggerDisabled : ''}}"
+            data-month="{{item.month}}"
+            aria-role="button"
+            aria-label="{{item.iso}}"
+            aria-selected="{{item.selected}}"
+            aria-disabled="{{item.disabled}}"
+            catchtap="handleMonthTap"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+
+      <view
+        wx:elif="{{calendar.view === 'year'}}"
+        class="{{classes.panelGrid}}"
+        data-scope="calendar"
+        data-part="panel-grid"
+        aria-role="grid"
+      >
+        <view
+          wx:for="{{calendar.yearItems}}"
+          wx:key="year"
+          class="{{classes.panelCell}}"
+          data-scope="calendar"
+          data-part="panel-cell"
+        >
+          <view
+            class="{{classes.panelTrigger}} {{item.selected ? classes.panelTriggerSelected : ''}} {{item.current && !item.selected ? classes.panelTriggerToday : ''}} {{item.disabled ? classes.panelTriggerDisabled : ''}}"
+            data-year="{{item.year}}"
+            aria-role="button"
+            aria-label="{{item.iso}}"
+            aria-selected="{{item.selected}}"
+            aria-disabled="{{item.disabled}}"
+            catchtap="handleYearTap"
+          >
+            {{item.year}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{slots.footer}}" class="{{classes.footer}}" data-scope="calendar" data-part="footer">
+      <slot name="footer" />
+    </view>
+  </block>
+</view>
