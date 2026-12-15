@@ -7,6 +7,7 @@ export { default as avatarGroup } from "./avatar-group";
 export { default as badge } from "./badge";
 export { default as banner } from "./banner";
 export { default as button } from "./button";
+export { default as calendar } from "./calendar";
 export { default as card } from "./card";
 export { default as checkbox } from "./checkbox";
 export { default as checkboxGroup } from "./checkbox-group";

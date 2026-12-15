@@ -37,6 +37,10 @@ export default defineConfig({
         import.meta.dirname,
         "packages/machines/button/src",
       ),
+      "@code-id-labs/calendar": resolve(
+        import.meta.dirname,
+        "packages/machines/calendar/src",
+      ),
       "@code-id-labs/checkbox": resolve(
         import.meta.dirname,
         "packages/machines/checkbox/src",

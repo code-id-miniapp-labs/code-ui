@@ -42,6 +42,7 @@
     "@code-id-labs/accordion": "workspace:*",
     "@code-id-labs/accordion-item": "workspace:*",
     "@code-id-labs/banner": "workspace:*",
+    "@code-id-labs/calendar": "workspace:*",
     "@code-id-labs/checkbox": "workspace:*",
     "@code-id-labs/checkbox-group": "workspace:*",
     "@code-id-labs/input": "workspace:*",

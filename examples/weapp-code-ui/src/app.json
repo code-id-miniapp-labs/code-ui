@@ -5,6 +5,7 @@
     "pages/avatar/index",
     "pages/avatar-group/index",
     "pages/button/index",
+    "pages/calendar/index",
     "pages/card/index",
     "pages/chip/index",
     "pages/drawer/index",

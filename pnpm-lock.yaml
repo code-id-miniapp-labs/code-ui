@@ -48,6 +48,9 @@ importers:
       '@code-id-labs/banner':
         specifier: workspace:*
         version: link:../../packages/machines/banner
+      '@code-id-labs/calendar':
+        specifier: workspace:*
+        version: link:../../packages/machines/calendar
       '@code-id-labs/checkbox':
         specifier: workspace:*
         version: link:../../packages/machines/checkbox
@@ -187,6 +190,9 @@ importers:
       '@code-id-labs/button':
         specifier: workspace:*
         version: link:../machines/button
+      '@code-id-labs/calendar':
+        specifier: workspace:*
+        version: link:../machines/calendar
       '@code-id-labs/checkbox':
         specifier: workspace:*
         version: link:../machines/checkbox
@@ -528,6 +534,37 @@ importers:
       '@types/node':
         specifier: ^26.2.0
         version: 26.2.0
+      alien-signals:
+        specifier: ^3.2.1
+        version: 3.2.1
+      tsdown:
+        specifier: ^0.23.0
+        version: 0.23.0(@volar/typescript@2.4.28(typescript@5.9.3))(@vue/language-core@3.3.13)(oxc-resolver@11.24.2)(typescript@5.9.3)(vue-tsc@3.3.13(typescript@5.9.3))
+      typescript:
+        specifier: ^5.5.4
+        version: 5.9.3
+
+  packages/machines/calendar:
+    dependencies:
+      '@code-id-labs/anatomy':
+        specifier: workspace:*
+        version: link:../../anatomy
+      '@code-id-labs/context':
+        specifier: workspace:*
+        version: link:../../context
+      '@code-id-labs/core':
+        specifier: workspace:*
+        version: link:../../core
+      '@code-id-labs/form':
+        specifier: workspace:*
+        version: link:../form
+      '@code-id-labs/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      '@types/node':
+        specifier: ^26.2.0
+        version: 26.6.2
       alien-signals:
         specifier: ^3.2.1
         version: 3.2.1

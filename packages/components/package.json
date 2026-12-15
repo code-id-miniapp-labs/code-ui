@@ -76,6 +76,12 @@
       "require": "./dist/runtime/banner/index.js"
     },
     "./banner/*": "./dist/runtime/banner/*",
+    "./calendar": {
+      "types": "./dist/runtime/calendar/index.d.ts",
+      "import": "./dist/runtime/calendar/index.js",
+      "require": "./dist/runtime/calendar/index.js"
+    },
+    "./calendar/*": "./dist/runtime/calendar/*",
     "./card": {
       "types": "./dist/runtime/card/index.d.ts",
       "import": "./dist/runtime/card/index.js",
@@ -335,6 +341,7 @@
     "@code-id-labs/anatomy": "workspace:*",
     "@code-id-labs/banner": "workspace:*",
     "@code-id-labs/button": "workspace:*",
+    "@code-id-labs/calendar": "workspace:*",
     "@code-id-labs/checkbox": "workspace:*",
     "@code-id-labs/checkbox-group": "workspace:*",
     "@code-id-labs/context": "workspace:*",

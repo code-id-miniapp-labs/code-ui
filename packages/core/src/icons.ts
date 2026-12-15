@@ -30,6 +30,8 @@ export const BASE_ICON_PRESET = {
   chevronRight: "chevron-right",
   chevronLeft: "chevron-left",
   chevronUp: "chevron-up",
+  chevronsLeft: "chevrons-left",
+  chevronsRight: "chevrons-right",
   upload: "upload",
   file: "file",
   more: "ellipsis-vertical",
@@ -64,12 +66,16 @@ export const ICON_COLLECTION_PRESETS = {
   }),
   mdi: /* @__PURE__ */ mkPreset({
     more: "dots-vertical",
+    chevronsLeft: "chevron-double-left",
+    chevronsRight: "chevron-double-right",
   }),
   heroicons: /* @__PURE__ */ mkPreset({
     close: "x-mark",
     loading: "arrow-path",
     upload: "arrow-up-tray",
     file: "document",
+    chevronsLeft: "chevron-double-left",
+    chevronsRight: "chevron-double-right",
   }),
 } as const;
 

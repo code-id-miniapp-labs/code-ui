@@ -34,6 +34,12 @@ declare module "virtual:cui/theme/button" {
   export default theme;
 }
 
+declare module "virtual:cui/theme/calendar" {
+  import type { default as calendarTheme } from "@code-id-labs/core/src/theme/definitions/calendar";
+  const theme: ReturnType<typeof calendarTheme>;
+  export default theme;
+}
+
 declare module "virtual:cui/theme/card" {
   import type { default as cardTheme } from "@code-id-labs/core/src/theme/definitions/card";
   const theme: ReturnType<typeof cardTheme>;

@@ -3,6 +3,7 @@ export * from "@code-id-labs/accordion-item";
 export * from "@code-id-labs/banner";
 export * from "@code-id-labs/action-sheet";
 export * from "@code-id-labs/button";
+export * from "@code-id-labs/calendar";
 export * from "@code-id-labs/checkbox";
 export * from "@code-id-labs/checkbox-group";
 export * from "@code-id-labs/drawer";

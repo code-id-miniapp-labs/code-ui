@@ -9,6 +9,7 @@
     "cui-action-sheet": "runtime/action-sheet/index",
     "cui-app": "runtime/app/index",
     "cui-button": "runtime/button/index",
+    "cui-calendar": "runtime/calendar/index",
     "cui-card": "runtime/card/index",
     "cui-avatar": "runtime/avatar/index",
     "cui-avatar-group": "runtime/avatar-group/index",

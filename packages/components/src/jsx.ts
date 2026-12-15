@@ -38,6 +38,27 @@ import type {
   ButtonVariant,
 } from "@code-id-labs/button";
 import type {
+  CalendarChangeDetails,
+  CalendarColor,
+  CalendarDateMeta,
+  CalendarFormatterInput,
+  CalendarGranularity,
+  CalendarLabels,
+  CalendarMode,
+  CalendarMonthChangeDetails,
+  CalendarNavigation,
+  CalendarOutsideDays,
+  CalendarRangeErrorDetails,
+  CalendarSelectDetails,
+  CalendarSelectionMode,
+  CalendarSize,
+  CalendarSwipeDirection,
+  CalendarUI,
+  CalendarValueInput,
+  CalendarVariant,
+  CalendarViewChangeDetails,
+} from "@code-id-labs/calendar";
+import type {
   CheckboxCheckedChangeDetails,
   CheckboxColor,
   CheckboxSize,
@@ -973,6 +994,86 @@ export interface CuiActionSheetElementProps extends CuiCommonElementProps {
   onCloseTriggerTap?: (event: WechatMiniprogram.CustomEvent) => void;
 }
 
+export interface CuiCalendarElementProps extends CuiCommonElementProps {
+  ui?: CalendarUI;
+  value?: CalendarValueInput;
+  defaultValue?: CalendarValueInput;
+  mode?: CalendarMode;
+  selectionMode?: CalendarSelectionMode;
+  granularity?: CalendarGranularity;
+  navigation?: CalendarNavigation;
+  swipeDirection?: CalendarSwipeDirection;
+  placeholder?: string | number | Date | null;
+  defaultPlaceholder?: string | number | Date | null;
+  minDate?: string | number | Date | null;
+  maxDate?: string | number | Date | null;
+  weekStartsOn?: number;
+  fixedWeeks?: boolean;
+  outsideDays?: CalendarOutsideDays;
+  dates?: Record<string, CalendarDateMeta> | null;
+  disabledDates?: string[];
+  disabledWeekdays?: number[];
+  isDateDisabled?: ((iso: string) => boolean) | null;
+  dayFormatter?:
+    | ((cell: CalendarFormatterInput) => Partial<CalendarDateMeta> | void)
+    | null;
+  minRange?: number | null;
+  maxRange?: number | null;
+  allowSameDay?: boolean;
+  allowDisabledInRange?: boolean;
+  maxSelect?: number | null;
+  numberOfMonths?: number;
+  viewControl?: boolean;
+  monthControls?: boolean;
+  yearControls?: boolean;
+  showToday?: boolean;
+  todayText?: string;
+  rangeStartLabel?: string;
+  rangeEndLabel?: string;
+  rangeSameDayLabel?: string;
+  rangeStartTitle?: string;
+  rangeEndTitle?: string;
+  labels?: CalendarLabels | null;
+  headingFormat?: string;
+  monthNames?: string[] | null;
+  shortMonthNames?: string[] | null;
+  weekdayLabels?: string[] | null;
+  prevMonthIcon?: string;
+  nextMonthIcon?: string;
+  prevYearIcon?: string;
+  nextYearIcon?: string;
+  gridHeight?: number;
+  scrollHeight?: number;
+  swiperDuration?: number;
+  itemHeight?: number;
+  color?: CalendarColor;
+  variant?: CalendarVariant;
+  size?: CalendarSize | "";
+  disabled?: boolean;
+  readOnly?: boolean;
+  invalid?: boolean | null;
+  name?: string;
+  form?: string;
+  onChange?: (
+    event: WechatMiniprogram.CustomEvent<CalendarChangeDetails>,
+  ) => void;
+  onSelect?: (
+    event: WechatMiniprogram.CustomEvent<CalendarSelectDetails>,
+  ) => void;
+  onMonthChange?: (
+    event: WechatMiniprogram.CustomEvent<CalendarMonthChangeDetails>,
+  ) => void;
+  onViewChange?: (
+    event: WechatMiniprogram.CustomEvent<CalendarViewChangeDetails>,
+  ) => void;
+  onRangeError?: (
+    event: WechatMiniprogram.CustomEvent<CalendarRangeErrorDetails>,
+  ) => void;
+  onPickstart?: (event: WechatMiniprogram.CustomEvent) => void;
+  onPickend?: (event: WechatMiniprogram.CustomEvent) => void;
+}
+
+
 export interface CuiSwipeCellElementProps extends CuiCommonElementProps {
   ui?: SwipeCellUI;
   disabled?: boolean;
@@ -1395,4 +1496,84 @@ export interface CuiTourElementProps extends CuiCommonElementProps {
   onBackdropTap?: (event: WechatMiniprogram.CustomEvent) => void;
   onCloseTriggerTap?: (event: WechatMiniprogram.CustomEvent) => void;
 }
+
+export interface CuiCalendarElementProps extends CuiCommonElementProps {
+  ui?: CalendarUI;
+  value?: CalendarValueInput;
+  defaultValue?: CalendarValueInput;
+  mode?: CalendarMode;
+  selectionMode?: CalendarSelectionMode;
+  granularity?: CalendarGranularity;
+  navigation?: CalendarNavigation;
+  swipeDirection?: CalendarSwipeDirection;
+  placeholder?: string | number | Date | null;
+  defaultPlaceholder?: string | number | Date | null;
+  minDate?: string | number | Date | null;
+  maxDate?: string | number | Date | null;
+  weekStartsOn?: number;
+  fixedWeeks?: boolean;
+  outsideDays?: CalendarOutsideDays;
+  dates?: Record<string, CalendarDateMeta> | null;
+  disabledDates?: string[];
+  disabledWeekdays?: number[];
+  isDateDisabled?: ((iso: string) => boolean) | null;
+  dayFormatter?:
+    | ((cell: CalendarFormatterInput) => Partial<CalendarDateMeta> | void)
+    | null;
+  minRange?: number | null;
+  maxRange?: number | null;
+  allowSameDay?: boolean;
+  allowDisabledInRange?: boolean;
+  maxSelect?: number | null;
+  numberOfMonths?: number;
+  viewControl?: boolean;
+  monthControls?: boolean;
+  yearControls?: boolean;
+  showToday?: boolean;
+  todayText?: string;
+  rangeStartLabel?: string;
+  rangeEndLabel?: string;
+  rangeSameDayLabel?: string;
+  rangeStartTitle?: string;
+  rangeEndTitle?: string;
+  labels?: CalendarLabels | null;
+  headingFormat?: string;
+  monthNames?: string[] | null;
+  shortMonthNames?: string[] | null;
+  weekdayLabels?: string[] | null;
+  prevMonthIcon?: string;
+  nextMonthIcon?: string;
+  prevYearIcon?: string;
+  nextYearIcon?: string;
+  gridHeight?: number;
+  scrollHeight?: number;
+  swiperDuration?: number;
+  itemHeight?: number;
+  color?: CalendarColor;
+  variant?: CalendarVariant;
+  size?: CalendarSize | "";
+  disabled?: boolean;
+  readOnly?: boolean;
+  invalid?: boolean | null;
+  name?: string;
+  form?: string;
+  onChange?: (
+    event: WechatMiniprogram.CustomEvent<CalendarChangeDetails>,
+  ) => void;
+  onSelect?: (
+    event: WechatMiniprogram.CustomEvent<CalendarSelectDetails>,
+  ) => void;
+  onMonthChange?: (
+    event: WechatMiniprogram.CustomEvent<CalendarMonthChangeDetails>,
+  ) => void;
+  onViewChange?: (
+    event: WechatMiniprogram.CustomEvent<CalendarViewChangeDetails>,
+  ) => void;
+  onRangeError?: (
+    event: WechatMiniprogram.CustomEvent<CalendarRangeErrorDetails>,
+  ) => void;
+  onPickstart?: (event: WechatMiniprogram.CustomEvent) => void;
+  onPickend?: (event: WechatMiniprogram.CustomEvent) => void;
+}
+
 
