@@ -178,13 +178,13 @@ Page({
   onRangeChange(
     e: WechatMiniprogram.CustomEvent<{
       value: CalendarRangeValue;
-      nights: number;
+      dates: string[];
       complete: boolean;
     }>,
   ) {
     this.setData({ range: e.detail.value });
     if (e.detail.complete) {
-      console.log(`Selected ${e.detail.nights} nights`);
+      console.log("Selected range:", e.detail.dates);
     }
   },
   onRangeError(e: WechatMiniprogram.CustomEvent<{ reason: string }>) {
@@ -255,11 +255,16 @@ Page({
     } as Record<string, CalendarDateMeta>,
   },
   onBookingChange(
-    e: WechatMiniprogram.CustomEvent<{ value: CalendarRangeValue; nights: number }>,
+    e: WechatMiniprogram.CustomEvent<{ value: CalendarRangeValue; complete: boolean }>,
   ) {
+    const { start, end } = e.detail.value ?? {};
+    const nights =
+      start && end
+        ? Math.max(0, Math.round((new Date(end).getTime() - new Date(start).getTime()) / 86400000))
+        : 0;
     this.setData({
       bookingRange: e.detail.value,
-      nights: e.detail.nights,
+      nights,
     });
   },
   onBookingError(e: WechatMiniprogram.CustomEvent<{ reason: string }>) {
@@ -598,7 +603,7 @@ export interface CalendarRangeValue {
 
 | Event | Detail Payload | Description |
 | --- | --- | --- |
-| `bind:change` | `{ value, dates, nights, complete }` | Fired when the selected value changes. |
+| `bind:change` | `{ value, dates, complete }` | Fired when the selected value changes. |
 | `bind:select` | `{ date, value, phase }` | Fired when a day, month, or year cell is tapped. |
 | `bind:monthchange` | `{ year, month, viewDate }` | Fired when the visible month/year changes. |
 | `bind:viewchange` | `{ view }` | Fired when switching between `"day"`, `"month"`, and `"year"` views. |

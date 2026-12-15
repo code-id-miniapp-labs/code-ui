@@ -29,7 +29,6 @@ describe("calendarMachine (@code-id-labs/calendar)", () => {
     expect(onChange).toHaveBeenLastCalledWith({
       value: "2026-12-20",
       dates: ["2026-12-20"],
-      nights: 0,
       complete: true,
     });
 
@@ -175,7 +174,6 @@ describe("calendarMachine (@code-id-labs/calendar)", () => {
     expect(onChange).toHaveBeenLastCalledWith({
       value: { start: "2026-12-10", end: "2026-12-13" },
       dates: ["2026-12-10", "2026-12-13"],
-      nights: 3,
       complete: true,
     });
     machine.stop();

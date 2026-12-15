@@ -91,7 +91,7 @@ All slot names are camelCase and compiled via `@code-id-labs/compiler`:
 
 | Event | Detail Payload | Description |
 |---|---|---|
-| `bind:change` | `{ value, dates, nights, complete }` | Emitted when the calendar value updates. |
+| `bind:change` | `{ value, dates, complete }` | Emitted when the calendar value updates. |
 | `bind:select` | `{ date, value, phase }` | Emitted when a user taps a day, month, or year cell. |
 | `bind:monthchange` | `{ year, month, viewDate }` | Emitted when the visible month/year changes via swipe, arrows, or picker. |
 | `bind:viewchange` | `{ view }` | Emitted when switching between `"day"`, `"month"`, and `"year"` views. |
