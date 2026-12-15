@@ -254,6 +254,7 @@ Whenever the component exposes ANY `<slot />` or `<slot name="..." />`:
 - **Thin Adapter Rule**: Never rely on DOM measurements or imperative slot probing; render strictly from props, machine API (`this.data.<name>`), `computed` fields, `classes`, and `slots`.
 - **Static Literals**: Add static `data-scope="<name>"` and `data-part="<part>"` directly on elements.
 - **WeChat ARIA**: Use `aria-role="..."` (e.g. `aria-role="button"`), NEVER `role="..."`, NEVER `tabindex`, and ONLY documented WeChat `aria-*` attributes (enforced by `packages/components/tests/wxml-aria.test.ts`).
+- **Custom Component Prop Casing (`camelCase`)**: Always pass props on `<c-*>` tags in `camelCase` (`leadingIcon`, `className`, `selectionMode`, `closeOnBackdropClick`), never `kebab-case`, in runtime `.wxml`, `.spec.md`, docs, and example pages (keep `kebab-case` only for native WeChat tags, `data-*`, `aria-*`, and directives; enforced by `packages/components/tests/wxml-prop-casing.test.ts`).
 - **Slot Classes**: Bind theme classes using `{{classes.<part>}}`.
 - **Pass-through Props**: Bind props directly (`{{label}}`, `{{icon}}`, `{{title}}`) instead of fallback expressions (`{{cBtn.label || label}}`).
 - **WeChat Slot Fallbacks**: WeChat `<slot>` does NOT support default fallback markup inside `<slot>` (e.g. `<slot name="label">fallback</slot>` discards `fallback`). Always use conditional rendering:

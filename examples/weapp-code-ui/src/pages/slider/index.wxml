@@ -15,7 +15,7 @@
 
       <c-slider
         label="Brightness"
-        show-value="{{ true }}"
+        showValue="{{ true }}"
         value="{{ singleValue }}"
         color="primary"
         bind:change="onSingleChange"
@@ -27,9 +27,9 @@
       <view class="pt-2 border-t border-muted">
         <c-slider
           label="Price Range ($)"
-          show-value="{{ true }}"
+          showValue="{{ true }}"
           value="{{ rangeValue }}"
-          min-steps-between-thumbs="{{ 10 }}"
+          minStepsBetweenThumbs="{{ 10 }}"
           color="secondary"
           bind:change="onRangeChange"
         />
@@ -43,9 +43,9 @@
         <text class="block text-xs text-muted mt-0.5">Discrete steps with labeled marks, min=10/max=50 bounds & reversed fill.</text>
       </view>
 
-      <c-slider label="Temperature" show-value="{{ true }}" default-value="{{ stepValue }}" step="{{ 25 }}" marks="{{ marks }}" color="warning" />
-      <c-slider label="Bounded Range (10 to 50, step 5)" show-value="{{ true }}" min="{{ 10 }}" max="{{ 50 }}" step="{{ 5 }}" default-value="{{ 30 }}" color="info" />
-      <c-slider label="Inverted Track (Right-to-Left)" show-value="{{ true }}" default-value="{{ invertedValue }}" inverted="{{ true }}" color="danger" />
+      <c-slider label="Temperature" showValue="{{ true }}" defaultValue="{{ stepValue }}" step="{{ 25 }}" marks="{{ marks }}" color="warning" />
+      <c-slider label="Bounded Range (10 to 50, step 5)" showValue="{{ true }}" min="{{ 10 }}" max="{{ 50 }}" step="{{ 5 }}" defaultValue="{{ 30 }}" color="info" />
+      <c-slider label="Inverted Track (Right-to-Left)" showValue="{{ true }}" defaultValue="{{ invertedValue }}" inverted="{{ true }}" color="danger" />
     </view>
 
     <!-- 3. Vertical Orientation & Custom Slots -->
@@ -57,21 +57,21 @@
 
       <view class="flex items-center justify-around h-44 py-2">
         <view class="h-full flex flex-col items-center gap-2">
-          <c-slider orientation="vertical" default-value="{{ 70 }}" color="primary" size="sm" />
+          <c-slider orientation="vertical" defaultValue="{{ 70 }}" color="primary" size="sm" />
           <text class="text-[11px] text-dimmed">Bass</text>
         </view>
         <view class="h-full flex flex-col items-center gap-2">
-          <c-slider orientation="vertical" default-value="{{ 45 }}" color="secondary" size="md" />
+          <c-slider orientation="vertical" defaultValue="{{ 45 }}" color="secondary" size="md" />
           <text class="text-[11px] text-dimmed">Mid</text>
         </view>
         <view class="h-full flex flex-col items-center gap-2">
-          <c-slider orientation="vertical" default-value="{{ 85 }}" color="success" size="lg" />
+          <c-slider orientation="vertical" defaultValue="{{ 85 }}" color="success" size="lg" />
           <text class="text-[11px] text-dimmed">Master</text>
         </view>
       </view>
 
       <view class="pt-3 border-t border-muted">
-        <c-slider default-value="{{ 60 }}" color="primary" size="lg">
+        <c-slider defaultValue="{{ 60 }}" color="primary" size="lg">
           <view slot="label" class="flex items-center gap-1.5">
             <c-icon name="i-lucide-sliders" size="xs" color="primary" />
             <text class="text-xs font-semibold text-highlighted">Audio Gain</text>
@@ -90,15 +90,15 @@
         <text class="block text-xs text-muted mt-0.5">All 7 colors, xs-xl sizes, disabled, readOnly & invalid states.</text>
       </view>
       <view class="flex flex-col gap-3">
-        <c-slider wx:for="{{ colors }}" wx:key="*this" default-value="{{ 50 + index * 5 }}" color="{{ item }}" />
+        <c-slider wx:for="{{ colors }}" wx:key="*this" defaultValue="{{ 50 + index * 5 }}" color="{{ item }}" />
       </view>
       <view class="flex flex-col gap-3 pt-2 border-t border-muted">
-        <c-slider wx:for="{{ sizes }}" wx:key="*this" default-value="{{ 65 }}" size="{{ item }}" color="primary" />
+        <c-slider wx:for="{{ sizes }}" wx:key="*this" defaultValue="{{ 65 }}" size="{{ item }}" color="primary" />
       </view>
       <view class="flex flex-col gap-3 pt-2 border-t border-muted">
-        <c-slider label="Disabled" default-value="{{ 40 }}" disabled="{{ true }}" />
-        <c-slider label="Read-Only" default-value="{{ 75 }}" read-only="{{ true }}" />
-        <c-slider label="Invalid" default-value="{{ 20 }}" invalid="{{ true }}" />
+        <c-slider label="Disabled" defaultValue="{{ 40 }}" disabled="{{ true }}" />
+        <c-slider label="Read-Only" defaultValue="{{ 75 }}" readOnly="{{ true }}" />
+        <c-slider label="Invalid" defaultValue="{{ 20 }}" invalid="{{ true }}" />
       </view>
     </view>
 
@@ -110,7 +110,7 @@
       </view>
       <c-form id="slider-demo-form" bind:submit="handleFormSubmit" bind:error="handleFormError">
         <c-form-field name="budget" label="Daily Budget ($40 min)" required="{{ true }}" rules="{{ budgetRules }}">
-          <c-slider value="{{ formBudgetValue }}" show-value="{{ true }}" bind:change="onFormBudgetChange" />
+          <c-slider value="{{ formBudgetValue }}" showValue="{{ true }}" bind:change="onFormBudgetChange" />
         </c-form-field>
       </c-form>
       <view class="flex flex-wrap gap-2">

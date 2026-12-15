@@ -80,7 +80,7 @@
         left="{{ leftActions }}"
         right="{{ rightMulti }}"
         variant="outline"
-        class-name="rounded-xl"
+        className="rounded-xl"
         bind:openChange="onControlledOpenChange"
         bind:click="onActionClick"
       >

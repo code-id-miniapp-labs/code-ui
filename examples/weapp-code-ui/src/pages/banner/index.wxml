@@ -65,10 +65,10 @@
         <text class="block text-xs text-muted mt-0.5">solid, outline, soft, subtle, badge + actions, secondary & loading.</text>
       </view>
 
-      <c-banner mode="inline" color="primary" variant="solid" title="Pin Code Setup Guide!" description="Protect your account access" image="https://api.dicebear.com/7.x/shapes/svg?seed=pincode" image-shape="full" close="{{ true }}" actions="{{ pinCodeActions }}" bind:action="onPinCodeAction" />
+      <c-banner mode="inline" color="primary" variant="solid" title="Pin Code Setup Guide!" description="Protect your account access" image="https://api.dicebear.com/7.x/shapes/svg?seed=pincode" imageShape="full" close="{{ true }}" actions="{{ pinCodeActions }}" bind:action="onPinCodeAction" />
       <c-banner mode="inline" color="secondary" variant="soft" badge="NEW" title="Runtime Secondary Accent" description="Supports full theme color & dark surfaces." close="{{ true }}" actions="{{ promoActions }}" bind:action="onPromoAction" />
-      <c-banner mode="inline" color="success" variant="soft" badge="PROMO" title="50% Off Renewal" description="Apply code CODEUI50 at checkout." image="https://api.dicebear.com/7.x/shapes/svg?seed=promo" image-shape="rect" close="{{ true }}" actions="{{ promoActions }}" bind:action="onPromoAction" />
-      <c-banner mode="inline" color="neutral" variant="outline" image-position="right" caption="Security Alert" title="New sign-in detected" image="https://api.dicebear.com/7.x/shapes/svg?seed=security" image-shape="full" close="{{ true }}" actions="{{ securityActions }}" bind:action="onSecurityAction" />
+      <c-banner mode="inline" color="success" variant="soft" badge="PROMO" title="50% Off Renewal" description="Apply code CODEUI50 at checkout." image="https://api.dicebear.com/7.x/shapes/svg?seed=promo" imageShape="rect" close="{{ true }}" actions="{{ promoActions }}" bind:action="onPromoAction" />
+      <c-banner mode="inline" color="neutral" variant="outline" imagePosition="right" caption="Security Alert" title="New sign-in detected" image="https://api.dicebear.com/7.x/shapes/svg?seed=security" imageShape="full" close="{{ true }}" actions="{{ securityActions }}" bind:action="onSecurityAction" />
       <c-banner mode="inline" color="info" variant="subtle" title="Inline subtle announcement banner." close="{{ true }}" actions="{{ bottomBannerActions }}" bind:action="onInlineAction" bind:more="onInlineMore" />
 
       <view class="flex flex-col gap-2 pt-2 border-t border-muted">

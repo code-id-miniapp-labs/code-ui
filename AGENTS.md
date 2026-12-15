@@ -57,6 +57,9 @@ packages/
    - Child components MUST encapsulate their own slots and state.
    - All child components MUST link to their parent using behavior relations (`with<Domain>Item()`) with `setupRelations` registered on both parent (`relations.cui<Domain>Child`) and child (`relations.cui<Domain>Parent`).
    - Theme styling: avoid ad-hoc `dark:` classes that assume dark page backgrounds unless the container is explicitly dark. Ensure neutral tokens maintain clear contrast in light and dark modes.
+8. **WXML Prop Casing (`camelCase` for `<c-*>` Components)**:
+   - Always use **`camelCase`** for all custom component props on `<c-*>` tags in runtime WXML templates, component specs, docs, and examples (e.g., `selectionMode="range"`, `leadingIcon="..."`, `className="..."`, `closeOnBackdropClick="{{false}}"`), matching their JS/TS `properties` definitions.
+   - Keep **`kebab-case`** strictly for native WeChat built-in tags (`<button open-type>`, `<input adjust-position>`, `<scroll-view scroll-y>`, `<picker-view indicator-style>`), `data-*`, `aria-*`, and directives (`wx:*`, `bind:*`, `catch:*`). Enforced by `packages/components/tests/wxml-prop-casing.test.ts`.
 
 ## Quick Commands
 

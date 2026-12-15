@@ -8,7 +8,7 @@
         <text class="block text-xs text-muted mt-0.5">Selected: {{ basicValue || 'None' }}</text>
       </view>
       <c-input-menu searchTerm="{{searchTerm}}" bind:searchTermChange="onSearchTermChange" value="{{ basicValue }}" items="{{ basicItems }}" placeholder="Search status..." clearable="{{ true }}" arrow="{{ true }}" bind:change="onBasicChange" />
-      <c-input-menu items="{{ groupedItems }}" filter-fields="{{ ['label', 'description'] }}" placeholder="Search grouped items or descriptions..." />
+      <c-input-menu items="{{ groupedItems }}" filterFields="{{ ['label', 'description'] }}" placeholder="Search grouped items or descriptions..." />
     </view>
     <!-- 2. Multiple Selection with Removable Tags -->
     <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
@@ -18,7 +18,7 @@
           Selected count: {{ multipleValue.length }}
         </text>
       </view>
-      <c-input-menu multiple="{{ true }}" value="{{ multipleValue }}" items="{{ multipleItems }}" placeholder="Add fruits..." clearable="{{ true }}" leading-icon="i-lucide-tags" bind:change="onMultipleChange" />
+      <c-input-menu multiple="{{ true }}" value="{{ multipleValue }}" items="{{ multipleItems }}" placeholder="Add fruits..." clearable="{{ true }}" leadingIcon="i-lucide-tags" bind:change="onMultipleChange" />
     </view>
     <!-- 3. Create New Item (createItem) -->
     <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
@@ -28,7 +28,7 @@
           Type a new label to create and select it dynamically.
         </text>
       </view>
-      <c-input-menu multiple="{{ true }}" value="{{ creatableValue }}" items="{{ creatableItems }}" create-item="always" create-icon="i-lucide-plus" placeholder="Search or create tag..." bind:change="onCreatableChange" bind:create="onCreateTag" />
+      <c-input-menu multiple="{{ true }}" value="{{ creatableValue }}" items="{{ creatableItems }}" createItem="always" createIcon="i-lucide-plus" placeholder="Search or create tag..." bind:change="onCreatableChange" bind:create="onCreateTag" />
     </view>
     <!-- 4. Custom c-input-menu-item Composition -->
     <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
@@ -65,10 +65,10 @@
       </view>
       <c-input-menu
         value="{{ highlightValue }}"
-        search-term="{{ highlightSearchTerm }}"
+        searchTerm="{{ highlightSearchTerm }}"
         placeholder="Search bank or method (e.g. BNI, Debit)..."
         clearable="{{ true }}"
-        leading-icon="i-lucide-search"
+        leadingIcon="i-lucide-search"
         bind:change="onHighlightChange"
         bind:searchTermChange="onHighlightSearchChange"
       >
@@ -86,7 +86,7 @@
               color="primary"
               variant="soft"
               size="sm"
-              class-name="text-highlighted font-medium"
+              className="text-highlighted font-medium"
             />
             <c-highlight
               text="{{ item.description }}"
@@ -94,7 +94,7 @@
               color="warning"
               variant="text"
               size="xs"
-              class-name="text-muted"
+              className="text-muted"
             />
           </view>
         </c-input-menu-item>

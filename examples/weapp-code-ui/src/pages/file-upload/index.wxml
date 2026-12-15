@@ -49,9 +49,9 @@
         <text class="block text-sm font-semibold text-highlighted">Grid Layout & Media Filtering</text>
         <text class="block text-xs text-muted mt-0.5">2-column thumbnail grid plus image/video/messageFile filters.</text>
       </view>
-      <c-file-upload layout="grid" default-value="{{ sampleGridFiles }}" label="Photo Gallery Grid" description="Thumbnails arranged in responsive grid" />
+      <c-file-upload layout="grid" defaultValue="{{ sampleGridFiles }}" label="Photo Gallery Grid" description="Thumbnails arranged in responsive grid" />
       <view class="flex flex-col gap-3 pt-3 border-t border-muted">
-        <c-file-upload media-type="{{ ['image'] }}" accept="image/*" label="Images Only (Album & Camera)" />
+        <c-file-upload mediaType="{{ ['image'] }}" accept="image/*" label="Images Only (Album & Camera)" />
         <c-file-upload mode="messageFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.zip" label="WeChat Chat Documents" bind:reject="onHandleReject" />
       </view>
     </view>
@@ -64,8 +64,8 @@
       </view>
       <c-file-upload
         id="reject-demo"
-        max-files="{{ 2 }}"
-        max-size="{{ 102400 }}"
+        maxFiles="{{ 2 }}"
+        maxSize="{{ 102400 }}"
         accept=".pdf"
         label="Strict Rules (Max 2, 100KB, .pdf)"
         description="Try triggering rejection rules below"
@@ -93,8 +93,8 @@
       </view>
 
       <view class="flex flex-col gap-2.5 pt-2 border-t border-muted">
-        <c-file-upload disabled="{{ true }}" default-value="{{ sampleDisabledFiles }}" label="Disabled Uploader" />
-        <c-file-upload read-only="{{ true }}" default-value="{{ sampleReadOnlyFiles }}" label="Read-Only Previewer" />
+        <c-file-upload disabled="{{ true }}" defaultValue="{{ sampleDisabledFiles }}" label="Disabled Uploader" />
+        <c-file-upload readOnly="{{ true }}" defaultValue="{{ sampleReadOnlyFiles }}" label="Read-Only Previewer" />
         <c-file-upload variant="soft" ui="{{ { dropzone: 'border-dashed border-2 border-primary/40 bg-primary/5' } }}">
           <view class="flex flex-col items-center py-2 text-center">
             <view class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-1.5">
@@ -113,9 +113,9 @@
         <text class="block text-sm font-semibold text-highlighted">Form Validation Integration</text>
         <text class="block text-xs text-muted mt-0.5">Validates required attachment inside c-form.</text>
       </view>
-      <c-form id="upload-form" focus-on-error="{{ true }}" bind:submit="handleFormSubmit" bind:error="handleFormError">
+      <c-form id="upload-form" focusOnError="{{ true }}" bind:submit="handleFormSubmit" bind:error="handleFormError">
         <c-form-field name="proof" label="Proof of Identity" rules="{{ fileRules }}" required="{{ true }}">
-          <c-file-upload name="proof" max-files="{{ 1 }}" label="Attach ID Document" description="PNG, JPG or PDF" />
+          <c-file-upload name="proof" maxFiles="{{ 1 }}" label="Attach ID Document" description="PNG, JPG or PDF" />
         </c-form-field>
       </c-form>
       <view wx:if="{{ formStatus }}" class="p-2.5 rounded-xl text-xs bg-elevated border border-default text-toned">

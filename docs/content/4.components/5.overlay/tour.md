@@ -1,21 +1,21 @@
 ---
 title: Tour
-description: Guided product tour and spotlight walkthrough overlay for WeChat MiniProgram with tooltip, dialog, floating, and wait steps, automatic target border-radius detection, auto-scrolling, collision flipping, and step-scoped effects.
+description: Guided walkthrough and spotlight overlay supporting tooltip, dialog, floating, and wait steps with auto-scroll and edge flipping.
 ---
 
 ## Overview
 
-`c-tour` is a guided walkthrough and onboarding overlay inspired by Zag.js Tour and built for WeChat MiniProgram (`weapp`, both WebView and Skyline).
+`c-tour` renders a step-by-step walkthrough overlay for WeChat MiniProgram (WebView and Skyline).
 
 ### Features
 
-- **Four step presentation modes**: anchored spotlight `"tooltip"`, centered `"dialog"`, viewport-docked `"floating"`, and interactive `"wait"` steps.
-- **Smart spotlight cutout**: renders a seamless rounded cutout around target elements and automatically detects each target's computed `border-radius` (sharp `0px` for square nodes, concentric curves for rounded cards/buttons/pills), with optional manual override.
-- **Interactive pass-through or lock**: keeps the spotlighted target tappable by default (`preventInteraction="{{false}}"`), or locks target interaction globally or per step (`preventInteraction: true`).
-- **Auto-scroll & viewport collision flipping**: scrolls off-screen targets smoothly into view via `wx.pageScrollTo`, flips tooltip placement (`top` / `bottom` / `left` / `right`) when near viewport edges, and keeps the directional arrow aligned with the target center.
-- **Step-scoped side effects (`step.effect`)**: run setup logic when entering a step (such as expanding hidden panels, loading remote data, or calling `show()` to re-measure) with automatic cleanup on step exit or tour close.
-- **Ergonomic navigation & actions**: automatic `Back` / `Next` / `Finish` / optional `Skip` buttons out of the box, or per-step custom `actions` backed by `<c-button>`.
-- **Zero idle overhead**: renders inside `<root-portal>` and only mounts overlay DOM while visible (`tour.visible`). Pair with [`useTour`](/composables/use-tour) for one-time `startOnce()` onboarding persistence and zero `selectComponent` boilerplate.
+- **Four step types**: anchored `"tooltip"`, centered `"dialog"`, viewport-docked `"floating"`, and `"wait"` steps.
+- **Spotlight cutout**: Highlights target elements and reads each target's computed `border-radius` (with optional manual override).
+- **Target interaction control**: Keeps spotlighted elements tappable by default (`preventInteraction="{{false}}"`), or blocks interaction globally or per step (`preventInteraction: true`).
+- **Auto-scroll & edge flipping**: Scrolls off-screen targets into view via `wx.pageScrollTo`, flips tooltip placement (`top` / `bottom` / `left` / `right`) near viewport edges, and keeps the arrow aligned with the target center.
+- **Step effects (`step.effect`)**: Run setup logic when entering a step (such as opening a panel, fetching data, or calling `show()` to re-measure) with cleanup on step exit or close.
+- **Navigation buttons**: Built-in `Back`, `Next`, `Finish`, and optional `Skip` buttons, or custom per-step `actions` using `<c-button>`.
+- **Lazy overlay mounting**: Renders inside `<root-portal>` and only mounts overlay DOM while `tour.visible` is `true`. Pair with [`useTour`](/composables/use-tour) for one-time `startOnce()` onboarding state.
 
 ## Usage
 
@@ -29,13 +29,13 @@ Define an ordered array of `steps` and launch the tour via [`useTour`](/composab
 <c-button label="Start Tour" bind:tap="startTour" />
 
 <view id="tour-search" class="mt-4">
-  <c-input placeholder="Search workspace..." leading-icon="i-lucide-search" />
+  <c-input placeholder="Search workspace..." leadingIcon="i-lucide-search" />
 </view>
 
 <c-tour
   id="app-tour"
   steps="{{ steps }}"
-  skip-label="Skip"
+  skipLabel="Skip"
   bind:statusChange="onTourStatusChange"
 />
 ```
@@ -140,7 +140,7 @@ const steps: TourStepDetails[] = [
     id: "shortcuts",
     type: "floating",
     title: "Quick Tip",
-    description: "Docked cleanly above the bottom safe area without targeting a node.",
+    description: "Docked above the bottom safe area without targeting a node.",
     placement: "bottom",
   },
   // 4. Wait step requiring target interaction
@@ -170,10 +170,10 @@ When a `"tooltip"` or `"wait"` step specifies `target`:
 <c-tour
   id="locked-tour"
   steps="{{ steps }}"
-  spotlight-offset="{{ 10 }}"
-  spotlight-radius="{{ 0 }}"
-  prevent-interaction="{{ true }}"
-  close-on-interact-outside="{{ false }}"
+  spotlightOffset="{{ 10 }}"
+  spotlightRadius="{{ 0 }}"
+  preventInteraction="{{ true }}"
+  closeOnInteractOutside="{{ false }}"
 />
 ```
 
@@ -202,7 +202,7 @@ const steps: TourStepDetails[] = [
 
 ### Custom Step Actions & Default Navigation Labels
 
-When `step.actions` is omitted, `c-tour` renders automatic footer buttons controlled by `prev-label` (`"Back"`), `next-label` (`"Next"`), `done-label` (`"Finish"`), and optional `skip-label` (`""` — hidden until set).
+When `step.actions` is omitted, `c-tour` renders default footer buttons controlled by `prevLabel` (`"Back"`), `nextLabel` (`"Next"`), `doneLabel` (`"Finish"`), and optional `skipLabel` (`""`, hidden until set).
 
 Pass `actions` on any step to define custom labels, built-in commands (`"next"`, `"prev"`, `"skip"`, `"dismiss"`), `<c-button>` visual props (`color`, `variant`, `size`, `icon`, `leadingIcon`, `trailingIcon`, `disabled`), or custom callback handlers:
 
@@ -251,7 +251,7 @@ Keep `preventInteraction: false` so taps pass directly through the spotlight cut
   id="interactive-tour"
   steps="{{ guideSteps }}"
   color="info"
-  close-on-interact-outside="{{ false }}"
+  closeOnInteractOutside="{{ false }}"
 />
 ```
 
@@ -413,7 +413,7 @@ In WeChat MiniProgram, passing `steps="{{ steps }}"` through WXML `setData` JSON
 
 ### Controlled Open & Step
 
-Bind `open` and `step-id` for full page-level state control:
+Bind `open` and `stepId` to control tour state from the page:
 
 ::code-group
 
@@ -422,7 +422,7 @@ Bind `open` and `step-id` for full page-level state control:
 
 <c-tour
   open="{{ tourOpen }}"
-  step-id="{{ currentStepId }}"
+  stepId="{{ currentStepId }}"
   steps="{{ steps }}"
   bind:openChange="onOpenChange"
   bind:stepChange="onStepChange"
@@ -458,21 +458,21 @@ Page({
 
 ### Progress Indicators, Colors, Sizes & Close Trigger
 
-- **Progress indicator**: defaults to animated indicator dots (`progress-variant="dots"`). Switch to `"text"` for `"1 / N"` counters, or hide with `show-progress="{{false}}"`.
+- **Progress indicator**: defaults to indicator dots (`progressVariant="dots"`). Switch to `"text"` for `"1 / N"` counters, or hide with `showProgress="{{false}}"`.
 - **Colors & Sizes**: tint the spotlight border, step badge, active progress dot, and primary action button with `color` (`"primary"`, `"secondary"`, `"success"`, `"info"`, `"warning"`, `"danger"`, `"neutral"`), and scale spacing/typography with `size` (`"xs"`, `"sm"`, `"md"`, `"lg"`).
-- **Close button**: customize with `close-icon`, pass `<c-button>` overrides to `close`, or disable with `close="{{false}}"`.
+- **Close button**: customize with `closeIcon`, pass `<c-button>` overrides to `close`, or disable with `close="{{false}}"`.
 
 ```html [index.wxml]
 <c-tour
   steps="{{ steps }}"
   color="info"
   size="sm"
-  progress-variant="text"
-  prev-label="Previous"
-  next-label="Continue"
-  done-label="Got it"
-  skip-label="Skip"
-  close-icon="x"
+  progressVariant="text"
+  prevLabel="Previous"
+  nextLabel="Continue"
+  doneLabel="Got it"
+  skipLabel="Skip"
+  closeIcon="x"
 />
 ```
 
@@ -608,7 +608,7 @@ Click any active transition or event button below to simulate the `tour` state m
 | `bind:closeTriggerTap` | `void` | Fired when the close button is tapped. |
 
 ::callout{icon="i-lucide-terminal"}
-**Exposed API (`exportApi: true`)**: Access `open`, `visible`, `status`, `step`, `stepId`, `stepIndex`, `totalSteps`, `start(stepId?)`, `setOpen(open)`, `next()`, `prev()`, `goTo(stepIdOrIndex)`, `skip()`, `dismiss()`, `close()`, and `reposition()` directly on the component instance via `this.selectComponent("#my-tour")`, or drive them cleanly via [`useTour`](/composables/use-tour).
+**Exposed API (`exportApi: true`)**: Access `open`, `visible`, `status`, `step`, `stepId`, `stepIndex`, `totalSteps`, `start(stepId?)`, `setOpen(open)`, `next()`, `prev()`, `goTo(stepIdOrIndex)`, `skip()`, `dismiss()`, `close()`, and `reposition()` directly on the component instance via `this.selectComponent("#my-tour")`, or control them with [`useTour`](/composables/use-tour).
 ::
 
 ## Theme

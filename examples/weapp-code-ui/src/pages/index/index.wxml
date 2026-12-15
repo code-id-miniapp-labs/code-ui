@@ -74,7 +74,7 @@
           </view>
           <view class="flex items-center gap-2">
             <view class="flex-1 min-w-0">
-              <c-input value="{{ customHex }}" placeholder="e.g. #8b5cf6 or emerald" size="sm" clearable="{{ true }}" leading-icon="i-lucide-hash" bind:change="onCustomHexChange" bind:clear="onCustomHexClear" />
+              <c-input value="{{ customHex }}" placeholder="e.g. #8b5cf6 or emerald" size="sm" clearable="{{ true }}" leadingIcon="i-lucide-hash" bind:change="onCustomHexChange" bind:clear="onCustomHexClear" />
             </view>
             <c-button size="sm" color="primary" label="Apply" bind:tap="onApplyCustomHex" />
             <c-button wx:if="{{ hasCustomTheme }}" size="sm" color="neutral" variant="outline" icon="i-lucide-rotate-ccw" bind:tap="onResetTheme" />
@@ -93,13 +93,13 @@
             <c-badge label="Secondary" color="secondary" variant="outline" size="sm" />
             <c-switch checked="{{ true }}" size="sm" color="primary" />
           </view>
-          <c-progress value="{{ 68 }}" color="primary" size="sm" show-value="{{ true }}" />
+          <c-progress value="{{ 68 }}" color="primary" size="sm" showValue="{{ true }}" />
         </view>
       </c-accordion-item>
     </c-accordion>
     <!-- Search & Category Filters -->
     <view class="flex flex-col gap-3">
-      <c-input value="{{ searchQuery }}" placeholder="Search components, features, or tags..." size="md" clearable="{{ true }}" leading-icon="i-lucide-search" bind:change="onSearchChange" bind:clear="onSearchClear" />
+      <c-input value="{{ searchQuery }}" placeholder="Search components, features, or tags..." size="md" clearable="{{ true }}" leadingIcon="i-lucide-search" bind:change="onSearchChange" bind:clear="onSearchClear" />
       <view class="flex items-center flex-wrap gap-3 pt-1">
         <c-chip wx:for="{{ categories }}" wx:key="id" text="{{ item.count }}" size="md" color="{{ activeCategory === item.id ? 'primary' : 'neutral' }}">
           <c-button size="sm" color="{{ activeCategory === item.id ? 'primary' : 'neutral' }}" variant="{{ activeCategory === item.id ? 'soft' : 'outline' }}" label="{{ item.label }}" data-category="{{ item.id }}" bind:tap="onSelectCategory" />

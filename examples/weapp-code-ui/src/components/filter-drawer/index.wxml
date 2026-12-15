@@ -28,7 +28,7 @@
     <c-input
       value="{{ keyword }}"
       placeholder="Search keyword (state resets on unmount)..."
-      adjust-position="{{ false }}"
+      adjustPosition="{{ false }}"
       bind:change="onKeywordChange"
     />
 

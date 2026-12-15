@@ -75,7 +75,7 @@ Powered by @code-ui architecture
   35+ MiniProgram Components
 
   #description
-  From buttons and cards to tabs, drawers, and form controls, everything is styled and accessible out of the box.
+  35+ styled, accessible components covering buttons, cards, tabs, drawers, and form controls.
   :::
 
   :::u-page-feature

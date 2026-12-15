@@ -15,7 +15,7 @@
         <c-button wx:for="{{ navOptions }}" wx:key="*this" size="xs" variant="{{ basicNavigation === item ? 'solid' : 'outline' }}" color="{{ basicNavigation === item ? 'primary' : 'neutral' }}" label="nav: {{ item }}" data-nav="{{ item }}" bind:tap="onSelectNav" />
         <c-button wx:if="{{ basicNavigation === 'swiper' }}" wx:for="{{ swipeDirOptions }}" wx:key="*this" size="xs" variant="{{ basicSwipeDir === item ? 'soft' : 'ghost' }}" color="secondary" label="{{ item }}" data-dir="{{ item }}" bind:tap="onSelectSwipeDir" />
       </view>
-      <c-calendar value="{{ basicValue }}" navigation="{{ basicNavigation }}" swipe-direction="{{ basicSwipeDir }}" year-controls="{{ true }}" today-text="Today" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onBasicChange" bind:monthchange="onBasicMonthChange" bind:viewchange="onBasicViewChange" />
+      <c-calendar value="{{ basicValue }}" navigation="{{ basicNavigation }}" swipeDirection="{{ basicSwipeDir }}" yearControls="{{ true }}" todayText="Today" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onBasicChange" bind:monthchange="onBasicMonthChange" bind:viewchange="onBasicViewChange" />
     </view>
     <!-- 2. Hotel Booking Range Calendar -->
     <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
@@ -28,7 +28,7 @@
         </view>
         <c-badge wx:if="{{ bookingNights > 0 }}" color="primary" variant="soft" size="sm" label="{{ bookingNights }} {{ bookingNights === 1 ? 'night' : 'nights' }}" />
       </view>
-      <c-calendar selection-mode="range" navigation="scroll" number-of-months="{{ 4 }}" scroll-height="{{ 360 }}" min-date="{{ bookingMinDate }}" min-range="{{ 2 }}" max-range="{{ 8 }}" allow-same-day="{{ false }}" allow-disabled-in-range="{{ false }}" dates="{{ bookingDates }}" value="{{ bookingRange }}" range-start-label="In" range-end-label="Out" ui="{{ { root: 'rounded-xl border border-muted p-3' } }}" bind:change="onBookingChange" bind:rangeerror="onBookingRangeError">
+      <c-calendar selectionMode="range" navigation="scroll" numberOfMonths="{{ 4 }}" scrollHeight="{{ 360 }}" minDate="{{ bookingMinDate }}" minRange="{{ 2 }}" maxRange="{{ 8 }}" allowSameDay="{{ false }}" allowDisabledInRange="{{ false }}" dates="{{ bookingDates }}" value="{{ bookingRange }}" rangeStartLabel="In" rangeEndLabel="Out" ui="{{ { root: 'rounded-xl border border-muted p-3' } }}" bind:change="onBookingChange" bind:rangeerror="onBookingRangeError">
         <view slot="headerExtra" class="flex flex-col gap-2">
           <view class="grid grid-cols-2 gap-2">
             <view class="rounded-lg bg-elevated px-3 py-2 flex flex-col gap-0.5">
@@ -86,7 +86,7 @@
           Selected ({{ multiValue.length }}/4): {{ multiValue.length ? multiValue : 'None' }}
         </text>
       </view>
-      <c-calendar selection-mode="multiple" navigation="none" max-select="{{ 4 }}" dates="{{ eventDates }}" value="{{ multiValue }}" color="secondary" variant="soft" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onMultiChange" bind:rangeerror="onMultiRangeError" />
+      <c-calendar selectionMode="multiple" navigation="none" maxSelect="{{ 4 }}" dates="{{ eventDates }}" value="{{ multiValue }}" color="secondary" variant="soft" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onMultiChange" bind:rangeerror="onMultiRangeError" />
       <view class="pt-3 border-t border-muted flex flex-col gap-2">
         <view class="flex items-center justify-between">
           <text class="text-sm font-semibold text-highlighted">Granularity: {{ granularity }}</text>
@@ -114,12 +114,12 @@
       </view>
       <view class="flex flex-col gap-2 pt-3 border-t border-muted">
         <text class="text-xs font-medium text-muted">Native Range: {{ nativeRangeText }}</text>
-        <c-calendar mode="native" selection-mode="range" range-start-title="Departure" range-end-title="Return" value="{{ nativeRangeValue }}" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onNativeRangeChange" />
+        <c-calendar mode="native" selectionMode="range" rangeStartTitle="Departure" rangeEndTitle="Return" value="{{ nativeRangeValue }}" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onNativeRangeChange" />
       </view>
       <view class="flex flex-col gap-2 pt-3 border-t border-muted">
         <text class="text-xs font-medium text-muted">Disabled Weekends & Blackout Days: {{ nativeDisabledValue }}</text>
         <text class="text-[11px] text-muted">Weekends + {{ nativeDisabledDatesLabel }} are dimmed and auto-snap in scroll direction.</text>
-        <c-calendar mode="native" min-date="{{ bookingMinDate }}" disabled-weekdays="{{ nativeDisabledWeekdays }}" disabled-dates="{{ nativeDisabledDates }}" value="{{ nativeDisabledValue }}" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onNativeDisabledChange" />
+        <c-calendar mode="native" minDate="{{ bookingMinDate }}" disabledWeekdays="{{ nativeDisabledWeekdays }}" disabledDates="{{ nativeDisabledDates }}" value="{{ nativeDisabledValue }}" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onNativeDisabledChange" />
       </view>
     </view>
     <!-- 5. Variants, Colors & Composing Inside <c-drawer> -->
@@ -138,7 +138,7 @@
       <view class="flex flex-wrap gap-1.5">
         <c-button wx:for="{{ colorOptions }}" wx:key="*this" size="xs" variant="{{ activeColor === item ? 'soft' : 'ghost' }}" color="{{ item }}" label="{{ item }}" data-color="{{ item }}" bind:tap="onSelectColor" />
       </view>
-      <c-calendar selection-mode="range" navigation="none" variant="{{ activeVariant }}" color="{{ activeColor }}" value="{{ styledRange }}" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onStyledChange" />
+      <c-calendar selectionMode="range" navigation="none" variant="{{ activeVariant }}" color="{{ activeColor }}" value="{{ styledRange }}" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onStyledChange" />
       <view class="pt-2 border-t border-muted flex items-center justify-between">
         <text class="text-xs text-muted">Drawer pick: {{ drawerValue }}</text>
         <c-button size="sm" variant="outline" icon="i-lucide-calendar" label="Open in Drawer" bind:tap="onOpenDrawer" />
@@ -157,11 +157,11 @@
       <view class="flex flex-wrap gap-1.5">
         <c-button wx:for="{{ localeOptions }}" wx:key="id" size="xs" variant="{{ localePreset === item.id ? 'solid' : 'outline' }}" color="{{ localePreset === item.id ? 'primary' : 'neutral' }}" label="{{ item.label }}" data-locale="{{ item.id }}" bind:tap="onSelectLocalePreset" />
       </view>
-      <c-calendar navigation="none" week-starts-on="{{ localeWeekStartsOn }}" labels="{{ localeLabels }}" today-text="{{ localeTodayText }}" value="{{ localeValue }}" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onLocaleCalendarChange" />
+      <c-calendar navigation="none" weekStartsOn="{{ localeWeekStartsOn }}" labels="{{ localeLabels }}" todayText="{{ localeTodayText }}" value="{{ localeValue }}" ui="{{ { root: 'rounded-xl border border-muted' } }}" bind:change="onLocaleCalendarChange" />
     </view>
   </view>
   <c-drawer open="{{ drawerOpen }}" placement="bottom" title="Pick a Travel Date" description="Standalone <c-calendar> composed inside <c-drawer>" bind:openchange="onDrawerOpenChange">
-    <c-calendar value="{{ drawerValue }}" swipe-direction="horizontal" today-text="Today" bind:change="onDrawerCalendarChange" />
+    <c-calendar value="{{ drawerValue }}" swipeDirection="horizontal" todayText="Today" bind:change="onDrawerCalendarChange" />
     <view slot="footer" class="flex justify-end gap-2">
       <c-button size="sm" variant="solid" label="Confirm ({{ drawerValue }})" bind:tap="onConfirmDrawer" />
     </view>

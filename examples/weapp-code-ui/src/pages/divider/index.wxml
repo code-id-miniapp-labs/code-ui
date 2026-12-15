@@ -36,9 +36,9 @@
         <c-divider label="Start Label" position="start" />
         <c-divider label="Centered (Default)" position="center" />
         <c-divider label="End Label" position="end" />
-        <c-divider leading-icon="i-lucide-sparkles" label="Leading Icon" color="primary" />
-        <c-divider trailing-icon="i-lucide-arrow-right" label="Trailing Prop" position="end" color="secondary" />
-        <c-divider leading-icon="i-lucide-shield-check" trailing-icon="i-lucide-chevron-right" label="Security Verified" color="success" />
+        <c-divider leadingIcon="i-lucide-sparkles" label="Leading Icon" color="primary" />
+        <c-divider trailingIcon="i-lucide-arrow-right" label="Trailing Prop" position="end" color="secondary" />
+        <c-divider leadingIcon="i-lucide-shield-check" trailingIcon="i-lucide-chevron-right" label="Security Verified" color="success" />
         <c-divider>
           <c-avatar size="2xs" color="primary" text="CU" />
         </c-divider>

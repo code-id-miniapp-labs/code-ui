@@ -112,7 +112,7 @@ All slot names are camelCase and compiled via `@code-id-labs/compiler`:
 ```wxml
 <c-calendar
   value="{{selectedDate}}"
-  year-controls="{{true}}"
+  yearControls="{{true}}"
   bind:change="onDateChange"
 />
 ```
@@ -121,15 +121,15 @@ All slot names are camelCase and compiled via `@code-id-labs/compiler`:
 
 ```wxml
 <c-calendar
-  selection-mode="range"
+  selectionMode="range"
   navigation="scroll"
-  min-date="{{today}}"
-  min-range="{{2}}"
-  max-range="{{14}}"
-  allow-same-day="{{false}}"
+  minDate="{{today}}"
+  minRange="{{2}}"
+  maxRange="{{14}}"
+  allowSameDay="{{false}}"
   dates="{{priceMap}}"
-  range-start-label="Check-in"
-  range-end-label="Check-out"
+  rangeStartLabel="Check-in"
+  rangeEndLabel="Check-out"
   bind:change="onRangeChange"
   bind:monthchange="onLoadMonthPrices"
   bind:rangeerror="onRangeError"
@@ -146,9 +146,9 @@ All slot names are camelCase and compiled via `@code-id-labs/compiler`:
 ```wxml
 <c-calendar
   mode="native"
-  selection-mode="range"
-  range-start-title="Check-in"
-  range-end-title="Check-out"
+  selectionMode="range"
+  rangeStartTitle="Check-in"
+  rangeEndTitle="Check-out"
   value="{{rangeValue}}"
   bind:change="onRangeChange"
 />

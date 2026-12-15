@@ -91,7 +91,7 @@ Page({
 
 ### Controlled
 
-Control `value`, `searchTerm`, and `open` explicitly, or use `defaultValue`, `default-search-term`, and `defaultOpen` for uncontrolled initial state.
+Control `value`, `searchTerm`, and `open` explicitly, or use `defaultValue`, `defaultSearchTerm`, and `defaultOpen` for uncontrolled initial state.
 
 ::code-group
 
@@ -356,7 +356,7 @@ Page({
 
 ### Loading
 
-Set `loading` to display a spinning indicator in the trailing area, and optionally customize the icon via `loadingIcon`. Pair with `ignore-filter` for async server-side search.
+Set `loading` to display a spinning indicator in the trailing area, and optionally customize the icon via `loadingIcon`. Pair with `ignoreFilter` for async server-side search.
 
 ::code-group
 
@@ -364,7 +364,7 @@ Set `loading` to display a spinning indicator in the trailing area, and optional
 <c-input-menu
   loading="{{isLoading}}"
   loadingIcon="loader-2"
-  ignore-filter
+  ignoreFilter="{{true}}"
   items="{{results}}"
   placeholder="Search users..."
   bind:searchtermchange="onSearchUsers"
@@ -489,15 +489,15 @@ Page({
 
 ### Open & Close Triggers
 
-Configure when the dropdown opens and closes using `open-on-focus`, `open-on-click`, `open-on-input`, `closeOnSelect`, and `closeOnBackdropClick`.
+Configure when the dropdown opens and closes using `openOnFocus`, `openOnClick`, `openOnInput`, `closeOnSelect`, and `closeOnBackdropClick`.
 
 ::code-group
 
 ```html [index.wxml]
 <c-input-menu
-  open-on-focus
-  open-on-click
-  open-on-input
+  openOnFocus="{{true}}"
+  openOnClick="{{true}}"
+  openOnInput="{{true}}"
   closeOnSelect="{{false}}"
   closeOnBackdropClick="{{true}}"
   items="{{items}}"

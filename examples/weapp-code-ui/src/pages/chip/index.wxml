@@ -18,7 +18,7 @@
 
       <view class="flex flex-wrap items-center gap-6 py-2">
         <c-chip show="{{ showUnread }}" text="{{ unreadCount }}" color="danger" size="lg">
-          <c-button size="sm" color="neutral" variant="soft" leading-icon="i-lucide-bell" label="Inbox" bind:tap="bumpCount" />
+          <c-button size="sm" color="neutral" variant="soft" leadingIcon="i-lucide-bell" label="Inbox" bind:tap="bumpCount" />
         </c-chip>
 
         <c-chip show="{{ showUnread }}" color="primary" inset="{{ true }}" size="xl">

@@ -22,7 +22,7 @@
             <view wx:if="{{slots.close}}" class="{{classes.closeButton}}" aria-role="button" aria-label="Close" catchtap="handleCloseTap">
               <slot name="close" />
             </view>
-            <c-button wx:elif="{{resolvedClose}}" icon="{{resolvedClose.icon || ''}}" leading-icon="{{resolvedClose.leadingIcon || ''}}" trailing-icon="{{resolvedClose.trailingIcon || ''}}" label="{{resolvedClose.label || ''}}" loading="{{resolvedClose.loading || false}}" loading-icon="{{resolvedClose.loadingIcon || 'loading'}}" color="{{resolvedClose.color}}" variant="{{resolvedClose.variant}}" size="{{resolvedClose.size}}" disabled="{{resolvedClose.disabled || false}}" ui="{{resolvedClose.ui}}" className="{{resolvedClose.className}}" aria-label="Close" catch:tap="handleCloseTap" />
+            <c-button wx:elif="{{resolvedClose}}" icon="{{resolvedClose.icon || ''}}" leadingIcon="{{resolvedClose.leadingIcon || ''}}" trailingIcon="{{resolvedClose.trailingIcon || ''}}" label="{{resolvedClose.label || ''}}" loading="{{resolvedClose.loading || false}}" loadingIcon="{{resolvedClose.loadingIcon || 'loading'}}" color="{{resolvedClose.color}}" variant="{{resolvedClose.variant}}" size="{{resolvedClose.size}}" disabled="{{resolvedClose.disabled || false}}" ui="{{resolvedClose.ui}}" className="{{resolvedClose.className}}" aria-label="Close" catch:tap="handleCloseTap" />
           </view>
 
           <view wx:if="{{slots.header || (tour.step && (tour.step.badge || tour.step.title || tour.step.description)) || slots.title || slots.description}}" class="{{classes.header}}" data-scope="tour" data-part="header">
@@ -55,7 +55,7 @@
                 <slot name="actions" />
               </view>
               <view wx:elif="{{resolvedActions.length > 0}}" class="{{classes.actions}}" data-scope="tour" data-part="actions">
-                <c-button wx:for="{{resolvedActions}}" wx:key="key" label="{{item.label}}" icon="{{item.icon}}" leading-icon="{{item.leadingIcon}}" trailing-icon="{{item.trailingIcon}}" color="{{item.color}}" variant="{{item.variant}}" size="{{item.size}}" disabled="{{item.disabled}}" data-action-type="{{item.actionType}}" data-action-index="{{item.actionIndex}}" catch:tap="handleActionTap" />
+                <c-button wx:for="{{resolvedActions}}" wx:key="key" label="{{item.label}}" icon="{{item.icon}}" leadingIcon="{{item.leadingIcon}}" trailingIcon="{{item.trailingIcon}}" color="{{item.color}}" variant="{{item.variant}}" size="{{item.size}}" disabled="{{item.disabled}}" data-action-type="{{item.actionType}}" data-action-index="{{item.actionIndex}}" catch:tap="handleActionTap" />
               </view>
             </block>
           </view>

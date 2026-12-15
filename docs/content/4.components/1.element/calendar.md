@@ -1,37 +1,37 @@
 ---
 title: Calendar
-description: A standalone, zero-dependency calendar component for WeChat MiniProgram supporting single, multiple, and range date selection, booking metadata, localization, and inline native picker-view wheels.
+description: Display dates and pick a single date, multiple dates, or a date range in grid or native wheel mode.
 ---
 
 ## Overview
 
-`c-calendar` is a standalone, zero-dependency calendar component for WeChat MiniProgram designed to render inline inside pages or inside your own `<c-drawer>` / `<c-modal>` containers without managing its own popup overlay.
+`c-calendar` renders an inline calendar without its own popup overlay. Use it directly inside a page, or place it inside `<c-drawer>` or `<c-modal>` when you want a sheet or dialog picker.
 
-It supports two presentation modes:
+Two presentation modes are available:
 
-- **Default mode (`mode="default"`)**: Custom Nuxt UI v4-inspired calendar grid with interactive header view switching (Day → Month → Year) and three month-browsing engines:
-  - **`navigation="swiper"` *(default)***: Smooth native 5-slide circular `<swiper>` (`swipeDirection="vertical"` by default, or `"horizontal"` for scroll-safe inline embedding).
-  - **`navigation="scroll"`**: Native `<scroll-view scroll-y>` continuous multi-month feed for cross-month booking ranges.
-  - **`navigation="none"`**: Static single-month grid with auto height, navigated via header arrows or the Month/Year view switcher.
-- **Native mode (`mode="native"`)**: Inline WeChat `<picker-view>` wheel selector with adaptive Year/Month/Day columns, inline Start/End segment tabs for range selection, and direction-aware auto-snapping past disabled dates and out-of-bounds months.
+- **`mode="default"` (default)**: Custom calendar grid with Day, Month, and Year views (tap the heading to switch) and three month-navigation options:
+  - `navigation="swiper"` *(default)*: 5-slide circular `<swiper>` (`swipeDirection="vertical"` by default, or `"horizontal"` inside scrollable pages).
+  - `navigation="scroll"`: Continuous multi-month vertical `<scroll-view>`, suited for cross-month ranges.
+  - `navigation="none"`: Single-month grid navigated via header arrows or the Month/Year view switcher.
+- **`mode="native"`**: Inline WeChat `<picker-view>` wheels with Year/Month/Day columns, Start/End tabs when `selectionMode="range"`, and automatic snapping past disabled dates and out-of-bounds months.
 
 Related components:
 
-- `c-drawer` / `c-modal`: Wrap `c-calendar` inside an overlay when you want a popup date picker.
-- `c-icon`: Renders header navigation arrows when custom icon slots are not provided.
+- `c-drawer` / `c-modal`: Wrap `c-calendar` inside an overlay for a popup picker.
+- `c-icon`: Renders the default header navigation arrows.
 
 ## Usage
 
 ### Basic
 
-Use `value` and `bind:change` for controlled state, or `defaultValue` for uncontrolled initial selection. Tap the month/year heading to switch between Day, Month, and Year views.
+Bind `value` and `bind:change` for controlled state, or use `defaultValue` for uncontrolled state. Tap the month/year heading to switch between Day, Month, and Year views.
 
 ::code-group
 
 ```html [index.wxml]
 <c-calendar
   value="{{selectedDate}}"
-  year-controls="{{true}}"
+  yearControls="{{true}}"
   bind:change="onDateChange"
 />
 ```
@@ -51,7 +51,7 @@ Page({
 
 ### Navigation Modes
 
-Switch between `"swiper"` (vertical or horizontal), `"scroll"`, and `"none"` using `navigation` and `swipe-direction`.
+Use `navigation` and `swipeDirection` to switch between vertical swiper, horizontal swiper, multi-month scroll, and static single-month mode.
 
 ::code-group
 
@@ -59,24 +59,24 @@ Switch between `"swiper"` (vertical or horizontal), `"scroll"`, and `"none"` usi
 <!-- Vertical swiper (default) -->
 <c-calendar
   navigation="swiper"
-  swipe-direction="vertical"
+  swipeDirection="vertical"
   value="{{date}}"
   bind:change="onChange"
 />
 
-<!-- Horizontal swiper (recommended inside scrollable pages) -->
+<!-- Horizontal swiper (better inside scrollable pages) -->
 <c-calendar
   navigation="swiper"
-  swipe-direction="horizontal"
+  swipeDirection="horizontal"
   value="{{date}}"
   bind:change="onChange"
 />
 
-<!-- Multi-month continuous vertical scroll feed -->
+<!-- Multi-month vertical scroll list -->
 <c-calendar
   navigation="scroll"
-  number-of-months="{{6}}"
-  scroll-height="{{360}}"
+  numberOfMonths="{{6}}"
+  scrollHeight="{{360}}"
   value="{{date}}"
   bind:change="onChange"
 />
@@ -104,19 +104,19 @@ Page({
 
 ### Selection Modes
 
-Set `selection-mode` to `"single"` (default), `"multiple"`, or `"range"`.
+Set `selectionMode` to `"single"` (default), `"multiple"`, or `"range"`.
 
-#### Multiple Selection & Event Dots
+#### Multiple Dates & Event Dots
 
-Use `selection-mode="multiple"` with `max-select` to cap selections, and pass `dates` with `{ dot: true }` to mark event indicators.
+Set `selectionMode="multiple"` with `maxSelect` to cap how many dates can be picked. Pass `dates` with `{ dot: true }` to display indicators on specific dates.
 
 ::code-group
 
 ```html [index.wxml]
 <c-calendar
-  selection-mode="multiple"
+  selectionMode="multiple"
   navigation="none"
-  max-select="{{4}}"
+  maxSelect="{{4}}"
   dates="{{eventDates}}"
   value="{{selectedDates}}"
   color="secondary"
@@ -149,19 +149,19 @@ Page({
 
 ::
 
-#### Range Selection
+#### Date Range
 
-Use `selection-mode="range"` with `min-range`, `max-range`, `allow-same-day`, and `allow-disabled-in-range` to enforce booking constraints.
+Set `selectionMode="range"` and use `minRange`, `maxRange`, `allowSameDay`, and `allowDisabledInRange` to restrict valid ranges.
 
 ::code-group
 
 ```html [index.wxml]
 <c-calendar
-  selection-mode="range"
-  min-range="{{2}}"
-  max-range="{{7}}"
-  allow-same-day="{{false}}"
-  allow-disabled-in-range="{{false}}"
+  selectionMode="range"
+  minRange="{{2}}"
+  maxRange="{{7}}"
+  allowSameDay="{{false}}"
+  allowDisabledInRange="{{false}}"
   value="{{range}}"
   bind:change="onRangeChange"
   bind:rangeerror="onRangeError"
@@ -195,26 +195,26 @@ Page({
 
 ::
 
-### Hotel & Booking Calendar
+### Booking Calendar (Prices & Sold-Out Dates)
 
-Combine `navigation="scroll"`, `selection-mode="range"`, per-date `dates` metadata (nightly prices, promo labels, sold-out flags), `range-start-label` / `range-end-label`, and `headerExtra` + `footer` slots for full booking workflows. Pass `null` to `value` to programmatically clear the selection.
+Combine `navigation="scroll"`, `selectionMode="range"`, per-date `dates` metadata (prices, badges, sold-out flags), `rangeStartLabel` / `rangeEndLabel`, and the `headerExtra` / `footer` slots. Set `value` to `null` to clear a controlled selection.
 
 ::code-group
 
 ```html [index.wxml]
 <c-calendar
-  selection-mode="range"
+  selectionMode="range"
   navigation="scroll"
-  number-of-months="{{4}}"
-  scroll-height="{{340}}"
-  min-date="{{today}}"
-  min-range="{{2}}"
-  max-range="{{7}}"
-  allow-same-day="{{false}}"
+  numberOfMonths="{{4}}"
+  scrollHeight="{{340}}"
+  minDate="{{today}}"
+  minRange="{{2}}"
+  maxRange="{{7}}"
+  allowSameDay="{{false}}"
   dates="{{priceMap}}"
-  today-text="Today"
-  range-start-label="In"
-  range-end-label="Out"
+  todayText="Today"
+  rangeStartLabel="In"
+  rangeEndLabel="Out"
   value="{{bookingRange}}"
   bind:change="onBookingChange"
   bind:rangeerror="onBookingError"
@@ -278,7 +278,7 @@ Page({
 
 ### Granularity (Day, Month & Year)
 
-Set `granularity` to `"day"` (default, returns `"YYYY-MM-DD"`), `"month"` (returns `"YYYY-MM"`), or `"year"` (returns `"YYYY"`).
+Set `granularity` to `"day"` (`"YYYY-MM-DD"`), `"month"` (`"YYYY-MM"`), or `"year"` (`"YYYY"`).
 
 ::code-group
 
@@ -319,27 +319,27 @@ Page({
 
 ### Native Picker-View Mode
 
-Set `mode="native"` to render inline WeChat `<picker-view>` wheels without modals. Supports `single` and `range` (with inline Start/End segment tabs), `granularity` (`day` / `month` / `year`), and disabled dates/weekdays that automatically snap to the nearest enabled date in the user's scroll direction.
+Set `mode="native"` to render inline WeChat `<picker-view>` wheels. Supports `single` and `range` selection (with Start/End tabs), `day` / `month` / `year` granularity, and disabled dates/weekdays that snap to the next enabled date in the scroll direction.
 
 ::code-group
 
 ```html [index.wxml]
-<!-- Native Single Date with Disabled Weekends & Blackout Dates -->
+<!-- Native single date with disabled weekends and blackout dates -->
 <c-calendar
   mode="native"
-  min-date="2026-12-15"
-  disabled-weekdays="{{[0, 6]}}"
-  disabled-dates="{{['2026-12-25', '2026-12-31']}}"
+  minDate="2026-12-15"
+  disabledWeekdays="{{[0, 6]}}"
+  disabledDates="{{['2026-12-25', '2026-12-31']}}"
   value="{{nativeDate}}"
   bind:change="onNativeDateChange"
 />
 
-<!-- Native Range Picker -->
+<!-- Native range picker -->
 <c-calendar
   mode="native"
-  selection-mode="range"
-  range-start-title="Departure"
-  range-end-title="Return"
+  selectionMode="range"
+  rangeStartTitle="Departure"
+  rangeEndTitle="Return"
   value="{{nativeRange}}"
   bind:change="onNativeRangeChange"
 />
@@ -366,18 +366,18 @@ Page({
 
 ### Localization & Custom Labels
 
-Pass a `labels` object to customize weekday names, month names, short month names, heading format, and native range placeholders. Weekday arrays are passed in **Sunday–Saturday** order and automatically rotated by `week-starts-on`. When `shortMonths` is omitted, 3-character short names are automatically derived from `months` (e.g. `Desember` → `Des`, `Mei` → `Mei`).
+Pass `labels` to customize weekday names, month names, short month names, heading format, and native range placeholders. Provide `weekdays` in **Sunday–Saturday** order; `weekStartsOn` rotates the list automatically. If `shortMonths` is omitted, 3-character short names are derived from `months` (e.g. `Desember` → `Des`, `Mei` → `Mei`).
 
-Flat props (`weekday-labels`, `month-names`, `short-month-names`, `heading-format`, `range-start-title`, `range-end-title`) override individual keys in `labels`.
+Flat props (`weekdayLabels`, `monthNames`, `shortMonthNames`, `headingFormat`, `rangeStartTitle`, `rangeEndTitle`) override individual keys in `labels`.
 
 ::code-group
 
 ```html [index.wxml]
 <c-calendar
   navigation="none"
-  week-starts-on="{{1}}"
+  weekStartsOn="{{1}}"
   labels="{{idLabels}}"
-  today-text="Hari ini"
+  todayText="Hari ini"
   value="{{selectedDate}}"
   bind:change="onChange"
 />
@@ -411,29 +411,29 @@ Page({
 
 ### Variants, Colors & Sizes
 
-Customize appearance using `variant` (`"solid" | "outline" | "soft" | "subtle"`), `color` (`"primary" | "secondary" | "success" | "info" | "warning" | "error" | "neutral"`), and `size` (`"xs" | "sm" | "md" | "lg" | "xl"`).
+Configure styling with `variant` (`"solid" | "outline" | "soft" | "subtle"`), `color` (`"primary" | "secondary" | "success" | "info" | "warning" | "error" | "neutral"`), and `size` (`"xs" | "sm" | "md" | "lg" | "xl"`).
 
 ```html [index.wxml]
 <c-calendar
-  selection-mode="range"
+  selectionMode="range"
   navigation="none"
   variant="soft"
   color="success"
   size="sm"
-  default-value="{{ { start: '2026-12-10', end: '2026-12-15' } }}"
+  defaultValue="{{ { start: '2026-12-10', end: '2026-12-15' } }}"
 />
 ```
 
 ### Slots
 
-Use named camelCase slots (`header`, `heading`, `headerExtra`, `footer`, `prevMonthIcon`, `nextMonthIcon`, `prevYearIcon`, `nextYearIcon`) to customize chrome and icons.
+Override the header, heading, navigation icons, or add extra header/footer content using named slots (`header`, `heading`, `headerExtra`, `footer`, `prevMonthIcon`, `nextMonthIcon`, `prevYearIcon`, `nextYearIcon`).
 
 ```html [index.wxml]
-<c-calendar navigation="none" year-controls="{{true}}" default-value="2026-12-15">
+<c-calendar navigation="none" yearControls="{{true}}" defaultValue="2026-12-15">
   <text slot="prevMonthIcon" class="text-xs font-semibold">Prev</text>
   <text slot="nextMonthIcon" class="text-xs font-semibold">Next</text>
   <view slot="headerExtra" class="text-xs text-muted text-center">
-    Select your preferred delivery date
+    Select a delivery date
   </view>
   <view slot="footer" class="flex justify-end">
     <c-button size="xs" variant="soft" label="Confirm" />
@@ -441,9 +441,9 @@ Use named camelCase slots (`header`, `heading`, `headerExtra`, `footer`, `prevMo
 </c-calendar>
 ```
 
-### Composing Inside a Drawer
+### Inside a Drawer
 
-Because `c-calendar` does not render its own overlay, wrap it inside `<c-drawer>` (or `<c-modal>`) for bottom-sheet date picking.
+Wrap `<c-calendar>` inside `<c-drawer>` (or `<c-modal>`) to use it as a popup picker.
 
 ::code-group
 
@@ -453,12 +453,12 @@ Because `c-calendar` does not render its own overlay, wrap it inside `<c-drawer>
 <c-drawer
   open="{{drawerOpen}}"
   title="Choose a Date"
-  description="Select your preferred appointment date"
+  description="Select an appointment date"
   bind:openchange="onDrawerOpenChange"
 >
   <c-calendar
     navigation="swiper"
-    swipe-direction="horizontal"
+    swipeDirection="horizontal"
     value="{{selectedDate}}"
     bind:change="onDrawerDateChange"
   />
@@ -494,61 +494,61 @@ Page({
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `string \| CalendarRangeValue \| string[] \| null` | `null` | Controlled value (`"YYYY-MM-DD"`, `{ start, end }` range object, or array of ISO strings). Passing `null` clears the controlled value. Also normalizes `[start, end]` tuples in range mode. |
-| `defaultValue` | `string \| CalendarRangeValue \| string[] \| null` | `null` | Initial uncontrolled value. |
-| `mode` | `"default" \| "native"` | `"default"` | Visual presentation mode (`"default"` custom grid, `"native"` inline `<picker-view>` wheels). |
-| `selectionMode` | `"single" \| "multiple" \| "range"` | `"single"` | Selection behavior (`"single"`, `"multiple"`, or `"range"`). |
-| `granularity` | `"day" \| "month" \| "year"` | `"day"` | Minimum selection granularity (`"day"`, `"month"`, or `"year"`). |
-| `navigation` | `"swiper" \| "scroll" \| "none"` | `"swiper"` | Month browsing mechanism in `mode="default"`. |
+| `value` | `string \| CalendarRangeValue \| string[] \| null` | `null` | Controlled value (`"YYYY-MM-DD"`, `{ start, end }`, or ISO array). Pass `null` to clear. `[start, end]` tuples are also accepted in range mode. |
+| `defaultValue` | `string \| CalendarRangeValue \| string[] \| null` | `null` | Initial value when uncontrolled. |
+| `mode` | `"default" \| "native"` | `"default"` | `"default"` renders the grid; `"native"` renders inline `<picker-view>` wheels. |
+| `selectionMode` | `"single" \| "multiple" \| "range"` | `"single"` | Selection mode. |
+| `granularity` | `"day" \| "month" \| "year"` | `"day"` | Unit selected by the calendar (`"YYYY-MM-DD"`, `"YYYY-MM"`, or `"YYYY"`). |
+| `navigation` | `"swiper" \| "scroll" \| "none"` | `"swiper"` | How months are navigated in `mode="default"`. |
 | `swipeDirection` | `"vertical" \| "horizontal"` | `"vertical"` | Swipe axis when `navigation="swiper"`. |
-| `placeholder` | `string \| number \| Date \| null` | `null` | Controlled visible month/year anchor (`"YYYY-MM-DD"` or `"YYYY-MM"`). |
-| `defaultPlaceholder` | `string \| number \| Date \| null` | `null` | Initial uncontrolled month/year anchor. |
+| `placeholder` | `string \| number \| Date \| null` | `null` | Controlled visible month/year (`"YYYY-MM-DD"` or `"YYYY-MM"`). |
+| `defaultPlaceholder` | `string \| number \| Date \| null` | `null` | Initial visible month/year when uncontrolled. |
 | `minDate` | `string \| number \| Date \| null` | `null` | Earliest selectable date. |
 | `maxDate` | `string \| number \| Date \| null` | `null` | Latest selectable date. |
 | `weekStartsOn` | `number` | `0` | First day of week (`0` = Sunday .. `6` = Saturday). |
-| `fixedWeeks` | `boolean` | `true` | Always render 6 week rows (42 cells) per month for constant swiper height. |
-| `outsideDays` | `"show" \| "hide"` | `"show"` | Whether leading/trailing days from adjacent months are rendered or hidden (automatically `"hide"` in `navigation="scroll"`). |
+| `fixedWeeks` | `boolean` | `true` | Always render 6 week rows (42 cells) per month for steady height. |
+| `outsideDays` | `"show" \| "hide"` | `"show"` | Show or hide adjacent-month days (always `"hide"` in `navigation="scroll"`). |
 | `dates` | `Record<string, CalendarDateMeta> \| null` | `null` | Per-date metadata map keyed by `"YYYY-MM-DD"`. |
-| `disabledDates` | `string[]` | `[]` | Array of `"YYYY-MM-DD"` strings to disable. |
-| `disabledWeekdays` | `number[]` | `[]` | Array of weekday indices (`0..6`) to disable. |
-| `isDateDisabled` | `(iso: string) => boolean \| null` | `null` | Predicate callback to disable specific dates. |
-| `dayFormatter` | `(cell: CalendarFormatterInput) => Partial<CalendarDateMeta> \| void \| null` | `null` | Display formatter callback returning per-cell `topText`, `bottomText`, `dot`, `topColor`, `bottomColor`, or `className`. |
-| `minRange` | `number \| null` | `null` | Minimum inclusive days required when `selectionMode="range"`. |
-| `maxRange` | `number \| null` | `null` | Maximum inclusive days allowed when `selectionMode="range"`. |
-| `allowSameDay` | `boolean` | `true` | Allow picking the same date as both range start and end (`false` for overnight booking). |
-| `allowDisabledInRange` | `boolean` | `false` | Whether a range can span across `disabled` or `unavailable` dates. |
-| `maxSelect` | `number \| null` | `null` | Maximum number of dates selectable when `selectionMode="multiple"`. |
-| `numberOfMonths` | `number` | `12` | Number of months rendered when `navigation="scroll"` (capped at `24`). |
-| `viewControl` | `boolean` | `true` | Allow tapping the header heading to cycle between Day, Month, and Year views. |
-| `monthControls` | `boolean` | `true` | Show previous/next month arrows in header. |
-| `yearControls` | `boolean` | `false` | Show previous/next year double-arrows in header. |
-| `showToday` | `boolean` | `true` | Highlight today's date cell. |
-| `todayText` | `string` | `""` | Optional top label displayed on today's cell. |
-| `rangeStartLabel` | `string` | `""` | Bottom label shown on the range start cell (e.g. `"Check-in"`). |
-| `rangeEndLabel` | `string` | `""` | Bottom label shown on the range end cell (e.g. `"Check-out"`). |
-| `rangeSameDayLabel` | `string` | `""` | Bottom label shown when range start equals range end. |
-| `rangeStartTitle` | `string` | `"Start"` | Segment tab label for start date in `mode="native"` range mode. |
-| `rangeEndTitle` | `string` | `"End"` | Segment tab label for end date in `mode="native"` range mode. |
-| `labels` | `CalendarLabels \| null` | `null` | Unified localization config (`weekdays`, `months`, `shortMonths`, `headingFormat`, `selectPlaceholder`, `rangeStartTitle`, `rangeEndTitle`). Flat props override `labels.*`. |
-| `headingFormat` | `string` | `"{month} {year}"` | Format template for Day-view header and scroll month titles. |
-| `monthNames` | `string[] \| null` | `null` | Custom 12 full month names (`Jan..Dec`). |
-| `shortMonthNames` | `string[] \| null` | `null` | Custom 12 short month names (used in Month view & native wheels; auto-derived via `slice(0, 3)` when omitted). |
-| `weekdayLabels` | `string[] \| null` | `null` | Custom 7 weekday labels in Sun..Sat order (automatically rotated by `weekStartsOn`). |
-| `prevMonthIcon` | `string` | `"chevronLeft"` | Icon name for previous month button. |
-| `nextMonthIcon` | `string` | `"chevronRight"` | Icon name for next month button. |
-| `prevYearIcon` | `string` | `"chevronsLeft"` | Icon name for previous year button. |
-| `nextYearIcon` | `string` | `"chevronsRight"` | Icon name for next year button. |
-| `gridHeight` | `number` | `0` | Explicit `<swiper>` container height in `px` (`0` computes automatic height from `size` and subtext). |
+| `disabledDates` | `string[]` | `[]` | List of `"YYYY-MM-DD"` dates to disable. |
+| `disabledWeekdays` | `number[]` | `[]` | Weekday indices (`0..6`) to disable. |
+| `isDateDisabled` | `(iso: string) => boolean \| null` | `null` | Callback returning `true` for dates that should be disabled. |
+| `dayFormatter` | `(cell: CalendarFormatterInput) => Partial<CalendarDateMeta> \| void \| null` | `null` | Callback returning display metadata (`topText`, `bottomText`, `dot`, colors, `className`) per cell. |
+| `minRange` | `number \| null` | `null` | Minimum inclusive days when `selectionMode="range"`. |
+| `maxRange` | `number \| null` | `null` | Maximum inclusive days when `selectionMode="range"`. |
+| `allowSameDay` | `boolean` | `true` | Allow picking the same date for start and end (`false` for overnight stays). |
+| `allowDisabledInRange` | `boolean` | `false` | Allow ranges to span across `disabled` or `unavailable` dates. |
+| `maxSelect` | `number \| null` | `null` | Maximum selected dates when `selectionMode="multiple"`. |
+| `numberOfMonths` | `number` | `12` | Months rendered when `navigation="scroll"` (max `24`). |
+| `viewControl` | `boolean` | `true` | Allow tapping the heading to cycle Day → Month → Year views. |
+| `monthControls` | `boolean` | `true` | Show previous/next month arrows. |
+| `yearControls` | `boolean` | `false` | Show previous/next year arrows. |
+| `showToday` | `boolean` | `true` | Highlight today's date. |
+| `todayText` | `string` | `""` | Top label shown on today's cell. |
+| `rangeStartLabel` | `string` | `""` | Bottom label on the range start cell (e.g. `"Check-in"`). |
+| `rangeEndLabel` | `string` | `""` | Bottom label on the range end cell (e.g. `"Check-out"`). |
+| `rangeSameDayLabel` | `string` | `""` | Bottom label when range start equals range end. |
+| `rangeStartTitle` | `string` | `"Start"` | Start tab label in `mode="native"` range mode. |
+| `rangeEndTitle` | `string` | `"End"` | End tab label in `mode="native"` range mode. |
+| `labels` | `CalendarLabels \| null` | `null` | Localization strings (`weekdays`, `months`, `shortMonths`, `headingFormat`, `selectPlaceholder`, `rangeStartTitle`, `rangeEndTitle`). Flat props override `labels.*`. |
+| `headingFormat` | `string` | `"{month} {year}"` | Template for the Day-view heading and scroll month titles. |
+| `monthNames` | `string[] \| null` | `null` | 12 full month names (`Jan..Dec`). |
+| `shortMonthNames` | `string[] \| null` | `null` | 12 short month names (defaults to `slice(0, 3)` of `monthNames` / `labels.months`). |
+| `weekdayLabels` | `string[] \| null` | `null` | 7 weekday labels in Sun..Sat order (rotated by `weekStartsOn`). |
+| `prevMonthIcon` | `string` | `"chevronLeft"` | Icon name for the previous month button. |
+| `nextMonthIcon` | `string` | `"chevronRight"` | Icon name for the next month button. |
+| `prevYearIcon` | `string` | `"chevronsLeft"` | Icon name for the previous year button. |
+| `nextYearIcon` | `string` | `"chevronsRight"` | Icon name for the next year button. |
+| `gridHeight` | `number` | `0` | Fixed `<swiper>` height in `px` (`0` calculates height automatically). |
 | `scrollHeight` | `number` | `360` | Container height in `px` when `navigation="scroll"`. |
 | `swiperDuration` | `number` | `260` | Swiper transition duration in `ms`. |
-| `itemHeight` | `number` | `44` | Wheel row height in `px` when `mode="native"`. |
-| `color` | `"primary" \| "secondary" \| "success" \| "info" \| "warning" \| "error" \| "neutral"` | `"primary"` | Accent color for selected dates and indicators. |
-| `variant` | `"solid" \| "outline" \| "soft" \| "subtle"` | `"solid"` | Visual selection style. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Calendar size scale. |
-| `disabled` | `boolean` | `false` | Disables all interactions. |
-| `readOnly` | `boolean` | `false` | Prevents changing selection while preserving navigation. |
-| `ui` | `Record<string, string>` | `{}` | Per-slot class overrides merged over theme slot classes. |
-| `className` | `string` | `""` | Additional class string applied to the `root` slot. |
+| `itemHeight` | `number` | `44` | Row height in `px` for `mode="native"` wheels. |
+| `color` | `"primary" \| "secondary" \| "success" \| "info" \| "warning" \| "error" \| "neutral"` | `"primary"` | Accent color for selected dates and dots. |
+| `variant` | `"solid" \| "outline" \| "soft" \| "subtle"` | `"solid"` | Selection style variant. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Calendar size. |
+| `disabled` | `boolean` | `false` | Disables all interaction. |
+| `readOnly` | `boolean` | `false` | Prevents changing selection while allowing month navigation. |
+| `ui` | `Record<string, string>` | `{}` | Per-slot class overrides. |
+| `className` | `string` | `""` | Extra classes on the `root` slot. |
 
 ### Types
 
@@ -583,38 +583,38 @@ export interface CalendarRangeValue {
 
 ### Slots
 
-All slot names are camelCase and compiled via `@code-id-labs/compiler`:
-
 | Slot | Description |
 | --- | --- |
-| `header` | Replaces the entire header navigation bar. |
-| `heading` | Replaces the tappable center heading label (`December 2026`). |
-| `headerExtra` | Renders below the header (e.g., booking legend or selected range summary). |
-| `footer` | Renders at the bottom of the calendar (e.g., quick presets or summary actions). |
-| `prevMonthIcon` | Replaces the previous-month button icon. |
-| `nextMonthIcon` | Replaces the next-month button icon. |
-| `prevYearIcon` | Replaces the previous-year button icon. |
-| `nextYearIcon` | Replaces the next-year button icon. |
+| `header` | Replaces the header bar. |
+| `heading` | Replaces the center heading button (`December 2026`). |
+| `headerExtra` | Renders below the header (e.g. price legend or selected range summary). |
+| `footer` | Renders at the bottom of the calendar (e.g. total price and action buttons). |
+| `prevMonthIcon` | Replaces the previous-month icon. |
+| `nextMonthIcon` | Replaces the next-month icon. |
+| `prevYearIcon` | Replaces the previous-year icon. |
+| `nextYearIcon` | Replaces the next-year icon. |
 
 ### Events
 
 | Event | Detail Payload | Description |
 | --- | --- | --- |
-| `bind:change` | `{ value, dates, nights, complete }` | Emitted when the calendar value updates. |
-| `bind:select` | `{ date, value, phase }` | Emitted when a user taps a day, month, or year cell. |
-| `bind:monthchange` | `{ year, month, viewDate }` | Emitted when the visible month/year changes via swipe, arrows, or picker. |
-| `bind:viewchange` | `{ view }` | Emitted when switching between `"day"`, `"month"`, and `"year"` views. |
-| `bind:rangeerror` | `{ reason, date, minRange, maxRange, maxSelect }` | Emitted when a tap violates `minRange`, `maxRange`, `allowSameDay`, `allowDisabledInRange`, or `maxSelect`. |
+| `bind:change` | `{ value, dates, nights, complete }` | Fired when the selected value changes. |
+| `bind:select` | `{ date, value, phase }` | Fired when a day, month, or year cell is tapped. |
+| `bind:monthchange` | `{ year, month, viewDate }` | Fired when the visible month/year changes. |
+| `bind:viewchange` | `{ view }` | Fired when switching between `"day"`, `"month"`, and `"year"` views. |
+| `bind:rangeerror` | `{ reason, date, minRange, maxRange, maxSelect }` | Fired when a selection breaks `minRange`, `maxRange`, `allowSameDay`, `allowDisabledInRange`, or `maxSelect`. |
 | `bind:pickstart` | — | Forwarded from `<picker-view>` when scrolling starts in `mode="native"`. |
 | `bind:pickend` | — | Forwarded from `<picker-view>` when scrolling ends in `mode="native"`. |
 
 ## Theme
 
-Customize `c-calendar` globally in your theme config or per-instance via the `ui` prop:
+Customize `c-calendar` globally in `cui.config.ts` or per instance via the `ui` prop:
 
-```ts [app.config.ts]
-export default defineAppConfig({
-  ui: {
+```ts [cui.config.ts]
+import { defineConfig } from "@code-id-labs/plugin-vite";
+
+export default defineConfig({
+  components: {
     calendar: {
       slots: {
         root: "w-full bg-default text-default box-border select-none",

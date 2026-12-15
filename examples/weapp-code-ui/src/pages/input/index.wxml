@@ -31,11 +31,11 @@
         <text class="block text-sm font-semibold text-highlighted">Icons, Clearable, Password & Loading</text>
         <text class="block text-xs text-muted mt-0.5">Built-in leadingIcon, trailingIcon, clearable, password & loading spinner.</text>
       </view>
-      <c-input leading-icon="i-lucide-search" placeholder="Search documentation..." clearable="{{ true }}" confirm-type="search" />
-      <c-input leading-icon="i-lucide-mail" trailing-icon="i-lucide-check-circle" color="success" highlight="{{ true }}" placeholder="you@domain.com" />
+      <c-input leadingIcon="i-lucide-search" placeholder="Search documentation..." clearable="{{ true }}" confirmType="search" />
+      <c-input leadingIcon="i-lucide-mail" trailingIcon="i-lucide-check-circle" color="success" highlight="{{ true }}" placeholder="you@domain.com" />
       <c-input value="{{ clearableValue }}" clearable="{{ true }}" placeholder="Clearable field" bind:change="onClearableChange" bind:clear="onInputClear" />
-      <c-input value="{{ passwordValue }}" password="{{ true }}" leading-icon="i-lucide-lock" placeholder="Password" />
-      <c-input loading="{{ true }}" leading-icon="i-lucide-globe" value="Checking domain availability..." />
+      <c-input value="{{ passwordValue }}" password="{{ true }}" leadingIcon="i-lucide-lock" placeholder="Password" />
+      <c-input loading="{{ true }}" leadingIcon="i-lucide-globe" value="Checking domain availability..." />
     </view>
 
     <!-- 3. Custom Slots -->
@@ -62,7 +62,7 @@
       </view>
       <c-input type="number" placeholder="Quantity (numeric keypad)" />
       <c-input type="digit" placeholder="Amount with decimals (0.00)" />
-      <c-input confirm-type="send" placeholder="Quick reply (Send key on keyboard)" trailing-icon="i-lucide-send" />
+      <c-input confirmType="send" placeholder="Quick reply (Send key on keyboard)" trailingIcon="i-lucide-send" />
     </view>
 
     <!-- 5. Variants & Colors -->
@@ -90,10 +90,10 @@
       </view>
       <view class="flex flex-col gap-2.5 pt-2 border-t border-muted">
         <c-input disabled="{{ true }}" value="Disabled input value" />
-        <c-input read-only="{{ true }}" value="Read-only preset value" />
-        <c-input invalid="{{ true }}" value="Invalid value" trailing-icon="i-lucide-alert-circle" />
+        <c-input readOnly="{{ true }}" value="Read-only preset value" />
+        <c-input invalid="{{ true }}" value="Invalid value" trailingIcon="i-lucide-alert-circle" />
         <c-form-field label="Workspace Slug" hint="Required" help="Lowercase letters and hyphens only" required="{{ true }}">
-          <c-input placeholder="acme-corp" leading-icon="i-lucide-layers" />
+          <c-input placeholder="acme-corp" leadingIcon="i-lucide-layers" />
         </c-form-field>
       </view>
     </view>

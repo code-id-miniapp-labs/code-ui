@@ -16,7 +16,7 @@
         </view>
 
         <view class="flex flex-wrap gap-2">
-          <c-button label="Start Full Tour" leading-icon="i-lucide-play" color="{{ tourColor }}" size="sm" bind:tap="startMainTour" />
+          <c-button label="Start Full Tour" leadingIcon="i-lucide-play" color="{{ tourColor }}" size="sm" bind:tap="startMainTour" />
           <c-button label="Start Once" variant="soft" color="primary" size="sm" bind:tap="startOnceTour" />
           <c-button wx:if="{{ mainTourState.completed }}" label="Reset Saved" variant="ghost" color="neutral" size="sm" bind:tap="resetTourStorage" />
           <c-button label="Jump to Stats" variant="outline" color="neutral" size="sm" bind:tap="startFromStats" />
@@ -42,7 +42,7 @@
         <text class="block text-xs text-muted">
           When preventInteraction is off, users can still interact directly with spotlighted controls.
         </text>
-        <c-input value="{{ query }}" placeholder="Try searching components..." leading-icon="i-lucide-search" clearable="{{ true }}" bind:change="onQueryChange" bind:clear="onQueryClear" />
+        <c-input value="{{ query }}" placeholder="Try searching components..." leadingIcon="i-lucide-search" clearable="{{ true }}" bind:change="onQueryChange" bind:clear="onQueryClear" />
       </view>
 
       <!-- Target 3: Interactive Wait Action -->
@@ -52,7 +52,7 @@
           Launch the Interactive Wait Tour, then tap the highlighted button below to advance automatically.
         </text>
         <view id="tour-wait-btn" class="self-start">
-          <c-button label="Tap Me to Continue ({{ tapCount }})" leading-icon="i-lucide-sparkles" color="info" variant="solid" size="sm" bind:tap="onWaitTargetTap" />
+          <c-button label="Tap Me to Continue ({{ tapCount }})" leadingIcon="i-lucide-sparkles" color="info" variant="solid" size="sm" bind:tap="onWaitTargetTap" />
         </view>
       </view>
 
@@ -103,9 +103,9 @@
       id="main-tour"
       steps="{{ mainTourState.steps }}"
       color="{{ tourColor }}"
-      progress-variant="{{ progressVariant }}"
-      prevent-interaction="{{ preventInteraction }}"
-      skip-label="Skip"
+      progressVariant="{{ progressVariant }}"
+      preventInteraction="{{ preventInteraction }}"
+      skipLabel="Skip"
     />
 
     <!-- Interactive Wait Tour -->
@@ -113,7 +113,7 @@
       id="wait-tour"
       steps="{{ waitSteps }}"
       color="info"
-      close-on-interact-outside="{{ false }}"
+      closeOnInteractOutside="{{ false }}"
     />
   </view>
 </c-app>

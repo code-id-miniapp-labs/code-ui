@@ -8,7 +8,7 @@
         <text class="block text-xs text-muted mt-0.5">Selected: {{ basicValue || 'None' }}</text>
       </view>
       <c-select value="{{ basicValue }}" items="{{ basicItems }}" placeholder="Select status..." clearable="{{ true }}" arrow="{{true}}" bind:change="onBasicChange" />
-      <c-select multiple="{{ true }}" value="{{ multipleValue }}" items="{{ multipleItems }}" placeholder="Pick fruits..." arrow="{{true}}" leading-icon="i-lucide-shopping-basket" bind:change="onMultipleChange" />
+      <c-select multiple="{{ true }}" value="{{ multipleValue }}" items="{{ multipleItems }}" placeholder="Pick fruits..." arrow="{{true}}" leadingIcon="i-lucide-shopping-basket" bind:change="onMultipleChange" />
       <c-select items="{{ groupedItems }}" placeholder="Grouped options with descriptions..." />
     </view>
     <!-- 2. Custom c-select-item Composition (Avatar & Chip) -->
@@ -42,7 +42,7 @@
           Single-column and multi-column cascading wheel pickers.
         </text>
       </view>
-      <c-select mode="picker" title="Select City" cancel-btn="Cancel" confirm-btn="Confirm" value="{{ pickerValue }}" clearable items="{{ pickerItems }}" placeholder="Choose a city..." leading-icon="i-lucide-map-pin" bind:confirm="onPickerConfirm" />
+      <c-select mode="picker" title="Select City" cancelBtn="Cancel" confirmBtn="Confirm" value="{{ pickerValue }}" clearable items="{{ pickerItems }}" placeholder="Choose a city..." leadingIcon="i-lucide-map-pin" bind:confirm="onPickerConfirm" />
       <c-select mode="picker" title="Select Region" value="{{ cascadeValue }}" items="{{ cascadeItems }}" clearable placeholder="Choose province & city..." bind:columnchange="onCascadeColumnChange" bind:confirm="onCascadeConfirm" />
     </view>
     <!-- 4. Variants, Sizes, Colors & FormField -->

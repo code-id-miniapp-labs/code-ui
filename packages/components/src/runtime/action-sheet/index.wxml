@@ -8,7 +8,7 @@
         <view wx:if="{{slots.close}}" class="{{classes.closeButton}}" aria-role="button" aria-label="Close" catchtap="handleCloseTriggerTap">
           <slot name="close" />
         </view>
-        <c-button wx:elif="{{resolvedClose}}" icon="{{resolvedClose.icon || ''}}" leading-icon="{{resolvedClose.leadingIcon || ''}}" trailing-icon="{{resolvedClose.trailingIcon || ''}}" label="{{resolvedClose.label || ''}}" loading="{{resolvedClose.loading || false}}" loading-icon="{{resolvedClose.loadingIcon || 'loading'}}" color="{{resolvedClose.color}}" variant="{{resolvedClose.variant}}" size="{{resolvedClose.size}}" disabled="{{resolvedClose.disabled || false}}" ui="{{resolvedClose.ui}}" className="{{resolvedClose.className}}" aria-label="Close" catch:tap="handleCloseTriggerTap" />
+        <c-button wx:elif="{{resolvedClose}}" icon="{{resolvedClose.icon || ''}}" leadingIcon="{{resolvedClose.leadingIcon || ''}}" trailingIcon="{{resolvedClose.trailingIcon || ''}}" label="{{resolvedClose.label || ''}}" loading="{{resolvedClose.loading || false}}" loadingIcon="{{resolvedClose.loadingIcon || 'loading'}}" color="{{resolvedClose.color}}" variant="{{resolvedClose.variant}}" size="{{resolvedClose.size}}" disabled="{{resolvedClose.disabled || false}}" ui="{{resolvedClose.ui}}" className="{{resolvedClose.className}}" aria-label="Close" catch:tap="handleCloseTriggerTap" />
       </view>
       <view wx:if="{{title}}" class="{{classes.title}}" data-scope="action-sheet" data-part="title">
         {{title}}
@@ -44,7 +44,7 @@
       <view id="{{actionSheet.actionsProps.id}}" class="{{classes.actions}}" data-scope="action-sheet" data-part="actions">
         <block wx:for="{{resolvedActions}}" wx:key="index">
           <view class="{{classes.action}}" data-scope="action-sheet" data-part="action" data-index="{{item.index}}">
-            <c-button data-index="{{item.index}}" block="{{true}}" label="{{item.label}}" icon="{{item.icon || ''}}" leading-icon="{{item.leadingIcon || ''}}" trailing-icon="{{item.trailingIcon || ''}}" loading="{{item.loading}}" loading-icon="{{item.loadingIcon}}" color="{{item.color}}" variant="{{item.variant}}" size="{{item.size}}" disabled="{{item.disabled}}" open-type="{{item.openType}}" ui="{{item.ui}}" className="{{item.className}}" catch:tap="handleActionTap" bindgetphonenumber="handleGetPhoneNumber" bindchooseavatar="handleChooseAvatar" bindcontact="handleContact" />
+            <c-button data-index="{{item.index}}" block="{{true}}" label="{{item.label}}" icon="{{item.icon || ''}}" leadingIcon="{{item.leadingIcon || ''}}" trailingIcon="{{item.trailingIcon || ''}}" loading="{{item.loading}}" loadingIcon="{{item.loadingIcon}}" color="{{item.color}}" variant="{{item.variant}}" size="{{item.size}}" disabled="{{item.disabled}}" openType="{{item.openType}}" ui="{{item.ui}}" className="{{item.className}}" catch:tap="handleActionTap" bindgetphonenumber="handleGetPhoneNumber" bindchooseavatar="handleChooseAvatar" bindcontact="handleContact" />
           </view>
         </block>
       </view>

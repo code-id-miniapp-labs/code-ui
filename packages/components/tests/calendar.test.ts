@@ -55,7 +55,7 @@ describe("Calendar runtime, slots, and theme resolution", () => {
   });
 
   it("detects camelCase slots on <c-calendar> via compiler transformWxmlSlots", () => {
-    const input = `<c-calendar selection-mode="range">
+    const input = `<c-calendar selectionMode="range">
       <view slot="header-extra">Legend</view>
       <view slot="footer">Confirm</view>
       <text slot="heading">Custom Heading</text>
@@ -213,7 +213,6 @@ describe("Calendar runtime, slots, and theme resolution", () => {
       "calendar",
     );
 
-    const mountBytes = calls.reduce((sum, c) => sum + c.bytes, 0);
     expect(calls.length).toBe(1);
     calls.length = 0;
 

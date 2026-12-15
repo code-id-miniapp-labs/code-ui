@@ -83,7 +83,7 @@
         <text class="block text-sm font-semibold text-highlighted">6-Digit Separators, Alphanumeric & Mask</text>
         <text class="block text-xs text-muted mt-0.5">Custom grouping, alphanumeric input & password masking.</text>
       </view>
-      <c-pin-input label="Grouped (3-3) with Dot" length="{{ 6 }}" separator="{{ 3 }}" separator-char="·" />
+      <c-pin-input label="Grouped (3-3) with Dot" length="{{ 6 }}" separator="{{ 3 }}" separatorChar="·" />
       <c-pin-input label="Alphanumeric Invite Code" type="alphanumeric" value="{{ alphaPin }}" placeholder="A" bind:change="onAlphaChange" />
       <c-pin-input label="Masked PIN" mask="{{ true }}" placeholder="•" value="{{ ['4', '2', '9', '1'] }}" />
     </view>
@@ -103,7 +103,7 @@
       </c-pin-input>
 
       <c-pin-input label="Disabled" disabled="{{ true }}" value="{{ ['5', '6', '7', '8'] }}" />
-      <c-pin-input label="Read-Only" read-only="{{ true }}" value="{{ ['2', '0', '2', '6'] }}" />
+      <c-pin-input label="Read-Only" readOnly="{{ true }}" value="{{ ['2', '0', '2', '6'] }}" />
 
       <c-form-field
         label="2FA Backup PIN"

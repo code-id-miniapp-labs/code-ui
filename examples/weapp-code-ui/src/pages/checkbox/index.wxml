@@ -85,9 +85,9 @@
       </view>
 
       <view class="flex flex-col gap-2.5">
-        <c-checkbox default-checked="{{ true }}" color="secondary" icon="i-lucide-heart" label="Custom Heart Icon Prop" />
-        <c-checkbox indeterminate="{{ true }}" color="info" indeterminate-icon="i-lucide-sparkles" label="Custom Indeterminate Icon" />
-        <c-checkbox default-checked="{{ true }}" color="success">
+        <c-checkbox defaultChecked="{{ true }}" color="secondary" icon="i-lucide-heart" label="Custom Heart Icon Prop" />
+        <c-checkbox indeterminate="{{ true }}" color="info" indeterminateIcon="i-lucide-sparkles" label="Custom Indeterminate Icon" />
+        <c-checkbox defaultChecked="{{ true }}" color="success">
           <view slot="label" class="flex items-center gap-1.5">
             <text class="text-sm font-medium text-highlighted">Slot Label</text>
             <c-badge label="New" size="xs" color="success" variant="soft" />
@@ -112,17 +112,17 @@
       </view>
 
       <view class="flex flex-wrap gap-3">
-        <c-checkbox wx:for="{{ colors }}" wx:key="*this" default-checked="{{ true }}" color="{{ item }}" label="{{ item }}" />
+        <c-checkbox wx:for="{{ colors }}" wx:key="*this" defaultChecked="{{ true }}" color="{{ item }}" label="{{ item }}" />
       </view>
 
       <view class="flex flex-wrap items-center gap-4 pt-2 border-t border-muted">
-        <c-checkbox wx:for="{{ sizes }}" wx:key="*this" default-checked="{{ true }}" size="{{ item }}" label="{{ item }}" />
+        <c-checkbox wx:for="{{ sizes }}" wx:key="*this" defaultChecked="{{ true }}" size="{{ item }}" label="{{ item }}" />
       </view>
 
       <view class="flex flex-col gap-2 pt-2 border-t border-muted">
         <c-checkbox invalid="{{ true }}" required="{{ true }}" label="Invalid + Required Standalone Checkbox" />
         <c-checkbox disabled="{{ true }}" checked="{{ true }}" label="Disabled Checked" />
-        <c-checkbox read-only="{{ true }}" checked="{{ true }}" label="Read-Only Checked" />
+        <c-checkbox readOnly="{{ true }}" checked="{{ true }}" label="Read-Only Checked" />
       </view>
 
       <view class="pt-2 border-t border-muted">

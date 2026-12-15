@@ -12,7 +12,7 @@ description: "Slide-over modal sheet with backdrop overlay, drag-to-dismiss grab
   - `<c-button>` — rendered internally as the default close trigger when no custom `close` slot is provided.
 
 ::callout{icon="i-lucide-info"}
-This component declares `className` (`className` in WXML) rather than `class` for applying additional classes to the `root` slot.
+This component uses `className` rather than `class` for applying extra classes to the `root` slot.
 ::
 
 ## Usage
@@ -230,8 +230,8 @@ When placing `<c-input>` or `<c-textarea>` inside `<c-drawer>`, set `adjust-posi
   <view slot="header" class="text-base font-semibold">Quick Reply</view>
 
   <view class="flex flex-col gap-3 py-2">
-    <c-input placeholder="Subject" adjust-position="{{false}}" />
-    <c-textarea placeholder="Write your message..." adjust-position="{{false}}" />
+    <c-input placeholder="Subject" adjustPosition="{{false}}" />
+    <c-textarea placeholder="Write your message..." adjustPosition="{{false}}" />
   </view>
 
   <view slot="footer" class="flex justify-end gap-2">
@@ -414,7 +414,7 @@ Click any transition inside the active state node to simulate the `drawer` state
 | `close` | `boolean \| DrawerCloseProps \| null` | `true` | Controls the header close button. `false`/`null` hides it (unless the `close` slot is used); an object forwards props (`icon`, `leadingIcon`, `trailingIcon`, `label`, `loading`, `loadingIcon`, `color`, `variant`, `size`, `disabled`, `ui`, `className`) to `<c-button>`. |
 | `portal` | `boolean` | `true` | Renders the drawer overlay and sheet inside WeChat `<root-portal>` so fixed positioning stays anchored to the viewport above page content and scaling transforms. |
 | `ui` | `Record<string, string>` | `{}` | Per-slot class overrides merged with the resolved theme classes. |
-| `className` | `string` | `""` | Additional class string applied to the `root` slot (`className` in WXML). |
+| `className` | `string` | `""` | Additional class string applied to the `root` slot. |
 
 ## Slots
 
