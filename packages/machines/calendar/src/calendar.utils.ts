@@ -11,6 +11,7 @@ import {
   type CalendarYearMonth,
 } from "./calendar.date";
 import type {
+  CalendarCellSelectionState,
   CalendarChangeDetails,
   CalendarDateMeta,
   CalendarGranularity,
@@ -20,6 +21,35 @@ import type {
   CalendarValue,
   CalendarValueInput,
 } from "./calendar.types";
+
+export function resolveCellSelectionState(
+  key: string,
+  value: CalendarValue,
+  selectionMode: CalendarSelectionMode,
+): CalendarCellSelectionState {
+  if (!value) return "";
+  if (selectionMode === "single") {
+    return value === key ? "selected" : "";
+  }
+  if (selectionMode === "multiple") {
+    return Array.isArray(value) && value.includes(key) ? "selected" : "";
+  }
+  const range =
+    typeof value === "object" && !Array.isArray(value)
+      ? (value as CalendarRangeValue)
+      : null;
+  if (!range?.start) return "";
+  if (!range.end) {
+    return key === range.start ? "start" : "";
+  }
+  if (key === range.start && key === range.end) return "start-end";
+  if (key === range.start) return "start";
+  if (key === range.end) return "end";
+  if (compareIso(key, range.start) > 0 && compareIso(key, range.end) < 0) {
+    return "middle";
+  }
+  return "";
+}
 
 export function formatByGranularity(
   input: CalendarDateInput,
@@ -168,6 +198,10 @@ export interface DateDisableRules {
   isDateDisabled: ((iso: string) => boolean) | null;
 }
 
+const CHECK_OK = { disabled: false, unavailable: false };
+const CHECK_DISABLED = { disabled: true, unavailable: false };
+const CHECK_UNAVAILABLE = { disabled: true, unavailable: true };
+
 export function checkDateDisabled(
   iso: string,
   year: number,
@@ -176,30 +210,29 @@ export function checkDateDisabled(
   rules: DateDisableRules,
 ): { disabled: boolean; unavailable: boolean } {
   const meta = rules.dates?.[iso];
-  const unavailable = Boolean(meta?.unavailable);
-
-  if (unavailable || meta?.disabled) {
-    return { disabled: true, unavailable };
+  if (meta) {
+    if (meta.unavailable) return CHECK_UNAVAILABLE;
+    if (meta.disabled) return CHECK_DISABLED;
   }
   if (rules.minIso && compareIso(iso, rules.minIso) < 0) {
-    return { disabled: true, unavailable: false };
+    return CHECK_DISABLED;
   }
   if (rules.maxIso && compareIso(iso, rules.maxIso) > 0) {
-    return { disabled: true, unavailable: false };
+    return CHECK_DISABLED;
   }
-  if (rules.disabledDateSet.has(iso)) {
-    return { disabled: true, unavailable: false };
+  if (rules.disabledDateSet.size > 0 && rules.disabledDateSet.has(iso)) {
+    return CHECK_DISABLED;
   }
   if (rules.disabledWeekdays.length > 0) {
     const dow = getDayOfWeek(year, month, day);
     if (rules.disabledWeekdays.includes(dow)) {
-      return { disabled: true, unavailable: false };
+      return CHECK_DISABLED;
     }
   }
   if (rules.isDateDisabled && rules.isDateDisabled(iso)) {
-    return { disabled: true, unavailable: false };
+    return CHECK_DISABLED;
   }
-  return { disabled: false, unavailable: false };
+  return CHECK_OK;
 }
 
 export function isMonthWithinBounds(
@@ -283,10 +316,34 @@ export interface ResolvedCalendarLabels {
   rangeEndTitle: string;
 }
 
+export const DEFAULT_RESOLVED_CALENDAR_LABELS: ResolvedCalendarLabels = {
+  months: [...DEFAULT_MONTH_NAMES],
+  shortMonths: [...DEFAULT_SHORT_MONTH_NAMES],
+  weekdays: [...DEFAULT_WEEKDAY_LABELS],
+  headingFormat: "{month} {year}",
+  selectPlaceholder: "Select",
+  rangeStartTitle: "Start",
+  rangeEndTitle: "End",
+};
+
 export function resolveCalendarLabels(
   input: ResolveCalendarLabelsInput,
 ): ResolvedCalendarLabels {
   const labels = input.labels ?? null;
+  const start = (((Number(input.weekStartsOn) || 0) % 7) + 7) % 7;
+
+  if (
+    !labels &&
+    !input.monthNames &&
+    !input.shortMonthNames &&
+    !input.weekdayLabels &&
+    start === 0 &&
+    !input.headingFormat &&
+    !input.rangeStartTitle &&
+    !input.rangeEndTitle
+  ) {
+    return DEFAULT_RESOLVED_CALENDAR_LABELS;
+  }
 
   const customMonths =
     Array.isArray(input.monthNames) && input.monthNames.length === 12
@@ -313,7 +370,6 @@ export function resolveCalendarLabels(
         ? labels.weekdays.map(String)
         : [...DEFAULT_WEEKDAY_LABELS];
 
-  const start = (((Number(input.weekStartsOn) || 0) % 7) + 7) % 7;
   const weekdays =
     start === 0
       ? baseWeekdays

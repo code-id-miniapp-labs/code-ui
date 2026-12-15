@@ -136,6 +136,7 @@ export { default as cardTheme } from "./theme/definitions/card";
 export { default as checkboxTheme } from "./theme/definitions/checkbox";
 export { default as checkboxGroupTheme } from "./theme/definitions/checkbox-group";
 export { default as chipTheme } from "./theme/definitions/chip";
+export { default as datePickerTheme } from "./theme/definitions/date-picker";
 export { default as dividerTheme } from "./theme/definitions/divider";
 export { default as drawerTheme } from "./theme/definitions/drawer";
 export { default as fileUploadTheme } from "./theme/definitions/file-upload";

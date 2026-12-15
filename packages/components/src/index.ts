@@ -6,6 +6,7 @@ export * from "@code-id-labs/button";
 export * from "@code-id-labs/calendar";
 export * from "@code-id-labs/checkbox";
 export * from "@code-id-labs/checkbox-group";
+export * from "@code-id-labs/date-picker";
 export * from "@code-id-labs/drawer";
 export * from "@code-id-labs/file-upload";
 export * from "@code-id-labs/popover";

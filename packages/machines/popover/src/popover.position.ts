@@ -95,6 +95,7 @@ function resolveVerticalPlacement(params: {
   anchorRect: FloatingRect | null;
   viewport: FloatingViewport;
   contentSize?: FloatingContentSize | null | undefined;
+  portal: boolean;
   side: FloatingSide;
   sideOffset: number;
   collisionPadding: number;
@@ -105,6 +106,7 @@ function resolveVerticalPlacement(params: {
     anchorRect,
     viewport,
     contentSize,
+    portal,
     side,
     sideOffset,
     collisionPadding,
@@ -131,7 +133,7 @@ function resolveVerticalPlacement(params: {
 
   const desiredHeight = contentSize?.height
     ? Math.min(contentSize.height, safeMaxHeight)
-    : Math.min(safeMaxHeight, 160);
+    : safeMaxHeight;
 
   let resolvedSide: FloatingSide = side;
   if (avoidCollisions) {
@@ -151,7 +153,8 @@ function resolveVerticalPlacement(params: {
   }
 
   const availableSpace = resolvedSide === "bottom" ? spaceBelow : spaceAbove;
-  const resolvedMaxHeight = avoidCollisions
+  const clampToViewport = avoidCollisions && (portal || resolvedSide === "top");
+  const resolvedMaxHeight = clampToViewport
     ? Math.max(80, Math.min(safeMaxHeight, Math.floor(availableSpace)))
     : safeMaxHeight;
 
@@ -188,6 +191,7 @@ export function computeFloatingPosition(
     anchorRect,
     viewport,
     contentSize,
+    portal,
     side,
     sideOffset: effectiveSideOffset,
     collisionPadding,

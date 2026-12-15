@@ -23,6 +23,17 @@ import type {
 
 const DEFAULT_CLOSE_DURATION = 150;
 
+function scheduleContentMeasure(cb: () => void): void {
+  const wxApi = (
+    globalThis as { wx?: { nextTick?: (fn: () => void) => void } }
+  ).wx;
+  if (typeof wxApi?.nextTick === "function") {
+    wxApi.nextTick(cb);
+  } else {
+    Promise.resolve().then(cb);
+  }
+}
+
 function toRect(
   res: {
     left?: number;
@@ -76,10 +87,9 @@ function runMeasure(
         viewport,
       });
 
-      const matchWidth = prop("matchTriggerWidth");
-      if (matchWidth === false || matchWidth === "min") {
-        Promise.resolve()
-          .then(() => queryRect(`#${dom.getContentId(scope)}`, comp))
+      scheduleContentMeasure(() => {
+        if (isStale()) return;
+        queryRect(`#${dom.getContentId(scope)}`, comp)
           .then((contentRes) => {
             if (isStale() || !contentRes) return;
             if (contentRes.width > 0 || contentRes.height > 0) {
@@ -95,7 +105,7 @@ function runMeasure(
             }
           })
           .catch(() => {});
-      }
+      });
     })
     .catch(() => {});
 }

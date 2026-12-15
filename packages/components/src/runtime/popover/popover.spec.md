@@ -45,7 +45,7 @@
 
 **MiniProgram Static `<slot>` Notes**:
 - WeChat `<slot>` does not support scoped slots or fallback default content inside `<slot>...</slot>`.
-- The floating wrapper uses `hidden="{{!popover.visible}}"` and `display:none;` when not visible (rather than `wx:if`), keeping slotted content mounted while hidden and preserving portal CSS variables when `portal` is enabled.
+- The floating `<root-portal>` is lazily mounted and unmounted via `withPresence()` (`@code-id-labs/miniapp/behaviors/presence`) using `wx:if="{{presence.mounted}}"`, staying unmounted while closed and detaching cleanly once exit animations finish.
 
 ## Events
 

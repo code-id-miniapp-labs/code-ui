@@ -73,6 +73,16 @@ import type {
   CheckboxGroupValueChangeDetails,
   CheckboxGroupVariant,
 } from "@code-id-labs/checkbox-group";
+import type {
+  DatePickerCancelDetails,
+  DatePickerColor,
+  DatePickerContentConfig,
+  DatePickerMode,
+  DatePickerOpenChangeDetails,
+  DatePickerSize,
+  DatePickerUI,
+  DatePickerVariant,
+} from "@code-id-labs/date-picker";
 import type { DrawerCloseProps, DrawerProps, DrawerUI } from "@code-id-labs/drawer";
 import type {
   FileUploadChangeDetails,
@@ -1563,6 +1573,128 @@ export interface CuiCalendarElementProps extends CuiCommonElementProps {
   onSelect?: (
     event: WechatMiniprogram.CustomEvent<CalendarSelectDetails>,
   ) => void;
+  onMonthChange?: (
+    event: WechatMiniprogram.CustomEvent<CalendarMonthChangeDetails>,
+  ) => void;
+  onViewChange?: (
+    event: WechatMiniprogram.CustomEvent<CalendarViewChangeDetails>,
+  ) => void;
+  onRangeError?: (
+    event: WechatMiniprogram.CustomEvent<CalendarRangeErrorDetails>,
+  ) => void;
+  onPickstart?: (event: WechatMiniprogram.CustomEvent) => void;
+  onPickend?: (event: WechatMiniprogram.CustomEvent) => void;
+}
+
+export interface CuiDatePickerElementProps extends CuiCommonElementProps {
+  ui?: DatePickerUI;
+  value?: CalendarValueInput;
+  defaultValue?: CalendarValueInput;
+  open?: boolean | null;
+  defaultOpen?: boolean;
+  mode?: DatePickerMode;
+  selectionMode?: CalendarSelectionMode;
+  granularity?: CalendarGranularity;
+  confirmable?: boolean | null;
+  closeOnSelect?: boolean | null;
+  closeOnBackdropClick?: boolean;
+  clearable?: boolean;
+  placeholder?: string;
+  displayFormat?: string;
+  valueFormatter?: ((value: any, dates: string[]) => string) | null;
+  rangeSeparator?: string;
+  multipleSeparator?: string;
+  maxDisplayDates?: number;
+  variant?: DatePickerVariant;
+  color?: DatePickerColor;
+  size?: DatePickerSize | "";
+  highlight?: boolean;
+  icon?: string;
+  leading?: boolean;
+  leadingIcon?: string;
+  trailing?: boolean;
+  trailingIcon?: string;
+  clearIcon?: string;
+  loading?: boolean;
+  loadingIcon?: string;
+  title?: string;
+  header?: boolean;
+  cancelBtn?: string | boolean | null;
+  confirmBtn?: string | boolean | null;
+  closeIcon?: string;
+  portal?: boolean | null;
+  arrow?: boolean;
+  content?: DatePickerContentConfig;
+  duration?: number;
+  calendarPlaceholder?: string | number | Date | null;
+  minDate?: string | number | Date | null;
+  maxDate?: string | number | Date | null;
+  today?: string | number | Date | null;
+  navigation?: CalendarNavigation;
+  swipeDirection?: CalendarSwipeDirection;
+  weekStartsOn?: number;
+  fixedWeeks?: boolean;
+  outsideDays?: CalendarOutsideDays;
+  dates?: Record<string, CalendarDateMeta> | null;
+  disabledDates?: string[];
+  disabledWeekdays?: number[];
+  isDateDisabled?: ((iso: string) => boolean) | null;
+  dayFormatter?:
+    | ((cell: CalendarFormatterInput) => Partial<CalendarDateMeta> | void)
+    | null;
+  minRange?: number | null;
+  maxRange?: number | null;
+  allowSameDay?: boolean;
+  allowDisabledInRange?: boolean;
+  maxSelect?: number | null;
+  numberOfMonths?: number;
+  viewControl?: boolean;
+  monthControls?: boolean;
+  yearControls?: boolean;
+  showToday?: boolean;
+  todayText?: string;
+  rangeStartLabel?: string;
+  rangeEndLabel?: string;
+  rangeSameDayLabel?: string;
+  rangeStartTitle?: string;
+  rangeEndTitle?: string;
+  labels?: CalendarLabels | null;
+  headingFormat?: string;
+  monthNames?: string[] | null;
+  shortMonthNames?: string[] | null;
+  weekdayLabels?: string[] | null;
+  itemHeight?: number;
+  gridHeight?: number;
+  scrollHeight?: number;
+  swiperDuration?: number;
+  calendarVariant?: CalendarVariant;
+  calendarSize?: CalendarSize | "";
+  calendarUi?: CalendarUI;
+  disabled?: boolean;
+  readOnly?: boolean;
+  required?: boolean;
+  invalid?: boolean | null;
+  name?: string;
+  form?: string;
+  rules?: FormRule[];
+  validateOn?: FormValidateOn;
+  onChange?: (
+    event: WechatMiniprogram.CustomEvent<CalendarChangeDetails>,
+  ) => void;
+  onSelect?: (
+    event: WechatMiniprogram.CustomEvent<CalendarSelectDetails>,
+  ) => void;
+  onOpenChange?: (
+    event: WechatMiniprogram.CustomEvent<DatePickerOpenChangeDetails>,
+  ) => void;
+  onExitComplete?: (event: WechatMiniprogram.CustomEvent) => void;
+  onConfirm?: (
+    event: WechatMiniprogram.CustomEvent<CalendarChangeDetails>,
+  ) => void;
+  onCancel?: (
+    event: WechatMiniprogram.CustomEvent<DatePickerCancelDetails>,
+  ) => void;
+  onClear?: (event: WechatMiniprogram.CustomEvent) => void;
   onMonthChange?: (
     event: WechatMiniprogram.CustomEvent<CalendarMonthChangeDetails>,
   ) => void;

@@ -1,5 +1,5 @@
 <root-portal wx:if="{{tour.visible}}" enable="{{portal}}">
-  <view class="{{portal ? 'tw-root ' + themeMode : ''}}" style="{{portalStyle}}">
+  <view class="{{portal ? 'tw-root ' + themeMode : themeMode}}" style="{{portalStyle}}">
     <view id="{{tour.rootProps.id}}" class="{{classes.root}}" data-scope="tour" data-part="root" data-state="{{tour.state}}" data-step="{{tour.stepId || ''}}" data-type="{{tour.stepType}}">
       <block wx:if="{{tour.showBackdrop}}">
         <block wx:if="{{tour.showSpotlight}}">

@@ -74,7 +74,7 @@ describe("@code-id-labs/components exportApiKeys configuration", () => {
       }
     }
 
-    expect(machineComponents.length).toBe(36);
+    expect(machineComponents.length).toBe(37);
   });
 
   it("exposes only whitelisted keys at runtime via Behavior.export()", () => {

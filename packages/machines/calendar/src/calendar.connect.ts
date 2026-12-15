@@ -15,11 +15,16 @@ export function connectCalendar(service: CalendarService): CalendarApi {
   const viewDate = context.get("viewDate");
   const yearPageStart = context.get("yearPageStart");
   const nativePicker = computed("nativePicker");
+  const selection = computed("selection");
 
   return {
     state: currentView,
     view: currentView,
     value: context.get("value"),
+    selStart: selection.selStart,
+    selEnd: selection.selEnd,
+    selKey: selection.selKey,
+    selMap: selection.selMap,
     viewYear: viewDate.year,
     viewMonth: viewDate.month,
     yearPageStart,

@@ -1,3 +1,5 @@
+import type { MachinePlugin } from "../plugin";
+
 export type PresenceLifecycleState = "unmounted" | "open" | "exiting";
 
 export interface PresenceSnapshot {
@@ -39,6 +41,8 @@ export interface PresenceController {
   toggle: () => void;
   /** Invoke from `bind:exitcomplete` on `<c-drawer>`, `<c-modal>`, `<c-action-sheet>`, or `<c-presence>` */
   onExitComplete: () => void;
+  /** Immediately settle to `unmounted` from any mounted state (e.g. direct `open -> closed` reset) */
+  unmount: () => void;
   /** Cancel any pending exit timer */
   stop: () => void;
 }
@@ -126,6 +130,14 @@ export function createPresenceController(
     else show();
   };
 
+  const unmount = () => {
+    if (state === "unmounted") return;
+    clearExitTimer();
+    state = "unmounted";
+    emitChange();
+    options.onExitComplete?.();
+  };
+
   const stop = () => {
     clearExitTimer();
   };
@@ -137,6 +149,7 @@ export function createPresenceController(
     setPresent,
     toggle,
     onExitComplete: finishExit,
+    unmount,
     stop,
   };
 }
@@ -184,6 +197,40 @@ export interface CreatePresenceBehaviorOptions {
   unmountOnExit?: boolean | undefined;
   /** Optional fallback exit duration in ms if `exitcomplete` is not wired */
   duration?: number | null | undefined;
+}
+
+function emitPresenceSnapshot(
+  instance: Record<string, any>,
+  targetKey: string,
+  snapshot: PresenceSnapshot,
+): void {
+  const patch = { [targetKey]: snapshot };
+  if (
+    typeof instance.__cuiQueueSetData === "function" &&
+    instance.__cuiQueueSetData(patch)
+  ) {
+    return;
+  }
+  if (
+    typeof instance.__cuiBufferMountData === "function" &&
+    instance.__cuiBufferMountData(patch)
+  ) {
+    return;
+  }
+  instance.setData?.(patch);
+}
+
+function isSamePresenceSnapshot(
+  a: PresenceSnapshot | undefined,
+  b: PresenceSnapshot,
+): boolean {
+  return Boolean(
+    a &&
+      a.present === b.present &&
+      a.open === b.open &&
+      a.mounted === b.mounted &&
+      a.state === b.state,
+  );
 }
 
 function capitalize(str: string): string {
@@ -240,7 +287,7 @@ export function createPresenceBehavior(
             unmountOnExit: options.unmountOnExit,
             duration: options.duration,
             onChange: (snapshot) => {
-              instance.setData?.({ [name]: snapshot });
+              emitPresenceSnapshot(instance, name, snapshot);
             },
           });
         }
@@ -369,7 +416,7 @@ export function createPresenceBehavior(
         unmountOnExit: options.unmountOnExit,
         duration: options.duration,
         onChange: (snapshot) => {
-          instance.setData?.({ [key]: snapshot });
+          emitPresenceSnapshot(instance, key, snapshot);
         },
       });
       instance[ctrlKey] = ctrl;
@@ -412,7 +459,10 @@ export function createPresenceBehavior(
     lifetimes: {
       attached(this: Record<string, any>) {
         const ctrl = ensureController(this);
-        this.setData?.({ [key]: ctrl.getState() });
+        const next = ctrl.getState();
+        if (!isSamePresenceSnapshot(this.data?.[key], next)) {
+          emitPresenceSnapshot(this, key, next);
+        }
       },
 
       detached(this: Record<string, any>) {
@@ -424,4 +474,108 @@ export function createPresenceBehavior(
 
     methods,
   });
+}
+
+export interface WithPresenceOptions {
+  /** Data key under `this.data` (default `"presence"`). */
+  key?: string | undefined;
+  /** Defer mounting until opened for the first time. @default true */
+  lazyMount?: boolean | undefined;
+  /** Unmount (`mounted: false`) after exit completes. @default true */
+  unmountOnExit?: boolean | undefined;
+}
+
+interface PresenceMachineLike {
+  service?: {
+    state?: {
+      hasTag?: (tag: string) => boolean;
+      matches?: (...values: string[]) => boolean;
+    };
+  };
+  subscribe?: (fn: (service: any) => void) => () => void;
+}
+
+/**
+ * Composable `MachinePlugin` backed by `createPresenceBehavior()` that keeps a
+ * component's `presence` snapshot (`{ present, open, mounted, state }`) in sync
+ * with an overlay machine's `open` / `closing` / `closed` lifecycle so
+ * `<root-portal wx:if="{{presence.mounted}}">` stays unmounted until opened and
+ * cleanly detaches once the exit animation settles.
+ */
+export function withPresence(
+  options: WithPresenceOptions = {},
+): MachinePlugin {
+  const key =
+    typeof options.key === "string" && options.key ? options.key : "presence";
+  const lazyMount = options.lazyMount ?? true;
+  const unmountOnExit = options.unmountOnExit ?? true;
+  const ctrlKey = `__cuiPresenceCtrl_${key}`;
+  const unsubKey = `__cuiPresenceUnsub_${key}`;
+
+  const behavior = createPresenceBehavior({
+    key,
+    lazyMount,
+    unmountOnExit,
+    duration: null,
+  });
+
+  const getController = (
+    instance: Record<string, any>,
+  ): PresenceController => {
+    let ctrl = instance[ctrlKey] as PresenceController | undefined;
+    if (!ctrl) {
+      ctrl = createPresenceController({
+        initialPresent: Boolean(instance.data?.[key]?.open),
+        lazyMount,
+        unmountOnExit,
+        duration: null,
+        onChange: (snapshot) => {
+          emitPresenceSnapshot(instance, key, snapshot);
+        },
+      });
+      instance[ctrlKey] = ctrl;
+    }
+    return ctrl;
+  };
+
+  const syncFromMachine = (
+    instance: Record<string, any>,
+    machine: PresenceMachineLike,
+  ) => {
+    const state = machine.service?.state;
+    if (!state) return;
+    const ctrl = getController(instance);
+    if (state.hasTag?.("open") || state.matches?.("open")) {
+      ctrl.show();
+    } else if (
+      state.hasTag?.("closing") ||
+      state.matches?.("closing") ||
+      state.matches?.("exiting")
+    ) {
+      ctrl.hide();
+    } else {
+      ctrl.unmount();
+    }
+  };
+
+  return {
+    name: `presence:${key}`,
+    behaviors: [behavior],
+    onMachineStarted(instance, machine) {
+      const owner = instance as Record<string, any>;
+      const m = machine as unknown as PresenceMachineLike;
+      const sync = () => syncFromMachine(owner, m);
+      owner[unsubKey] = m.subscribe?.(sync);
+      sync();
+    },
+    onDetached(instance) {
+      const owner = instance as Record<string, any>;
+      const unsub = owner[unsubKey] as (() => void) | undefined;
+      unsub?.();
+      owner[unsubKey] = undefined;
+      const ctrl = owner[ctrlKey] as PresenceController | undefined;
+      ctrl?.stop();
+      owner[ctrlKey] = undefined;
+    },
+  };
 }

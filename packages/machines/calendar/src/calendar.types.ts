@@ -177,7 +177,7 @@ export interface CalendarRangeErrorDetails {
 export interface CalendarDayCell {
   iso: string;
   day: number;
-  selState: CalendarCellSelectionState;
+  selState?: CalendarCellSelectionState | undefined;
   today?: boolean | undefined;
   outside?: boolean | undefined;
   disabled?: boolean | undefined;
@@ -294,6 +294,13 @@ export interface CalendarNativePickerData {
   activeIso: string;
 }
 
+export interface CalendarSelectionSnapshot {
+  selStart: string;
+  selEnd: string;
+  selKey: string;
+  selMap: Record<string, true>;
+}
+
 export interface CalendarContext {
   value: CalendarValue;
   viewDate: CalendarYearMonth;
@@ -351,6 +358,7 @@ export interface CalendarSchema extends MachineSchema {
     canGoNextYear: boolean;
     baseSlides: CalendarMonthSlide[];
     slides: CalendarMonthSlide[];
+    selection: CalendarSelectionSnapshot;
     monthItems: CalendarMonthPanelItem[];
     yearItems: CalendarYearPanelItem[];
     nativePicker: CalendarNativePickerData;
@@ -369,6 +377,10 @@ export interface CalendarApi {
   state: CalendarView;
   view: CalendarView;
   value: CalendarValue;
+  selStart: string;
+  selEnd: string;
+  selKey: string;
+  selMap: Record<string, true>;
   viewYear: number;
   viewMonth: number;
   yearPageStart: number;

@@ -58,7 +58,7 @@ Component(
 
     computed: {
       portalStyle(): string {
-        return this.data.portal ? this.data.themeCssVars || "" : "";
+        return this.data.themeCssVars || "";
       },
 
       resolvedClose() {

@@ -25,7 +25,6 @@ import {
 import { dom } from "./calendar.dom";
 import { defaultCalendarProps } from "./calendar.props";
 import type {
-  CalendarCellSelectionState,
   CalendarDayCell,
   CalendarMachine,
   CalendarMonthPanelItem,
@@ -35,6 +34,7 @@ import type {
   CalendarRangeErrorReason,
   CalendarRangeValue,
   CalendarSchema,
+  CalendarSelectionSnapshot,
   CalendarValue,
   CalendarView,
   CalendarYearPanelItem,
@@ -48,8 +48,26 @@ import {
   isYearWithinBounds,
   normalizeCalendarValue,
   parseYearMonth,
+  resolveCellSelectionState,
   type DateDisableRules,
 } from "./calendar.utils";
+
+const EMPTY_STRING_SET = new Set<string>();
+const EMPTY_SLIDES: CalendarMonthSlide[] = [];
+const EMPTY_MONTH_ITEMS: CalendarMonthPanelItem[] = [];
+const EMPTY_YEAR_ITEMS: CalendarYearPanelItem[] = [];
+const EMPTY_NATIVE_PICKER: CalendarNativePickerData = {
+  columns: [],
+  indices: [],
+  activeIso: "",
+};
+const EMPTY_SEL_MAP: Record<string, true> = {};
+const EMPTY_SELECTION: CalendarSelectionSnapshot = {
+  selStart: "",
+  selEnd: "",
+  selKey: "",
+  selMap: EMPTY_SEL_MAP,
+};
 
 const SHORT_MONTHS_EN = [
   "Jan",
@@ -65,46 +83,6 @@ const SHORT_MONTHS_EN = [
   "Nov",
   "Dec",
 ];
-
-function resolveCellSelectionState(
-  key: string,
-  value: CalendarValue,
-  selectionMode: "single" | "multiple" | "range",
-): CalendarCellSelectionState {
-  if (!value) return "";
-  if (selectionMode === "single") {
-    return value === key ? "selected" : "";
-  }
-  if (selectionMode === "multiple") {
-    return Array.isArray(value) && value.includes(key) ? "selected" : "";
-  }
-  const range =
-    typeof value === "object" && !Array.isArray(value)
-      ? (value as CalendarRangeValue)
-      : null;
-  if (!range?.start) return "";
-  if (!range.end) {
-    return key === range.start ? "start" : "";
-  }
-  if (key === range.start && key === range.end) return "start-end";
-  if (key === range.start) return "start";
-  if (key === range.end) return "end";
-  if (compareIso(key, range.start) > 0 && compareIso(key, range.end) < 0) {
-    return "middle";
-  }
-  return "";
-}
-
-function buildCellKey(
-  iso: string,
-  year: number,
-  month: number,
-  granularity: "day" | "month" | "year",
-): string {
-  if (granularity === "year") return pad4(year);
-  if (granularity === "month") return formatIsoMonth(year, month);
-  return iso;
-}
 
 function emitValueChange(
   nextValue: CalendarValue,
@@ -238,11 +216,9 @@ export const calendarMachine: CalendarMachine = createMachine<CalendarSchema>({
         const controlledVal = hasControlledValue
           ? normalizeCalendarValue(nextRawVal, mode, gran)
           : undefined;
-        const defaultVal = normalizeCalendarValue(
-          prop("defaultValue"),
-          mode,
-          gran,
-        );
+        const defaultVal = hasControlledValue
+          ? (controlledVal ?? null)
+          : normalizeCalendarValue(prop("defaultValue"), mode, gran);
         return {
           value: controlledVal,
           defaultValue: defaultVal,
@@ -295,7 +271,10 @@ export const calendarMachine: CalendarMachine = createMachine<CalendarSchema>({
 
     minYearMonth: ({ computed }) => parseYearMonth(computed("minIso")),
     maxYearMonth: ({ computed }) => parseYearMonth(computed("maxIso")),
-    disabledDateSet: ({ prop }) => new Set(prop("disabledDates") ?? []),
+    disabledDateSet: ({ prop }) => {
+      const list = prop("disabledDates");
+      return list && list.length > 0 ? new Set(list) : EMPTY_STRING_SET;
+    },
 
     canGoPrev: ({ state, context, computed }) => {
       const minYm = computed("minYearMonth");
@@ -343,7 +322,7 @@ export const calendarMachine: CalendarMachine = createMachine<CalendarSchema>({
 
     baseSlides: ({ state, context, computed, prop, scope, refs }) => {
       if (prop("mode") === "native" || !state.matches("day")) {
-        return [];
+        return EMPTY_SLIDES;
       }
 
       const navigation = prop("navigation") ?? "swiper";
@@ -417,7 +396,6 @@ export const calendarMachine: CalendarMachine = createMachine<CalendarSchema>({
           const cell: CalendarDayCell = {
             iso: raw.iso,
             day: raw.day,
-            selState: "",
           };
           if (raw.iso === todayIso) cell.today = true;
           if (raw.outside) cell.outside = true;
@@ -478,77 +456,50 @@ export const calendarMachine: CalendarMachine = createMachine<CalendarSchema>({
       );
     },
 
-    slides: ({ context, computed, prop }) => {
-      const baseSlides = computed("baseSlides");
-      if (baseSlides.length === 0) return baseSlides;
+    slides: ({ computed }) => computed("baseSlides"),
 
-      const value = context.get("value");
-      if (!value || (Array.isArray(value) && value.length === 0)) {
-        return baseSlides;
+    selection: ({ context, prop }): CalendarSelectionSnapshot => {
+      const val = context.get("value");
+      if (!val) return EMPTY_SELECTION;
+      const mode = prop("selectionMode") ?? "single";
+      if (mode === "single") {
+        if (typeof val !== "string" || !val) return EMPTY_SELECTION;
+        return {
+          selStart: val,
+          selEnd: val,
+          selKey: "",
+          selMap: EMPTY_SEL_MAP,
+        };
       }
-
-      const selectionMode = prop("selectionMode") ?? "single";
-      const granularity = prop("granularity") ?? "day";
-
-      return baseSlides.map((slide) => {
-        const firstIso = slide.days[0]?.iso;
-        const lastIso = slide.days[slide.days.length - 1]?.iso;
-
-        if (granularity === "day" && firstIso && lastIso) {
-          if (selectionMode === "single" && typeof value === "string") {
-            if (value < firstIso || value > lastIso) return slide;
-          } else if (
-            selectionMode === "range" &&
-            typeof value === "object" &&
-            !Array.isArray(value)
-          ) {
-            const r = value as CalendarRangeValue;
-            if (!r.start) return slide;
-            const rEnd = r.end ?? r.start;
-            if (rEnd < firstIso || r.start > lastIso) return slide;
-          } else if (selectionMode === "multiple" && Array.isArray(value)) {
-            const minV = value[0];
-            const maxV = value[value.length - 1];
-            if (minV && maxV && (maxV < firstIso || minV > lastIso)) {
-              return slide;
-            }
-          }
+      if (mode === "multiple") {
+        if (!Array.isArray(val) || val.length === 0) return EMPTY_SELECTION;
+        const selMap: Record<string, true> = {};
+        for (let i = 0; i < val.length; i++) {
+          const iso = val[i];
+          if (iso) selMap[`d${iso}`] = true;
         }
-
-        let slideChanged = false;
-        const nextDays = slide.days.map((baseCell) => {
-          const parsed =
-            granularity === "day" ? null : parseIsoDate(baseCell.iso);
-          const key = parsed
-            ? buildCellKey(baseCell.iso, parsed.year, parsed.month, granularity)
-            : baseCell.iso;
-          const selState = resolveCellSelectionState(key, value, selectionMode);
-          if (selState === baseCell.selState) return baseCell;
-          slideChanged = true;
-          return { ...baseCell, selState };
-        });
-
-        if (!slideChanged) return slide;
-        return slide.domId
-          ? {
-              key: slide.key,
-              year: slide.year,
-              month: slide.month,
-              domId: slide.domId,
-              days: nextDays,
-            }
-          : {
-              key: slide.key,
-              year: slide.year,
-              month: slide.month,
-              days: nextDays,
-            };
-      });
+        return {
+          selStart: "",
+          selEnd: "",
+          selKey: val.join(","),
+          selMap,
+        };
+      }
+      if (typeof val !== "object" || Array.isArray(val)) return EMPTY_SELECTION;
+      const start = val.start ?? "";
+      const end = val.end ?? "";
+      if (!start && !end) return EMPTY_SELECTION;
+      return {
+        selStart: start,
+        selEnd: end,
+        selKey: "",
+        selMap: EMPTY_SEL_MAP,
+      };
     },
 
     monthItems: ({ state, context, computed, prop }) => {
       if (prop("mode") === "native" || !state.matches("month")) {
-        return [];
+        return EMPTY_MONTH_ITEMS;
       }
       const year = context.get("viewDate").year;
       const value = context.get("value");
@@ -581,7 +532,7 @@ export const calendarMachine: CalendarMachine = createMachine<CalendarSchema>({
 
     yearItems: ({ state, context, computed, prop }) => {
       if (prop("mode") === "native" || !state.matches("year")) {
-        return [];
+        return EMPTY_YEAR_ITEMS;
       }
       const start = context.get("yearPageStart");
       const value = context.get("value");
@@ -613,7 +564,7 @@ export const calendarMachine: CalendarMachine = createMachine<CalendarSchema>({
 
     nativePicker: ({ context, computed, prop }): CalendarNativePickerData => {
       if (prop("mode") !== "native") {
-        return { columns: [], indices: [], activeIso: "" };
+        return EMPTY_NATIVE_PICKER;
       }
 
       const todayIso = computed("todayIso");
@@ -1332,18 +1283,19 @@ export const calendarMachine: CalendarMachine = createMachine<CalendarSchema>({
             }
 
             const allowDisabled = prop("allowDisabledInRange") ?? false;
-            if (!allowDisabled) {
-              const hasBlocked = eachDateInRange(range.start, iso, (dIso) => {
-                const p = parseIsoDate(dIso);
-                if (!p) return false;
-                return checkDateDisabled(
-                  dIso,
-                  p.year,
-                  p.month,
-                  p.day,
-                  disableRules,
-                ).disabled;
-              });
+            const hasPerDateBlocks =
+              disableRules.disabledDateSet.size > 0 ||
+              disableRules.disabledWeekdays.length > 0 ||
+              Boolean(disableRules.dates) ||
+              Boolean(disableRules.isDateDisabled);
+            if (!allowDisabled && hasPerDateBlocks) {
+              const hasBlocked = eachDateInRange(
+                range.start,
+                iso,
+                (dIso, year, month, day) =>
+                  checkDateDisabled(dIso, year, month, day, disableRules)
+                    .disabled,
+              );
               if (hasBlocked) {
                 emitRangeErr("disabled-in-range", iso, prop);
                 return;

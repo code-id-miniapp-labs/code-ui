@@ -35,6 +35,7 @@ export const BASE_ICON_PRESET = {
   upload: "upload",
   file: "file",
   more: "ellipsis-vertical",
+  calendar: "calendar",
 } as const;
 
 export type DefaultIconName = keyof typeof BASE_ICON_PRESET;
