@@ -2,7 +2,6 @@ import { isNotEmpty, isNotNull } from "@code-id-labs/utils";
 import {
   compareIso,
   compareYearMonth,
-  diffDays,
   formatIsoDate,
   formatIsoMonth,
   getDayOfWeek,
@@ -113,14 +112,12 @@ export function extractAnchorIso(value: CalendarValue): string | null {
 export function buildChangeDetails(
   value: CalendarValue,
   selectionMode: CalendarSelectionMode,
-  granularity: CalendarGranularity,
 ): CalendarChangeDetails {
   if (selectionMode === "single") {
     const str = typeof value === "string" ? value : null;
     return {
       value: str,
       dates: str ? [str] : [],
-      nights: 0,
       complete: Boolean(str),
     };
   }
@@ -130,7 +127,6 @@ export function buildChangeDetails(
     return {
       value: arr,
       dates: arr,
-      nights: 0,
       complete: arr.length > 0,
     };
   }
@@ -140,22 +136,18 @@ export function buildChangeDetails(
       ? value
       : null;
   if (!range || !range.start) {
-    return { value: null, dates: [], nights: 0, complete: false };
+    return { value: null, dates: [], complete: false };
   }
   if (!range.end) {
     return {
       value: { start: range.start, end: null },
       dates: [range.start],
-      nights: 0,
       complete: false,
     };
   }
-  const nights =
-    granularity === "day" ? Math.max(0, diffDays(range.start, range.end)) : 0;
   return {
     value: { start: range.start, end: range.end },
     dates: [range.start, range.end],
-    nights,
     complete: true,
   };
 }

@@ -111,8 +111,7 @@ function emitValueChange(
   prop: (k: any) => any,
 ) {
   const mode = prop("selectionMode") ?? "single";
-  const granularity = prop("granularity") ?? "day";
-  const details = buildChangeDetails(nextValue, mode, granularity);
+  const details = buildChangeDetails(nextValue, mode);
   prop("onChange")?.(details);
 }
 

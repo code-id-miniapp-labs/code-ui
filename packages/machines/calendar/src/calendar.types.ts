@@ -140,7 +140,6 @@ export interface CalendarUI {
 export interface CalendarChangeDetails {
   value: CalendarValue;
   dates: string[];
-  nights: number;
   complete: boolean;
 }
 

@@ -306,12 +306,12 @@ Page({
   onBookingChange(
     e: WechatMiniprogram.CustomEvent<{
       value: CalendarRangeValue | null;
-      nights: number;
       complete: boolean;
     }>,
   ) {
     const val = e.detail?.value ?? null;
-    const nights = e.detail?.nights ?? 0;
+    const nights =
+      val?.start && val?.end ? Math.max(0, daysBetween(val.start, val.end)) : 0;
     const total = computeBookingTotal(val, SHOWCASE.priceMap);
     this.setData({
       bookingRange: val,
