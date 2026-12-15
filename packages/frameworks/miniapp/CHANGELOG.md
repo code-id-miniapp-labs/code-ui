@@ -1,5 +1,17 @@
 # @code-id-labs/miniapp
 
+## 0.1.0
+
+### Minor Changes
+
+- 45f4ee1: feat(date-picker): add `<c-date-picker>` component with sheet, popover, and native wheel modes, form integration, presence-gated `<root-portal>` mounting (`withPresence`), overlay dark-mode fixes, and 60fps calendar range selection optimizations
+
+### Patch Changes
+
+- Updated dependencies [1fec551]
+- Updated dependencies [45f4ee1]
+  - @code-id-labs/core@0.2.0
+
 ## 0.0.8
 
 ### Patch Changes

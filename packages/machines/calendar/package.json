@@ -1,6 +1,6 @@
 {
   "name": "@code-id-labs/calendar",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "description": "Calendar state machine for code-ui",
   "files": [
