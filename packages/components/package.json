@@ -232,6 +232,12 @@
       "require": "./dist/runtime/select-item/index.js"
     },
     "./select-item/*": "./dist/runtime/select-item/*",
+    "./signature": {
+      "types": "./dist/runtime/signature/index.d.ts",
+      "import": "./dist/runtime/signature/index.js",
+      "require": "./dist/runtime/signature/index.js"
+    },
+    "./signature/*": "./dist/runtime/signature/*",
     "./slider": {
       "types": "./dist/runtime/slider/index.d.ts",
       "import": "./dist/runtime/slider/index.js",
@@ -365,6 +371,7 @@
     "@code-id-labs/radio-group": "workspace:*",
     "@code-id-labs/select": "workspace:*",
     "@code-id-labs/select-item": "workspace:*",
+    "@code-id-labs/signature": "workspace:*",
     "@code-id-labs/slider": "workspace:*",
     "@code-id-labs/stepper": "workspace:*",
     "@code-id-labs/stepper-item": "workspace:*",

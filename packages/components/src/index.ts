@@ -24,6 +24,7 @@ export * from "@code-id-labs/radio";
 export * from "@code-id-labs/radio-group";
 export * from "@code-id-labs/select";
 export * from "@code-id-labs/select-item";
+export * from "@code-id-labs/signature";
 export * from "@code-id-labs/slider";
 export * from "@code-id-labs/stepper";
 export * from "@code-id-labs/stepper-item";

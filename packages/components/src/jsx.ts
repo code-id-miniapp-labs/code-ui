@@ -207,6 +207,19 @@ import type {
   SelectItemUI,
 } from "@code-id-labs/select-item";
 import type {
+  SignatureChangeDetails,
+  SignatureClearDetails,
+  SignatureColor,
+  SignatureDrawDetails,
+  SignatureDrawEndDetails,
+  SignatureDrawingOptions,
+  SignatureErrorDetails,
+  SignatureReadyDetails,
+  SignatureSize,
+  SignatureUI,
+  SignatureVariant,
+} from "@code-id-labs/signature";
+import type {
   StepperColor,
   StepperOrientation,
   StepperProps,
@@ -1073,6 +1086,65 @@ export interface CuiCalendarElementProps extends CuiCommonElementProps {
   onPickend?: (event: WechatMiniprogram.CustomEvent) => void;
 }
 
+export interface CuiSignatureElementProps extends CuiCommonElementProps {
+  ui?: SignatureUI;
+  paths?: string[] | null;
+  defaultPaths?: string[];
+  drawing?: SignatureDrawingOptions | null;
+  strokeColor?: string;
+  strokeWidth?: number;
+  backgroundColor?: string;
+  simulatePressure?: boolean | null;
+  exportType?: "png" | "jpg";
+  exportQuality?: number;
+  disabled?: boolean;
+  readOnly?: boolean;
+  required?: boolean;
+  invalid?: boolean | null;
+  name?: string;
+  form?: string;
+  rules?: FormRule[];
+  validateOn?: FormValidateOn;
+  label?: string;
+  placeholder?: string;
+  showGuide?: boolean;
+  showClear?: boolean;
+  showUndo?: boolean;
+  clearLabel?: string;
+  undoLabel?: string;
+  clearIcon?: string;
+  undoIcon?: string;
+  width?: string | number;
+  height?: string | number;
+  color?: SignatureColor;
+  variant?: SignatureVariant;
+  size?: SignatureSize | "";
+  highlight?: boolean;
+  ariaLabel?: string;
+  onDraw?: (event: WechatMiniprogram.CustomEvent<SignatureDrawDetails>) => void;
+  onDrawEnd?: (
+    event: WechatMiniprogram.CustomEvent<SignatureDrawEndDetails>,
+  ) => void;
+  onChange?: (
+    event: WechatMiniprogram.CustomEvent<SignatureChangeDetails>,
+  ) => void;
+  onClear?: (
+    event: WechatMiniprogram.CustomEvent<SignatureClearDetails>,
+  ) => void;
+  onUndo?: (
+    event: WechatMiniprogram.CustomEvent<SignatureDrawEndDetails>,
+  ) => void;
+  onRedo?: (
+    event: WechatMiniprogram.CustomEvent<SignatureDrawEndDetails>,
+  ) => void;
+  onReady?: (
+    event: WechatMiniprogram.CustomEvent<SignatureReadyDetails>,
+  ) => void;
+  onError?: (
+    event: WechatMiniprogram.CustomEvent<SignatureErrorDetails>,
+  ) => void;
+}
+
 
 export interface CuiSwipeCellElementProps extends CuiCommonElementProps {
   ui?: SwipeCellUI;
@@ -1574,6 +1646,65 @@ export interface CuiCalendarElementProps extends CuiCommonElementProps {
   ) => void;
   onPickstart?: (event: WechatMiniprogram.CustomEvent) => void;
   onPickend?: (event: WechatMiniprogram.CustomEvent) => void;
+}
+
+export interface CuiSignatureElementProps extends CuiCommonElementProps {
+  ui?: SignatureUI;
+  paths?: string[] | null;
+  defaultPaths?: string[];
+  drawing?: SignatureDrawingOptions | null;
+  strokeColor?: string;
+  strokeWidth?: number;
+  backgroundColor?: string;
+  simulatePressure?: boolean | null;
+  exportType?: "png" | "jpg";
+  exportQuality?: number;
+  disabled?: boolean;
+  readOnly?: boolean;
+  required?: boolean;
+  invalid?: boolean | null;
+  name?: string;
+  form?: string;
+  rules?: FormRule[];
+  validateOn?: FormValidateOn;
+  label?: string;
+  placeholder?: string;
+  showGuide?: boolean;
+  showClear?: boolean;
+  showUndo?: boolean;
+  clearLabel?: string;
+  undoLabel?: string;
+  clearIcon?: string;
+  undoIcon?: string;
+  width?: string | number;
+  height?: string | number;
+  color?: SignatureColor;
+  variant?: SignatureVariant;
+  size?: SignatureSize | "";
+  highlight?: boolean;
+  ariaLabel?: string;
+  onDraw?: (event: WechatMiniprogram.CustomEvent<SignatureDrawDetails>) => void;
+  onDrawEnd?: (
+    event: WechatMiniprogram.CustomEvent<SignatureDrawEndDetails>,
+  ) => void;
+  onChange?: (
+    event: WechatMiniprogram.CustomEvent<SignatureChangeDetails>,
+  ) => void;
+  onClear?: (
+    event: WechatMiniprogram.CustomEvent<SignatureClearDetails>,
+  ) => void;
+  onUndo?: (
+    event: WechatMiniprogram.CustomEvent<SignatureDrawEndDetails>,
+  ) => void;
+  onRedo?: (
+    event: WechatMiniprogram.CustomEvent<SignatureDrawEndDetails>,
+  ) => void;
+  onReady?: (
+    event: WechatMiniprogram.CustomEvent<SignatureReadyDetails>,
+  ) => void;
+  onError?: (
+    event: WechatMiniprogram.CustomEvent<SignatureErrorDetails>,
+  ) => void;
 }
 
 

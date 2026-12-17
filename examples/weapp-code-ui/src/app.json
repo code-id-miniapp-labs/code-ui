@@ -20,6 +20,7 @@
     "pages/checkbox/index",
     "pages/radio/index",
     "pages/select/index",
+    "pages/signature/index",
     "pages/input-menu/index",
     "pages/form/index",
     "pages/use-component-ref/index",

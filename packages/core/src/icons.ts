@@ -35,6 +35,8 @@ export const BASE_ICON_PRESET = {
   upload: "upload",
   file: "file",
   more: "ellipsis-vertical",
+  undo: "undo-2",
+  rotateCcw: "rotate-ccw",
 } as const;
 
 export type DefaultIconName = keyof typeof BASE_ICON_PRESET;
@@ -63,11 +65,15 @@ export const ICON_COLLECTION_PRESETS = {
     close: "x",
     loading: "loader-2",
     more: "dots-vertical",
+    undo: "arrow-back-up",
+    rotateCcw: "rotate",
   }),
   mdi: /* @__PURE__ */ mkPreset({
     more: "dots-vertical",
     chevronsLeft: "chevron-double-left",
     chevronsRight: "chevron-double-right",
+    undo: "undo",
+    rotateCcw: "restore",
   }),
   heroicons: /* @__PURE__ */ mkPreset({
     close: "x-mark",
@@ -76,6 +82,8 @@ export const ICON_COLLECTION_PRESETS = {
     file: "document",
     chevronsLeft: "chevron-double-left",
     chevronsRight: "chevron-double-right",
+    undo: "arrow-uturn-left",
+    rotateCcw: "arrow-path",
   }),
 } as const;
 

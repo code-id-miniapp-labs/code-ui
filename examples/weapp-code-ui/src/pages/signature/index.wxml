@@ -1,0 +1,141 @@
+<view class="min-h-screen bg-muted text-default pb-12">
+  <demo-header
+    title="Signature"
+    badge="Form"
+    subtitle="Touch-driven Canvas 2D signature pad with velocity pressure simulation, undo/redo history, PNG/SVG export & Form integration."
+  />
+
+  <view class="px-4 flex flex-col gap-4">
+    <!-- 1. Interactive Signature Pad & Export -->
+    <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
+      <view>
+        <text class="block text-sm font-semibold text-highlighted">Interactive Pad & Image Export</text>
+        <text class="block text-xs text-muted mt-0.5">Strokes: {{ strokeCount }} · Status: {{ isEmpty ? 'Empty' : 'Signed' }}</text>
+      </view>
+
+      <c-signature
+        id="mainSignature"
+        label="Customer Signature"
+        placeholder="Sign here with your finger"
+        showUndo="{{ true }}"
+        strokeColor="{{ activePenColor }}"
+        strokeWidth="{{ activePenWidth }}"
+        simulatePressure="{{ simulatePressure }}"
+        bind:drawend="onDrawEnd"
+        bind:change="onSignatureChange"
+        bind:clear="onSignatureClear"
+      />
+
+      <!-- Pen color & width quick controls -->
+      <view class="flex flex-wrap items-center gap-2">
+        <c-button
+          wx:for="{{ penColors }}"
+          wx:key="label"
+          size="xs"
+          variant="{{ activePenColor === item.value ? 'solid' : 'outline' }}"
+          color="neutral"
+          label="{{ item.label }}"
+          data-color="{{ item.value }}"
+          bind:tap="selectPenColor"
+        />
+        <c-button
+          size="xs"
+          variant="{{ simulatePressure ? 'soft' : 'outline' }}"
+          color="primary"
+          label="{{ simulatePressure ? 'Pressure: On' : 'Pressure: Off' }}"
+          bind:tap="togglePressure"
+        />
+      </view>
+
+      <view class="flex flex-wrap gap-2">
+        <c-button size="xs" variant="outline" color="neutral" label="Undo" bind:tap="onUndoTap" />
+        <c-button size="xs" variant="outline" color="neutral" label="Redo" bind:tap="onRedoTap" />
+        <c-button size="xs" variant="outline" color="danger" label="Clear" bind:tap="onClearTap" />
+        <c-button size="xs" variant="solid" color="primary" label="Export PNG" bind:tap="onExportPng" />
+        <c-button size="xs" variant="soft" color="secondary" label="Export SVG" bind:tap="onExportSvg" />
+      </view>
+
+      <view wx:if="{{ previewUrl }}" class="rounded-lg border border-default bg-muted p-2 flex flex-col gap-1.5">
+        <text class="text-xs text-muted">Exported Preview ({{ previewFormat }}):</text>
+        <image
+          src="{{ previewUrl }}"
+          mode="aspectFit"
+          class="w-full h-28 rounded bg-white"
+          bind:tap="onPreviewTap"
+        />
+      </view>
+    </view>
+
+    <!-- 2. Variants & Sizes -->
+    <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
+      <view>
+        <text class="block text-sm font-semibold text-highlighted">Variants & Compact Size</text>
+        <text class="block text-xs text-muted mt-0.5">outline, soft & subtle surfaces with custom heights.</text>
+      </view>
+
+      <c-signature
+        label="Soft Surface (sm)"
+        variant="soft"
+        size="sm"
+        color="secondary"
+        placeholder="Initial here"
+      />
+
+      <c-signature
+        label="Subtle Highlighted (md)"
+        variant="subtle"
+        color="success"
+        highlight="{{ true }}"
+        showGuide="{{ false }}"
+        placeholder="Freehand note"
+      />
+    </view>
+
+    <!-- 3. Form Validation Integration -->
+    <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
+      <view>
+        <text class="block text-sm font-semibold text-highlighted">Form Integration</text>
+        <text class="block text-xs text-muted mt-0.5">Works natively inside c-form and c-form-field with required validation.</text>
+      </view>
+
+      <c-form id="sigForm" bind:submit="onFormSubmit">
+        <c-form-field name="agreementSignature" label="Agreement Signature" required="{{ true }}">
+          <c-signature
+            name="agreementSignature"
+            size="sm"
+            backgroundColor="#ffffff"
+            strokeColor="#0f172a"
+            rules="{{ signatureRules }}"
+            placeholder="Sign to accept terms"
+          />
+        </c-form-field>
+        <view class="flex gap-2 mt-3">
+          <c-button size="sm" color="primary" label="Submit Form" bind:tap="submitForm" />
+          <c-button size="sm" variant="outline" color="neutral" label="Reset" bind:tap="resetForm" />
+        </view>
+      </c-form>
+    </view>
+
+    <!-- 4. States -->
+    <view class="bg-default border border-default rounded-2xl p-4 flex flex-col gap-3">
+      <view>
+        <text class="block text-sm font-semibold text-highlighted">Read-Only & Disabled States</text>
+        <text class="block text-xs text-muted mt-0.5">Pre-populated read-only SVG replay and disabled state.</text>
+      </view>
+
+      <c-signature
+        label="Read-Only Replay"
+        size="sm"
+        readOnly="{{ true }}"
+        defaultPaths="{{ samplePaths }}"
+      />
+
+      <c-signature
+        label="Disabled"
+        size="xs"
+        disabled="{{ true }}"
+        placeholder="Signature locked"
+      />
+    </view>
+  </view>
+</view>

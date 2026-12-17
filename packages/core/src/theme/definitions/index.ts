@@ -33,6 +33,7 @@ export { default as radio } from "./radio";
 export { default as radioGroup } from "./radio-group";
 export { default as select } from "./select";
 export { default as selectItem } from "./select-item";
+export { default as signature } from "./signature";
 export { default as skeleton } from "./skeleton";
 export { default as slider } from "./slider";
 export { default as stepper } from "./stepper";

@@ -1,0 +1,41 @@
+<view id="{{signature.rootProps.id}}" class="{{classes.root}}" data-scope="signature" data-part="root" data-state="{{signature.state}}" data-empty="{{signature.empty}}" data-drawing="{{signature.drawing}}" data-disabled="{{signature.disabled}}" data-readonly="{{signature.readOnly}}" data-invalid="{{signature.invalid}}">
+  <text wx:if="{{label && !slots.label}}" id="{{signature.labelProps.id}}" class="{{classes.label}}" data-scope="signature" data-part="label">
+    {{label}}
+  </text>
+  <slot wx:elif="{{slots.label}}" name="label" />
+  <view class="{{classes.control}}" style="{{controlStyle}}" data-scope="signature" data-part="control" data-state="{{signature.state}}" data-empty="{{signature.empty}}" data-drawing="{{signature.drawing}}" data-disabled="{{signature.disabled}}" data-readonly="{{signature.readOnly}}" data-invalid="{{signature.invalid}}" aria-role="application" aria-roledescription="signature pad" aria-label="{{ariaLabel}}" aria-disabled="{{signature.disabled}}" aria-readonly="{{signature.readOnly}}" aria-invalid="{{signature.invalid}}" aria-required="{{signature.required}}">
+    <view wx:if="{{placeholder || slots.placeholder}}" class="{{classes.placeholder}}" style="opacity: {{signature.empty && !signature.drawing ? 1 : 0}};" data-scope="signature" data-part="placeholder" aria-hidden="true">
+      <slot wx:if="{{slots.placeholder}}" name="placeholder" />
+      <text wx:else>{{placeholder}}</text>
+    </view>
+    <view wx:if="{{showGuide || slots.guide}}" class="{{classes.guide}}" data-scope="signature" data-part="guide" aria-hidden="true">
+      <slot wx:if="{{slots.guide}}" name="guide" />
+    </view>
+    <canvas type="2d" id="cui-sig-canvas" class="{{classes.canvas}}" style="width: 100%; height: 100%;" disable-scroll="{{!disabled && !readOnly && signature.interactive !== false}}" data-scope="signature" data-part="canvas" bindtouchstart="handleTouchStart" bindtouchmove="handleTouchMove" bindtouchend="handleTouchEnd" bindtouchcancel="handleTouchCancel" binderror="handleCanvasError" />
+    <view wx:if="{{showUndo || showClear || slots.undoTrigger || slots.clearTrigger}}" class="{{classes.controls}}" style="opacity: {{signature.interactive && signature.strokeCount > 0 && !signature.drawing ? 1 : 0}}; pointer-events: {{signature.interactive && signature.strokeCount > 0 && !signature.drawing ? 'auto' : 'none'}};" data-scope="signature" data-part="controls">
+      <block wx:if="{{showUndo || slots.undoTrigger}}">
+        <view wx:if="{{slots.undoTrigger}}" id="{{signature.undoTriggerProps.id}}" class="cui-sig-trigger" data-scope="signature" data-part="undo-trigger" catch:tap="handleUndo">
+          <slot name="undoTrigger" />
+        </view>
+        <view wx:else id="{{signature.undoTriggerProps.id}}" class="cui-sig-trigger {{classes.undoTrigger}}" data-scope="signature" data-part="undo-trigger" aria-role="button" aria-label="{{undoLabel || 'Undo'}}" aria-disabled="{{!signature.canUndo}}" catch:tap="handleUndo">
+          <slot wx:if="{{slots.undoIcon}}" name="undoIcon" />
+          <c-icon wx:else name="{{undoIcon}}" className="{{classes.triggerIcon}}" />
+          <text wx:if="{{undoLabel}}">{{undoLabel}}</text>
+        </view>
+      </block>
+      <block wx:if="{{showClear || slots.clearTrigger}}">
+        <view wx:if="{{slots.clearTrigger}}" id="{{signature.clearTriggerProps.id}}" class="cui-sig-trigger" data-scope="signature" data-part="clear-trigger" catch:tap="handleClear">
+          <slot name="clearTrigger" />
+        </view>
+        <view wx:else id="{{signature.clearTriggerProps.id}}" class="cui-sig-trigger {{classes.clearTrigger}}" data-scope="signature" data-part="clear-trigger" aria-role="button" aria-label="{{clearLabel || 'Clear'}}" aria-disabled="{{signature.empty}}" catch:tap="handleClear">
+          <slot wx:if="{{slots.clearIcon}}" name="clearIcon" />
+          <c-icon wx:else name="{{clearIcon}}" className="{{classes.triggerIcon}}" />
+          <text wx:if="{{clearLabel}}">{{clearLabel}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+  <view wx:if="{{slots.footer}}" class="{{classes.footer}}" data-scope="signature" data-part="footer">
+    <slot name="footer" />
+  </view>
+</view>

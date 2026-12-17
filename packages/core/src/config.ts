@@ -207,6 +207,10 @@ export interface IconsConfig {
   upload?: string | undefined;
   /** File icon for uploaded file items */
   file?: string | undefined;
+  /** Undo action icon (e.g. signature pad) */
+  undo?: string | undefined;
+  /** Reset / clear canvas icon (e.g. signature pad) */
+  rotateCcw?: string | undefined;
   /** Allow custom icon aliases */
   [iconName: string]: unknown;
 }

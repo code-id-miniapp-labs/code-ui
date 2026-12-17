@@ -158,6 +158,7 @@ describe("WeChat WXML ARIA compliance & attribute allowlist", () => {
       ["qr-code/index.wxml", 'aria-role="img"'],
       ["toast/index.wxml", 'aria-role="status"'],
       ["pull-down-refresh/index.wxml", 'aria-role="status"'],
+      ["signature/index.wxml", 'aria-role="application"'],
       ["accordion-item/index.wxml", 'aria-role="button"'],
     ];
 
