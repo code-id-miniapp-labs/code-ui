@@ -209,6 +209,10 @@ export interface IconsConfig {
   file?: string | undefined;
   /** Calendar icon for date picker triggers */
   calendar?: string | undefined;
+  /** Undo action icon (e.g. signature pad) */
+  undo?: string | undefined;
+  /** Reset / clear canvas icon (e.g. signature pad) */
+  rotateCcw?: string | undefined;
   /** Allow custom icon aliases */
   [iconName: string]: unknown;
 }

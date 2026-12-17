@@ -129,6 +129,10 @@ export default defineConfig({
         import.meta.dirname,
         "packages/machines/select-item/src",
       ),
+      "@code-id-labs/signature": resolve(
+        import.meta.dirname,
+        "packages/machines/signature/src",
+      ),
       "@code-id-labs/slider": resolve(
         import.meta.dirname,
         "packages/machines/slider/src",

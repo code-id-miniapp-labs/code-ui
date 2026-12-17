@@ -158,6 +158,7 @@ export { default as radioTheme } from "./theme/definitions/radio";
 export { default as radioGroupTheme } from "./theme/definitions/radio-group";
 export { default as selectTheme } from "./theme/definitions/select";
 export { default as selectItemTheme } from "./theme/definitions/select-item";
+export { default as signatureTheme } from "./theme/definitions/signature";
 export { default as skeletonTheme } from "./theme/definitions/skeleton";
 export { default as sliderTheme } from "./theme/definitions/slider";
 export { default as stepperTheme } from "./theme/definitions/stepper";
