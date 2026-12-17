@@ -1,27 +1,34 @@
 var dom = require('../../../../utils/src/wxs/dom.wxs');
 
-var startX = 0;
-var startY = 0;
-var lastOffset = 0;
-var lastCallOffset = 0;
-var isDragging = false;
+var _fallbackState = {};
 
-var _contentEl = null;
-var _backdropEl = null;
+function _getState(el) {
+  if (el && el.getState) {
+    var st = el.getState();
+    if (st) return st;
+  }
+  return _fallbackState;
+}
 
 function _getKeyboardHeight(el) {
   if (!el) return 0;
-  var st = el.getState ? el.getState() : null;
-  if (st && typeof st.keyboardHeight === 'number') {
+  var st = _getState(el);
+  if (typeof st.keyboardHeight === 'number') {
     return st.keyboardHeight;
   }
   return 0;
 }
 
 function _setKeyboardHeight(el, height) {
-  if (!el || !el.getState) return;
-  var st = el.getState();
-  if (st) st.keyboardHeight = height;
+  if (!el) return;
+  var st = _getState(el);
+  st.keyboardHeight = height;
+}
+
+function _setContentDragging(el, dragging) {
+  if (!el) return;
+  var st = _getState(el);
+  st.isDragging = dragging;
 }
 
 var _throttledCallMove = dom.throttle(function(ownerInstance, data) {
@@ -30,7 +37,7 @@ var _throttledCallMove = dom.throttle(function(ownerInstance, data) {
   }
 }, 16);
 
-function _computeOffset(currentX, currentY, placement) {
+function _computeOffset(currentX, currentY, startX, startY, placement) {
   var delta = 0;
 
   if (placement === 'bottom') delta = currentY - startY;
@@ -107,29 +114,33 @@ function onTouchStart(event, ownerInstance) {
   var dataset = dom.getDataset(event);
   if (!touch || !_isDismissible(dataset)) return;
 
-  startX = touch.clientX;
-  startY = touch.clientY;
-  lastOffset = 0;
-  lastCallOffset = 0;
-  isDragging = false;
+  var st = _getState(event.instance);
+  st.startX = touch.clientX;
+  st.startY = touch.clientY;
+  st.lastOffset = 0;
+  st.lastCallOffset = -1;
+  st.isDragging = false;
 
   if (_throttledCallMove && _throttledCallMove.reset) {
     _throttledCallMove.reset();
   }
 
-  // Cache refs once — avoids querying the tree on every touchmove frame
-  // IDs are passed via dataset so we don't depend on any class names
-  _contentEl  = dom.selectEl(ownerInstance, '#' + dataset.contentId);
-  _backdropEl = dom.selectEl(ownerInstance, '#' + dataset.backdropId);
+  // Cache refs per grabber instance — avoids cross-instance collision on stacked drawers
+  var contentEl  = dom.selectEl(ownerInstance, '#' + dataset.contentId);
+  var backdropEl = dom.selectEl(ownerInstance, '#' + dataset.backdropId);
+  st.contentEl  = contentEl;
+  st.backdropEl = backdropEl;
 
-  // Disable CSS transitions immediately — no class names needed
-  if (_contentEl) _contentEl.setStyle('transition: none;');
+  if (contentEl) {
+    _setContentDragging(contentEl, true);
+    contentEl.setStyle('transition: none;');
+  }
 
   ownerInstance.callMethod('handleTouchStart', {
     clientX: touch.clientX,
     clientY: touch.clientY,
-    startX: startX,
-    startY: startY
+    startX: st.startX,
+    startY: st.startY
   });
 }
 
@@ -138,22 +149,28 @@ function onTouchMove(event, ownerInstance) {
   var dataset = dom.getDataset(event);
   if (!touch || !_isDismissible(dataset)) return;
 
+  var st        = _getState(event.instance);
   var placement = dataset.placement || 'bottom';
-  var offset    = _computeOffset(touch.clientX, touch.clientY, placement);
+  var offset    = _computeOffset(touch.clientX, touch.clientY, st.startX || 0, st.startY || 0, placement);
 
-  if (offset > 0) isDragging = true;
-  lastOffset = offset;
+  if (offset > 0) st.isDragging = true;
+  st.lastOffset = offset;
 
-  var kbHeight  = _getKeyboardHeight(_contentEl);
-  if (_contentEl)  _contentEl.setStyle(_buildTransform(offset, placement, kbHeight));
-  if (_backdropEl) _backdropEl.setStyle(_buildBackdropOpacity(offset, dataset.threshold));
+  var contentEl  = st.contentEl;
+  var backdropEl = st.backdropEl;
+  var kbHeight   = _getKeyboardHeight(contentEl);
+  if (contentEl)  contentEl.setStyle(_buildTransform(offset, placement, kbHeight));
+  if (backdropEl) backdropEl.setStyle(_buildBackdropOpacity(offset, dataset.threshold));
 
-  // Bridge notification to logic thread throttled via dom.throttle (16ms ~ 60fps)
-  _throttledCallMove(ownerInstance, {
-    clientX: touch.clientX,
-    clientY: touch.clientY,
-    offset: offset
-  });
+  // Skip bridge notification when offset did not change
+  if (offset !== st.lastCallOffset) {
+    st.lastCallOffset = offset;
+    _throttledCallMove(ownerInstance, {
+      clientX: touch.clientX,
+      clientY: touch.clientY,
+      offset: offset
+    });
+  }
 
   return false;
 }
@@ -163,20 +180,25 @@ function onTouchEnd(event, ownerInstance) {
   var dataset = dom.getDataset(event);
   if (!_isDismissible(dataset)) return;
 
+  var st        = _getState(event.instance);
   var placement = dataset.placement || 'bottom';
   var threshold = dataset.threshold || 80;
   var duration  = dataset.duration  || 300;
   var offset    = touch
-    ? _computeOffset(touch.clientX, touch.clientY, placement)
-    : lastOffset;
+    ? _computeOffset(touch.clientX, touch.clientY, st.startX || 0, st.startY || 0, placement)
+    : (st.lastOffset || 0);
 
-  var passed = isDragging && offset >= threshold;
+  var passed = !!st.isDragging && offset >= threshold;
 
-  var kbHeight = _getKeyboardHeight(_contentEl);
+  var contentEl  = st.contentEl;
+  var backdropEl = st.backdropEl;
+  var kbHeight   = _getKeyboardHeight(contentEl);
 
-  if (passed && _contentEl) {
-    var ce = _contentEl;
-    var be = _backdropEl;
+  if (contentEl) _setContentDragging(contentEl, false);
+
+  if (passed && contentEl) {
+    var ce = contentEl;
+    var be = backdropEl;
     var pl = placement;
     var dur = duration;
 
@@ -187,21 +209,21 @@ function onTouchEnd(event, ownerInstance) {
       if (be) be.setStyle('transition: opacity ' + dur + 'ms ease; opacity: 0;');
     });
   } else {
-    if (_contentEl) {
+    if (contentEl) {
       if (placement === 'bottom' && kbHeight > 0) {
-        _contentEl.setStyle(_buildKeyboardStyle(kbHeight));
+        contentEl.setStyle(_buildKeyboardStyle(kbHeight));
       } else {
-        _contentEl.setStyle('');
+        contentEl.setStyle('');
       }
     }
-    if (_backdropEl) _backdropEl.setStyle('');
+    if (backdropEl) backdropEl.setStyle('');
   }
 
-  _contentEl     = null;
-  _backdropEl    = null;
-  isDragging     = false;
-  lastOffset     = 0;
-  lastCallOffset = 0;
+  st.contentEl      = null;
+  st.backdropEl     = null;
+  st.isDragging     = false;
+  st.lastOffset     = 0;
+  st.lastCallOffset = -1;
 
   if (_throttledCallMove && _throttledCallMove.reset) {
     _throttledCallMove.reset();
@@ -218,7 +240,8 @@ function onKeyboardHeightChange(newVal, oldVal, ownerInstance, instance) {
   var prev = oldVal > 0 ? oldVal : 0;
   if (h === prev) return;
   _setKeyboardHeight(instance, h);
-  if (!instance || isDragging) return;
+  var st = _getState(instance);
+  if (!instance || st.isDragging) return;
 
   var dataset = instance.getDataset ? instance.getDataset() : {};
   var placement = dataset.placement || 'bottom';
@@ -242,4 +265,3 @@ module.exports = {
   onKeyboardHeightChange: onKeyboardHeightChange,
   preventTouchMove:       preventTouchMove,
 };
-

@@ -20,51 +20,78 @@ function getWx(): WxKeyboardApi | undefined {
 }
 
 type KeyboardDispatch = (height: number) => void;
-const activeKeyboardStack: KeyboardDispatch[] = [];
+type StackDispatch = (isTopmost: boolean) => void;
+
+interface ActiveDrawerEntry {
+  dispatchKeyboard: KeyboardDispatch;
+  dispatchStack: StackDispatch;
+}
+
+const activeDrawerStack: ActiveDrawerEntry[] = [];
 let sharedKeyboardHandler: ((res: { height?: number }) => void) | null = null;
 let lastKnownKeyboardHeight = 0;
+let stackSyncScheduled = false;
 
-function registerTopmostKeyboardListener(
-  dispatch: KeyboardDispatch,
-): () => void {
-  const wxApi = getWx();
-  if (!wxApi?.onKeyboardHeightChange) {
-    return () => {};
+function scheduleStackSync(): void {
+  if (stackSyncScheduled) return;
+  stackSyncScheduled = true;
+  queueMicrotask(() => {
+    stackSyncScheduled = false;
+    const len = activeDrawerStack.length;
+    for (let i = 0; i < len; i++) {
+      activeDrawerStack[i]?.dispatchStack(i === len - 1);
+    }
+  });
+}
+
+function registerActiveDrawer(
+  entry: ActiveDrawerEntry,
+  onUnregister: (stillHasUnderlying: boolean) => void,
+): { hadUnderlying: boolean; cleanup: () => void } {
+  const existingIdx = activeDrawerStack.indexOf(entry);
+  if (existingIdx !== -1) {
+    activeDrawerStack.splice(existingIdx, 1);
   }
+
+  const prevTop = activeDrawerStack[activeDrawerStack.length - 1];
+  const hadUnderlying = Boolean(prevTop);
 
   // If an underlying drawer was lifted by the keyboard, reset it so only the
   // newly opened topmost drawer tracks keyboard height changes.
-  const prevTop = activeKeyboardStack[activeKeyboardStack.length - 1];
-  if (prevTop && prevTop !== dispatch && lastKnownKeyboardHeight > 0) {
-    prevTop(0);
+  if (prevTop && lastKnownKeyboardHeight > 0) {
+    prevTop.dispatchKeyboard(0);
   }
 
-  const existingIdx = activeKeyboardStack.indexOf(dispatch);
-  if (existingIdx !== -1) {
-    activeKeyboardStack.splice(existingIdx, 1);
-  }
-  activeKeyboardStack.push(dispatch);
+  activeDrawerStack.push(entry);
 
-  if (!sharedKeyboardHandler) {
+  const wxApi = getWx();
+  if (wxApi?.onKeyboardHeightChange && !sharedKeyboardHandler) {
     sharedKeyboardHandler = (res: { height?: number }) => {
       const height = Math.max(0, Number(res?.height) || 0);
       lastKnownKeyboardHeight = height;
-      const top = activeKeyboardStack[activeKeyboardStack.length - 1];
-      top?.(height);
+      const top = activeDrawerStack[activeDrawerStack.length - 1];
+      top?.dispatchKeyboard(height);
     };
     wxApi.onKeyboardHeightChange(sharedKeyboardHandler);
   }
 
-  return () => {
-    const idx = activeKeyboardStack.indexOf(dispatch);
-    if (idx !== -1) {
-      activeKeyboardStack.splice(idx, 1);
-    }
-    if (activeKeyboardStack.length === 0 && sharedKeyboardHandler) {
-      getWx()?.offKeyboardHeightChange?.(sharedKeyboardHandler);
-      sharedKeyboardHandler = null;
-      lastKnownKeyboardHeight = 0;
-    }
+  scheduleStackSync();
+
+  return {
+    hadUnderlying,
+    cleanup: () => {
+      const idx = activeDrawerStack.indexOf(entry);
+      if (idx !== -1) {
+        activeDrawerStack.splice(idx, 1);
+      }
+      if (activeDrawerStack.length === 0 && sharedKeyboardHandler) {
+        getWx()?.offKeyboardHeightChange?.(sharedKeyboardHandler);
+        sharedKeyboardHandler = null;
+        lastKnownKeyboardHeight = 0;
+      }
+      onUnregister(activeDrawerStack.length > 0);
+      scheduleStackSync();
+    },
   };
 }
 
@@ -96,6 +123,15 @@ export const drawerMachine: DrawerMachine = createMachine<DrawerSchema>({
   context: ({ bindable }) => ({
     keyboardHeight: bindable<number>(() => ({
       defaultValue: 0,
+    })),
+    isTopmost: bindable<boolean>(() => ({
+      defaultValue: true,
+    })),
+    hasUnderlying: bindable<boolean>(() => ({
+      defaultValue: false,
+    })),
+    animateBackdrop: bindable<boolean>(() => ({
+      defaultValue: true,
     })),
   }),
 
@@ -169,6 +205,9 @@ export const drawerMachine: DrawerMachine = createMachine<DrawerSchema>({
         KEYBOARD_CHANGE: {
           actions: ["setKeyboardHeight"],
         },
+        STACK_CHANGE: {
+          actions: ["setStackPosition"],
+        },
       },
     },
 
@@ -192,6 +231,9 @@ export const drawerMachine: DrawerMachine = createMachine<DrawerSchema>({
         ],
         KEYBOARD_CHANGE: {
           actions: ["setKeyboardHeight"],
+        },
+        STACK_CHANGE: {
+          actions: ["setStackPosition"],
         },
         CLOSE: {
           target: "closing",
@@ -268,17 +310,69 @@ export const drawerMachine: DrawerMachine = createMachine<DrawerSchema>({
         if (context.get("keyboardHeight") !== 0) {
           context.set("keyboardHeight", 0);
         }
+        if (!context.get("isTopmost")) {
+          context.set("isTopmost", true);
+        }
+        if (context.get("hasUnderlying")) {
+          context.set("hasUnderlying", false);
+        }
+        if (!context.get("animateBackdrop")) {
+          context.set("animateBackdrop", true);
+        }
+      },
+      setStackPosition: ({ context, event }) => {
+        if (event.type !== "STACK_CHANGE") return;
+        const nextTop = Boolean(event.isTopmost);
+        if (context.get("isTopmost") !== nextTop) {
+          context.set("isTopmost", nextTop);
+          // Once covered by a higher drawer, avoid re-playing initial fade-in
+          // when this drawer later reclaims the backdrop.
+          if (context.get("animateBackdrop")) {
+            context.set("animateBackdrop", false);
+          }
+        }
       },
     },
 
     effects: {
-      listenKeyboardHeight: ({ send }) => {
-        return registerTopmostKeyboardListener((height) => {
-          send({
-            type: "KEYBOARD_CHANGE",
-            height,
-          });
-        });
+      listenKeyboardHeight: ({ send, context }) => {
+        const entry: ActiveDrawerEntry = {
+          dispatchKeyboard: (height) => {
+            send({
+              type: "KEYBOARD_CHANGE",
+              height,
+            });
+          },
+          dispatchStack: (isTopmost) => {
+            if (context.get("isTopmost") !== isTopmost) {
+              send({
+                type: "STACK_CHANGE",
+                isTopmost,
+              });
+            }
+          },
+        };
+
+        const { hadUnderlying, cleanup } = registerActiveDrawer(
+          entry,
+          (stillHasUnderlying) => {
+            if (context.get("hasUnderlying") !== stillHasUnderlying) {
+              context.set("hasUnderlying", stillHasUnderlying);
+            }
+          },
+        );
+
+        if (!context.get("isTopmost")) {
+          context.set("isTopmost", true);
+        }
+        if (context.get("hasUnderlying") !== hadUnderlying) {
+          context.set("hasUnderlying", hadUnderlying);
+        }
+        if (hadUnderlying && context.get("animateBackdrop")) {
+          context.set("animateBackdrop", false);
+        }
+
+        return cleanup;
       },
 
       waitForCloseAnimation: ({ send, scope, prop }) => {

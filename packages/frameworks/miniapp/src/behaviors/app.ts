@@ -608,7 +608,16 @@ export function requestAppScale(
   request: AppScaleRequest,
 ): void {
   withHost(owner, (host) => {
+    const prev = computeScale(host);
     host.scales.set(request.id, { ...request });
+    const next = computeScale(host);
+    if (
+      prev.scaled === next.scaled &&
+      prev.factor === next.factor &&
+      prev.background === next.background
+    ) {
+      return;
+    }
     notify(host);
   });
 }
@@ -623,12 +632,32 @@ export function releaseAppScale(
     const queue = pending.get(key);
     if (queue) {
       queue.push((h) => {
-        if (h.scales.delete(id)) notify(h);
+        const prev = computeScale(h);
+        if (h.scales.delete(id)) {
+          const next = computeScale(h);
+          if (
+            prev.scaled !== next.scaled ||
+            prev.factor !== next.factor ||
+            prev.background !== next.background
+          ) {
+            notify(h);
+          }
+        }
       });
     }
     return;
   }
-  if (host.scales.delete(id)) notify(host);
+  const prev = computeScale(host);
+  if (host.scales.delete(id)) {
+    const next = computeScale(host);
+    if (
+      prev.scaled !== next.scaled ||
+      prev.factor !== next.factor ||
+      prev.background !== next.background
+    ) {
+      notify(host);
+    }
+  }
 }
 
 export function isAppScaled(owner?: AppOwnerInstance | null): boolean {
@@ -792,7 +821,13 @@ export function withAppScale(options: WithAppScaleOptions = {}): MachinePlugin {
       } else {
         releaseAppScale(instance, scaleId);
       }
-    } else if (shouldScale && propKey) {
+    } else if (
+      shouldScale &&
+      propKey &&
+      propKey !== "open" &&
+      (instance.__cuiScaleFactor !== props?.scaleFactor ||
+        instance.__cuiScaleBackground !== props?.scaleBackground)
+    ) {
       instance.__cuiScaleFactor = props?.scaleFactor;
       instance.__cuiScaleBackground = props?.scaleBackground;
       requestAppScale(instance, {
@@ -1363,6 +1398,7 @@ export function createAppHostBehavior(options: AppHostBehaviorOptions) {
     lifetimes: {
       attached(this: AppOwnerInstance) {
         this.__cuiAppAttached = true;
+        this.__cuiBarsDetected = false;
         getAppMetrics();
         this.__cuiUnsubPageLifecycleHost?.();
         this.__cuiUnsubPageLifecycleHost = registerPageLifecycleHost(this);
@@ -1374,6 +1410,7 @@ export function createAppHostBehavior(options: AppHostBehaviorOptions) {
 
       detached(this: AppOwnerInstance) {
         this.__cuiAppAttached = false;
+        this.__cuiBarsDetected = false;
         this.__cuiUnsubPageLifecycleHost?.();
         this.__cuiUnsubPageLifecycleHost = undefined;
         detachPageAppRef(this);
@@ -1414,6 +1451,7 @@ export function createAppHostBehavior(options: AppHostBehaviorOptions) {
 
       detectCustomBars(this: AppOwnerInstance) {
         if (!this.data?.autoDetectBars) return;
+        this.__cuiBarsDetected = true;
         if (
           typeof wx === "undefined" ||
           typeof wx.createSelectorQuery !== "function"
@@ -1538,6 +1576,7 @@ export function createAppHostBehavior(options: AppHostBehaviorOptions) {
         }
         if (
           this.data?.autoDetectBars &&
+          !this.__cuiBarsDetected &&
           this.data?.detectedTopBarHeight === 0
         ) {
           this.detectCustomBars?.();

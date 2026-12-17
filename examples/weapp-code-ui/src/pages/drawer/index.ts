@@ -157,8 +157,8 @@ Page({
       closeOnBackdropClick: true,
       useCustomCloseSlot: false,
       drawerOpen: true,
+      eventLogs: ["open(stacked:layer1)", ...this.data.eventLogs].slice(0, 6),
     });
-    this.pushLog("open(stacked:layer1)");
   },
 
   onStackedNoteInput(e: WechatMiniprogram.CustomEvent<{ value?: string }>) {
@@ -169,13 +169,15 @@ Page({
     this.setData({
       stackedOtpCode: "",
       stackedDrawerOpen: true,
+      eventLogs: ["open(stacked:layer2)", ...this.data.eventLogs].slice(0, 6),
     });
-    this.pushLog("open(stacked:layer2)");
   },
 
   closeSecondStackedDrawer() {
-    this.setData({ stackedDrawerOpen: false });
-    this.pushLog("close(stacked:layer2)");
+    this.setData({
+      stackedDrawerOpen: false,
+      eventLogs: ["close(stacked:layer2)", ...this.data.eventLogs].slice(0, 6),
+    });
   },
 
   onStackedOtpChange(

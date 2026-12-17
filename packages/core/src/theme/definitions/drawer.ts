@@ -6,7 +6,7 @@ export default function drawerTheme(_options: ThemeOptions = {}) {
       root: "fixed inset-0 z-drawer flex overflow-hidden overscroll-contain box-border",
       backdrop: "fixed inset-0 bg-black/40 transition-opacity duration-300",
       content:
-        "relative z-10 flex bg-default shadow-2xl transition-transform duration-300 ease-out box-border overflow-hidden",
+        "relative z-10 flex bg-default transition-transform duration-300 ease-out box-border overflow-hidden",
       container: "flex flex-col min-w-0 min-h-0 overflow-hidden",
       grabber:
         "flex items-center justify-center cursor-grab active:cursor-grabbing shrink-0 box-border",
@@ -16,7 +16,8 @@ export default function drawerTheme(_options: ThemeOptions = {}) {
       headerContent: "flex-1 min-w-0",
       closeTrigger:
         "inline-flex items-center justify-center w-8 h-8 rounded-full text-dimmed hover:text-default hover:bg-elevated transition-colors shrink-0",
-      closeButton: "p-0 w-full h-full rounded-full text-inherit",
+      closeButton:
+        "inline-flex items-center justify-center p-0 w-full h-full rounded-full text-inherit",
       closeIcon: "w-4 h-4",
       body: "min-h-0 w-full box-border px-4 pt-3 pb-6 text-sm text-toned overscroll-contain",
       footer:
@@ -63,11 +64,24 @@ export default function drawerTheme(_options: ThemeOptions = {}) {
       },
       open: {
         true: {
-          backdrop: "cui-drawer-backdrop-enter opacity-100 pointer-events-auto",
-          content: "cui-drawer-open",
+          backdrop: "opacity-100 pointer-events-auto",
         },
         false: {
           backdrop: "opacity-0 pointer-events-none",
+        },
+      },
+      animateBackdrop: {
+        true: {
+          backdrop: "cui-drawer-backdrop-enter",
+        },
+        false: {},
+      },
+      behind: {
+        true: {
+          content: "shadow-none pointer-events-none",
+        },
+        false: {
+          content: "shadow-lg",
         },
       },
       keyboardOpen: {
@@ -78,6 +92,13 @@ export default function drawerTheme(_options: ThemeOptions = {}) {
       },
     },
     compoundVariants: [
+      {
+        open: true,
+        behind: false,
+        class: {
+          content: "cui-drawer-open",
+        },
+      },
       {
         placement: "bottom",
         keyboardOpen: true,
@@ -154,6 +175,8 @@ export default function drawerTheme(_options: ThemeOptions = {}) {
     defaultVariants: {
       placement: "bottom",
       open: true,
+      animateBackdrop: true,
+      behind: false,
       keyboardOpen: false,
     },
   });

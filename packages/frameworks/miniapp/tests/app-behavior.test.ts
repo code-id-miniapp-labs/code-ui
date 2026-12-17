@@ -401,4 +401,79 @@ describe("Hybrid host resolution (relations + fallback)", () => {
     expect(hostData.scaled).toBe(false);
     hostBehaviorDef.lifetimes.detached.call(hostInstance);
   });
+
+  it("deduplicates stacked scale requests and avoids repeated detectCustomBars in applyHostState", () => {
+    pageStack = [{ getPageId: () => "p1" }];
+    const detectBars = vi.fn((_inst: any, cb: any) => {
+      cb({ topRect: null, bottomRect: null });
+    });
+    const hostBehaviorDef: any = createAppHostBehavior({
+      detectBars,
+      extractTopBarHeight: () => 0,
+      extractBottomBarHeight: () => 0,
+    });
+
+    const hostData: Record<string, any> = {
+      autoDetectBars: true,
+      detectedTopBarHeight: 0,
+      detectedBottomBarHeight: 0,
+      scaled: false,
+      hostScaleFactor: 0.94,
+      hostScaleBackground: "",
+      topInset: 0,
+      bottomInset: 0,
+    };
+    const setData = vi.fn((patch: Record<string, any>) => {
+      Object.assign(hostData, patch);
+    });
+    const hostInstance: any = {
+      data: hostData,
+      setData,
+      getPageId: () => "p1",
+      detectCustomBars: hostBehaviorDef.methods.detectCustomBars,
+      applyHostState: hostBehaviorDef.methods.applyHostState,
+    };
+    (globalThis as any).wx = { createSelectorQuery: vi.fn() };
+
+    hostBehaviorDef.lifetimes.attached.call(hostInstance);
+    // Initial attach triggers one bar probe (before ready)
+    expect(detectBars).toHaveBeenCalledTimes(1);
+
+    const drawer1: any = { getPageId: () => "p1" };
+    const drawer2: any = { getPageId: () => "p1" };
+
+    setData.mockClear();
+    detectBars.mockClear();
+
+    // Drawer 1 scales -> host updates once, does NOT re-run detectBars
+    requestAppScale(drawer1, {
+      id: "drawer:1",
+      factor: 0.94,
+      background: "bg-black",
+    });
+    expect(setData).toHaveBeenCalledTimes(1);
+    expect(detectBars).not.toHaveBeenCalled();
+
+    // Drawer 2 requests identical scale while stacked -> zero host updates
+    requestAppScale(drawer2, {
+      id: "drawer:2",
+      factor: 0.94,
+      background: "bg-black",
+    });
+    expect(setData).toHaveBeenCalledTimes(1);
+    expect(detectBars).not.toHaveBeenCalled();
+
+    // Drawer 2 releases while Drawer 1 still scaled -> zero host updates
+    releaseAppScale(drawer2, "drawer:2");
+    expect(setData).toHaveBeenCalledTimes(1);
+    expect(hostData.scaled).toBe(true);
+
+    // Drawer 1 releases -> unscales once
+    releaseAppScale(drawer1, "drawer:1");
+    expect(setData).toHaveBeenCalledTimes(2);
+    expect(hostData.scaled).toBe(false);
+    expect(detectBars).not.toHaveBeenCalled();
+
+    hostBehaviorDef.lifetimes.detached.call(hostInstance);
+  });
 });

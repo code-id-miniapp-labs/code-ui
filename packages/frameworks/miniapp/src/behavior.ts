@@ -132,10 +132,16 @@ export function createMachineBehavior<
       ? { omitKeys: omitDataKeys }
       : undefined;
 
-  const ensureStarted = (instance: any) => {
+  const ensureStarted = (
+    instance: any,
+    pendingPropPatch?: Record<string, any>,
+  ) => {
     if (!instance?.__codeUiDeferred || !instance.__codeUiMachine) return;
     instance.__codeUiDeferred = false;
     instance.__codeUiMachine.start();
+    if (pendingPropPatch) {
+      instance.__codeUiMachine.updateProps(pendingPropPatch);
+    }
     if (connect) {
       instance.__codeUiDispose = connectToComponent(
         instance.__codeUiMachine,
@@ -176,15 +182,20 @@ export function createMachineBehavior<
   syncProps.forEach((propKey) => {
     observers[propKey as string] = function (this: any, val: any) {
       if (!this.__codeUiMachine) return;
+      const patch = { [propKey as string]: val };
       if (this.__codeUiDeferred) {
         if (
           !shouldStart ||
           shouldStart({ ...this.data, [propKey as string]: val })
         ) {
-          ensureStarted(this);
+          ensureStarted(this, patch);
+          for (const plugin of plugins) {
+            plugin.onPropChanged?.(this, propKey as string, val);
+          }
+          return;
         }
       }
-      this.__codeUiMachine.updateProps({ [propKey as string]: val });
+      this.__codeUiMachine.updateProps(patch);
       for (const plugin of plugins) {
         plugin.onPropChanged?.(this, propKey as string, val);
       }

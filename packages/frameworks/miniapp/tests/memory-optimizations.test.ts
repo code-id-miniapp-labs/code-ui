@@ -142,6 +142,60 @@ describe("memory leak prevention & per-instance heap optimizations", () => {
     expect(comp.__codeUiDispose).toBeNull();
   });
 
+  it("wakes deferred behavior via prop observer in 1 single setData without wasted closed flush", async () => {
+    const overlayMachine = createMachine({
+      props: ({ props }) => ({ open: false, defaultOpen: false, ...props }),
+      initialState: ({ prop }) =>
+        prop("open") || prop("defaultOpen") ? "open" : "closed",
+      watch: ({ prop, state, track }) => {
+        track([() => prop("open")], () => {
+          state.set(prop("open") ? "open" : "closed");
+        });
+      },
+      states: {
+        closed: { on: { OPEN: { target: "open" } } },
+        open: { on: { CLOSE: { target: "closed" } } },
+      },
+    });
+    const connectOverlay = (service: any) => ({
+      open: service.state.matches("open"),
+      state: service.state.get(),
+    });
+
+    const behavior = createMachineBehavior({
+      machine: overlayMachine,
+      connect: connectOverlay,
+      key: "overlay",
+      deferred: true,
+      shouldStart: (p) => Boolean(p.open || p.defaultOpen),
+    });
+
+    const comp: any = {
+      id: "ov1",
+      data: { open: false, defaultOpen: false },
+      setData: vi.fn((patch: Record<string, unknown>) => {
+        Object.assign(comp.data, patch);
+      }),
+    };
+
+    behavior.lifetimes.attached.call(comp);
+    expect(comp.__codeUiDeferred).toBe(true);
+    expect(comp.setData).not.toHaveBeenCalled();
+
+    // Open via controlled prop observer -> wakes directly into "open" in 1 setData
+    comp.data.open = true;
+    behavior.observers.open.call(comp, true);
+    await flush();
+
+    expect(comp.__codeUiDeferred).toBe(false);
+    expect(comp.setData).toHaveBeenCalledTimes(1);
+    expect(comp.setData).toHaveBeenCalledWith({
+      overlay: { open: true, state: "open" },
+    });
+
+    behavior.lifetimes.detached.call(comp);
+  });
+
   it("guards queued connectToComponent microtask flush after dispose()", async () => {
     const m = new MiniappMachine(
       createMachine({

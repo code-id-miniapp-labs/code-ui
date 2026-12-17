@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { appTheme } from "../src";
 
 describe("appTheme (@code-id-labs/core)", () => {
-  it("uses GPU-friendly origin-top transform without full-page mask or layout transitions", () => {
+  it("uses GPU-friendly origin-top transform without full-page mask, color, or layout transitions", () => {
     const theme = appTheme();
 
-    expect(theme.slots.root).toContain("transition-colors");
+    expect(theme.slots.root).not.toContain("transition-colors");
     expect(theme.slots.root).not.toContain("transition-[padding");
 
     expect(theme.slots.scaleWrapper).toContain("origin-top");

@@ -10,6 +10,15 @@ export function connectDrawer(service: DrawerService): DrawerApi {
   const placement = computed("placement");
   const keyboardHeight = context.get("keyboardHeight");
   const keyboardOpen = keyboardHeight > 0;
+  const isTopmost = context.get("isTopmost");
+  const hasUnderlying = context.get("hasUnderlying");
+  const behind = open && !isTopmost;
+  const showBackdrop = open ? isTopmost : visible && !hasUnderlying;
+  const animateBackdrop = open && isTopmost && context.get("animateBackdrop");
+  const rootId = dom.getRootId(scope);
+  const backdropId = dom.getBackdropId(scope);
+  const contentId = dom.getContentId(scope);
+  const rootStyle = keyboardOpen ? `--keyboard-height: ${keyboardHeight}px;` : "";
 
   return {
     open,
@@ -17,6 +26,14 @@ export function connectDrawer(service: DrawerService): DrawerApi {
     state: currentState,
     keyboardHeight,
     keyboardOpen,
+    isTopmost,
+    behind,
+    showBackdrop,
+    animateBackdrop,
+    rootId,
+    backdropId,
+    contentId,
+    rootStyle,
 
     setOpen(nextOpen: boolean) {
       send({ type: nextOpen ? "OPEN" : "CLOSE" });
@@ -51,27 +68,25 @@ export function connectDrawer(service: DrawerService): DrawerApi {
     },
 
     rootProps: {
-      id: dom.getRootId(scope),
+      id: rootId,
       "data-state": currentState,
       "data-placement": placement,
       "data-keyboard-open": String(keyboardOpen),
       "data-keyboard-height": keyboardHeight,
       hidden: !visible,
-      style: keyboardOpen
-        ? `--keyboard-height: ${keyboardHeight}px;`
-        : "",
+      style: rootStyle,
     },
 
     backdropProps: {
-      id: dom.getBackdropId(scope),
+      id: backdropId,
       "data-state": open ? "open" : "closed",
       "data-transition-state": currentState,
       "aria-hidden": true,
-      hidden: !visible,
+      hidden: !showBackdrop,
     },
 
     contentProps: {
-      id: dom.getContentId(scope),
+      id: contentId,
       "data-state": currentState,
       "data-placement": placement,
       "data-keyboard-height": keyboardHeight,
@@ -79,7 +94,7 @@ export function connectDrawer(service: DrawerService): DrawerApi {
       "aria-modal": true,
       "aria-hidden": !open,
       hidden: !visible,
-      style: keyboardOpen ? `--keyboard-height: ${keyboardHeight}px;` : "",
+      style: rootStyle,
     },
 
     closeTriggerProps: {

@@ -526,6 +526,97 @@ describe("Drawer Machine", () => {
       drawerB.stop();
     });
 
+    it("coordinates stack visuals (showBackdrop, animateBackdrop, behind) across stacked drawers", async () => {
+      const drawerA = new MiniappMachine(drawerMachine, {
+        id: "stack-a",
+        open: false,
+        duration: 200,
+      });
+      const drawerB = new MiniappMachine(drawerMachine, {
+        id: "stack-b",
+        open: false,
+        duration: 200,
+      });
+      drawerA.start();
+      drawerB.start();
+
+      // 1. Single drawer A opens -> shows and animates backdrop normally
+      drawerA.send({ type: "OPEN" });
+      await flush();
+      let apiA = connectDrawer(drawerA.service);
+      expect(apiA.isTopmost).toBe(true);
+      expect(apiA.behind).toBe(false);
+      expect(apiA.showBackdrop).toBe(true);
+      expect(apiA.animateBackdrop).toBe(true);
+
+      // 2. Stacked drawer B opens on top -> A hides backdrop & goes behind;
+      //    B renders backdrop immediately without fade-in animation
+      drawerB.send({ type: "OPEN" });
+      await flush();
+      await flush();
+      apiA = connectDrawer(drawerA.service);
+      let apiB = connectDrawer(drawerB.service);
+
+      expect(apiA.isTopmost).toBe(false);
+      expect(apiA.behind).toBe(true);
+      expect(apiA.showBackdrop).toBe(false);
+      expect(apiA.animateBackdrop).toBe(false);
+
+      expect(apiB.isTopmost).toBe(true);
+      expect(apiB.behind).toBe(false);
+      expect(apiB.showBackdrop).toBe(true);
+      expect(apiB.animateBackdrop).toBe(false);
+
+      // 3. Dragging B keeps A behind and B topmost with backdrop mounted
+      drawerB.send({ type: "DRAG_START" });
+      await flush();
+      await flush();
+      apiA = connectDrawer(drawerA.service);
+      apiB = connectDrawer(drawerB.service);
+      expect(apiA.behind).toBe(true);
+      expect(apiA.showBackdrop).toBe(false);
+      expect(apiB.showBackdrop).toBe(true);
+
+      // 4. Closing B while A stays open -> B hides backdrop immediately,
+      //    A reclaims topmost + backdrop without re-playing initial fade-in
+      drawerB.send({ type: "CLOSE" });
+      await flush();
+      await flush();
+      apiA = connectDrawer(drawerA.service);
+      apiB = connectDrawer(drawerB.service);
+      expect(apiB.state).toBe("closing");
+      expect(apiB.showBackdrop).toBe(false);
+      expect(apiA.isTopmost).toBe(true);
+      expect(apiA.behind).toBe(false);
+      expect(apiA.showBackdrop).toBe(true);
+      expect(apiA.animateBackdrop).toBe(false);
+
+      vi.advanceTimersByTime(200);
+      await flush();
+      expect(drawerB.state.get()).toBe("closed");
+
+      // 5. Closing A as the sole remaining drawer keeps backdrop for fade-out
+      drawerA.send({ type: "CLOSE" });
+      await flush();
+      apiA = connectDrawer(drawerA.service);
+      expect(apiA.state).toBe("closing");
+      expect(apiA.showBackdrop).toBe(true);
+
+      vi.advanceTimersByTime(200);
+      await flush();
+      expect(drawerA.state.get()).toBe("closed");
+
+      // 6. Reopening A starts fresh with animateBackdrop=true
+      drawerA.send({ type: "OPEN" });
+      await flush();
+      apiA = connectDrawer(drawerA.service);
+      expect(apiA.showBackdrop).toBe(true);
+      expect(apiA.animateBackdrop).toBe(true);
+
+      drawerA.stop();
+      drawerB.stop();
+    });
+
     it("fires onExitComplete (and bind:exitcomplete) only after closing animation completes", async () => {
       const onExitComplete = vi.fn();
       const triggerEvent = vi.fn();
