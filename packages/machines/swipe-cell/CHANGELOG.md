@@ -1,5 +1,13 @@
 # @code-id-labs/swipe-cell
 
+## 0.0.8
+
+### Patch Changes
+
+- Updated dependencies [a7321e4]
+- Updated dependencies [764ce01]
+  - @code-id-labs/core@0.3.0
+
 ## 0.0.7
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @code-id-labs/input-menu
 
+## 0.0.9
+
+### Patch Changes
+
+- Updated dependencies [a7321e4]
+- Updated dependencies [764ce01]
+  - @code-id-labs/core@0.3.0
+  - @code-id-labs/form@0.0.8
+  - @code-id-labs/popover@0.0.8
+
 ## 0.0.8
 
 ### Patch Changes
