@@ -177,6 +177,7 @@
   slot="overlay"
   open="{{ stackedDrawerOpen }}"
   placement="bottom"
+  scrollY="{{ false }}"
   shouldScaleBackground="{{ false }}"
   closeOnBackdropClick="{{ true }}"
   bind:close="closeSecondStackedDrawer"

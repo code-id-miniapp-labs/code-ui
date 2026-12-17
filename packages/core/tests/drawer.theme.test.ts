@@ -32,5 +32,18 @@ describe("drawerTheme (@code-id-labs/core)", () => {
     expect(theme.variants.placement.top.body).toContain("max-h-[60vh]");
     expect(theme.variants.keyboardOpen.true.footer).toContain("pb-3");
     expect(theme.defaultVariants.keyboardOpen).toBe(false);
+
+    // Performance & stacked drawer variants: avoid heavy 50px shadow-2xl blur,
+    // demote underlying stacked drawers, and skip backdrop fade-in when stacked.
+    expect(theme.slots.content).not.toContain("shadow-2xl");
+    expect(theme.variants.behind.false.content).toContain("shadow-lg");
+    expect(theme.variants.behind.true.content).toContain("shadow-none");
+    expect(theme.variants.behind.true.content).toContain("pointer-events-none");
+    expect(theme.variants.animateBackdrop.true.backdrop).toContain(
+      "cui-drawer-backdrop-enter",
+    );
+    expect(theme.variants.animateBackdrop.false).toEqual({});
+    expect(theme.defaultVariants.behind).toBe(false);
+    expect(theme.defaultVariants.animateBackdrop).toBe(true);
   });
 });

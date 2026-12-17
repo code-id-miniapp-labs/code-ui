@@ -1,10 +1,10 @@
 <wxs src="../../.wxs/machines/drawer/src/wxs/drawer-gesture.wxs" module="gesture" />
 <root-portal wx:if="{{drawer && drawer.state !== 'closed'}}" enable="{{portal}}">
   <view class="{{portal ? 'tw-root ' + themeMode : themeMode}}" style="{{portalStyle}}">
-    <view id="{{drawer.rootProps.id}}" class="{{ classes.root }}" style="{{drawer.rootProps.style}}" data-scope="drawer" data-part="root" data-state="{{drawer.state}}" data-placement="{{placement}}" data-keyboard-open="{{drawer.rootProps['data-keyboard-open']}}">
-  <view id="{{drawer.backdropProps.id}}" class="{{ classes.backdrop }}" data-scope="drawer" data-part="backdrop" data-state="{{drawer.open ? 'open' : 'closed'}}" aria-hidden="{{true}}" bindtap="handleBackdropTap" catchtouchmove="{{gesture.preventTouchMove}}" />
-  <view id="{{drawer.contentProps.id}}" class="{{ classes.content }}" data-scope="drawer" data-part="content" data-state="{{drawer.state}}" data-placement="{{placement}}" aria-role="dialog" aria-modal="{{true}}" aria-hidden="{{!drawer.open}}" data-keyboard-height="{{drawer.contentProps['data-keyboard-height']}}" keyboardHeight="{{drawer.keyboardHeight}}" change:keyboardHeight="{{gesture.onKeyboardHeightChange}}">
-    <view wx:if="{{placement === 'bottom' || placement === 'right'}}" class="{{ classes.grabber }}" data-scope="drawer" data-part="grabber" data-placement="{{placement}}" data-dismissible="{{dismissible}}" data-threshold="{{threshold}}" data-duration="{{duration}}" data-content-id="{{drawer.contentProps.id}}" data-backdrop-id="{{drawer.backdropProps.id}}" data-should-scale="{{shouldScaleBackground}}" data-scale-factor="{{scaleFactor}}" catchtouchstart="{{gesture.onTouchStart}}" catchtouchmove="{{gesture.onTouchMove}}" catchtouchend="{{gesture.onTouchEnd}}" catchtouchcancel="{{gesture.onTouchEnd}}">
+    <view id="{{drawer.rootId}}" class="{{ classes.root }}" style="{{drawer.rootStyle}}" data-scope="drawer" data-part="root" data-state="{{drawer.state}}" data-placement="{{placement}}" data-keyboard-open="{{drawer.keyboardOpen ? 'true' : 'false'}}" data-behind="{{drawer.behind ? 'true' : 'false'}}">
+  <view wx:if="{{drawer.showBackdrop}}" id="{{drawer.backdropId}}" class="{{ classes.backdrop }}" data-scope="drawer" data-part="backdrop" data-state="{{drawer.open ? 'open' : 'closed'}}" aria-hidden="{{true}}" bindtap="handleBackdropTap" catchtouchmove="{{gesture.preventTouchMove}}" />
+  <view id="{{drawer.contentId}}" class="{{ classes.content }}" data-scope="drawer" data-part="content" data-state="{{drawer.state}}" data-placement="{{placement}}" aria-role="dialog" aria-modal="{{true}}" aria-hidden="{{!drawer.open}}" data-keyboard-height="{{drawer.keyboardHeight}}" keyboardHeight="{{drawer.keyboardHeight}}" change:keyboardHeight="{{gesture.onKeyboardHeightChange}}">
+    <view wx:if="{{placement === 'bottom' || placement === 'right'}}" class="{{ classes.grabber }}" data-scope="drawer" data-part="grabber" data-placement="{{placement}}" data-dismissible="{{dismissible}}" data-threshold="{{threshold}}" data-duration="{{duration}}" data-content-id="{{drawer.contentId}}" data-backdrop-id="{{drawer.backdropId}}" data-should-scale="{{shouldScaleBackground}}" data-scale-factor="{{scaleFactor}}" catchtouchstart="{{gesture.onTouchStart}}" catchtouchmove="{{gesture.onTouchMove}}" catchtouchend="{{gesture.onTouchEnd}}" catchtouchcancel="{{gesture.onTouchEnd}}">
       <view class="{{ classes.grabberBar }}" />
     </view>
     <view class="{{ classes.container }}" data-scope="drawer" data-part="container">
@@ -12,21 +12,24 @@
         <view class="{{ classes.headerContent }}">
           <slot name="header" />
         </view>
-        <view wx:if="{{resolvedClose || slots.close}}" class="{{ classes.closeTrigger }}" data-scope="drawer" data-part="close-trigger">
+        <view wx:if="{{useSimpleClose || resolvedClose || slots.close}}" class="{{ classes.closeTrigger }}" data-scope="drawer" data-part="close-trigger">
           <view wx:if="{{slots.close}}" class="{{ classes.closeButton }}" aria-role="button" aria-label="Close" catchtap="handleCloseTap">
             <slot name="close" />
+          </view>
+          <view wx:elif="{{useSimpleClose}}" class="{{ classes.closeButton }}" aria-role="button" aria-label="Close" catchtap="handleCloseTap">
+            <c-icon name="close" className="{{ classes.closeIcon }}" />
           </view>
           <c-button wx:elif="{{resolvedClose}}" icon="{{resolvedClose.icon || ''}}" leadingIcon="{{resolvedClose.leadingIcon || ''}}" trailingIcon="{{resolvedClose.trailingIcon || ''}}" label="{{resolvedClose.label || ''}}" loading="{{resolvedClose.loading || false}}" loadingIcon="{{resolvedClose.loadingIcon || 'loading'}}" color="{{resolvedClose.color}}" variant="{{resolvedClose.variant}}" size="{{resolvedClose.size}}" disabled="{{resolvedClose.disabled || false}}" ui="{{resolvedClose.ui}}" className="{{resolvedClose.className}}" aria-label="Close" catch:tap="handleCloseTap" />
         </view>
       </view>
-      <scroll-view scroll-y="{{scrollY}}" scroll-x="{{false}}" class="{{ classes.body }}" enhanced="{{enhanced}}" bounces="{{bounces}}" show-scrollbar="{{showScrollbar}}">
+      <scroll-view scroll-y="{{scrollY}}" scroll-x="{{false}}" class="{{ classes.body }}" enhanced="{{scrollY && enhanced}}" bounces="{{bounces}}" show-scrollbar="{{showScrollbar}}">
         <slot />
       </scroll-view>
       <view wx:if="{{slots.footer}}" class="{{ classes.footer }}" catchtouchmove="{{gesture.preventTouchMove}}">
         <slot name="footer" />
       </view>
     </view>
-    <view wx:if="{{placement === 'top' || placement === 'left'}}" class="{{ classes.grabber }}" data-scope="drawer" data-part="grabber" data-placement="{{placement}}" data-dismissible="{{dismissible}}" data-threshold="{{threshold}}" data-duration="{{duration}}" data-content-id="{{drawer.contentProps.id}}" data-backdrop-id="{{drawer.backdropProps.id}}" data-should-scale="{{shouldScaleBackground}}" data-scale-factor="{{scaleFactor}}" catchtouchstart="{{gesture.onTouchStart}}" catchtouchmove="{{gesture.onTouchMove}}" catchtouchend="{{gesture.onTouchEnd}}" catchtouchcancel="{{gesture.onTouchEnd}}">
+    <view wx:if="{{placement === 'top' || placement === 'left'}}" class="{{ classes.grabber }}" data-scope="drawer" data-part="grabber" data-placement="{{placement}}" data-dismissible="{{dismissible}}" data-threshold="{{threshold}}" data-duration="{{duration}}" data-content-id="{{drawer.contentId}}" data-backdrop-id="{{drawer.backdropId}}" data-should-scale="{{shouldScaleBackground}}" data-scale-factor="{{scaleFactor}}" catchtouchstart="{{gesture.onTouchStart}}" catchtouchmove="{{gesture.onTouchMove}}" catchtouchend="{{gesture.onTouchEnd}}" catchtouchcancel="{{gesture.onTouchEnd}}">
       <view class="{{ classes.grabberBar }}" />
     </view>
   </view>

@@ -103,10 +103,14 @@ export type DrawerEvent =
       data?: { passed: boolean; offset?: number | undefined } | undefined;
     }
   | { type: "ANIMATION_END" }
-  | { type: "KEYBOARD_CHANGE"; height: number };
+  | { type: "KEYBOARD_CHANGE"; height: number }
+  | { type: "STACK_CHANGE"; isTopmost: boolean };
 
 export interface DrawerContext {
   keyboardHeight: number;
+  isTopmost: boolean;
+  hasUnderlying: boolean;
+  animateBackdrop: boolean;
 }
 
 export interface DrawerComputed {
@@ -125,7 +129,8 @@ export type DrawerAction =
   | "invokeOnDrag"
   | "invokeOnDragEnd"
   | "setKeyboardHeight"
-  | "resetKeyboardHeight";
+  | "resetKeyboardHeight"
+  | "setStackPosition";
 
 export type DrawerGuard =
   | "closeOnBackdropClick"
@@ -161,6 +166,19 @@ export interface DrawerApi {
   keyboardHeight: number;
   /** Whether the virtual keyboard is currently open */
   keyboardOpen: boolean;
+  /** Whether this drawer is the topmost active drawer in the stack */
+  isTopmost: boolean;
+  /** Whether this drawer is open underneath another active drawer */
+  behind: boolean;
+  /** Whether this drawer should render its backdrop element */
+  showBackdrop: boolean;
+  /** Whether the backdrop should play its initial fade-in animation */
+  animateBackdrop: boolean;
+  /** Flat WXML identifiers & style (keeps setData compact when *Props objects are omitted) */
+  rootId: string;
+  backdropId: string;
+  contentId: string;
+  rootStyle: string;
   /** Open or close the drawer */
   setOpen(open: boolean): void;
   /** Open the drawer */

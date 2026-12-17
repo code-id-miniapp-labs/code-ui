@@ -142,10 +142,22 @@ Component(
         if (!this.data.scaled) {
           return "";
         }
+        const m: AppMetrics = appMetricsSignal();
         const factor = this.data.hostScaleFactor || this.data.scaleFactor;
-        const winWidth = appMetricsSignal().windowWidth || 375;
+        const winWidth = m.windowWidth || 375;
         const topGap = Math.max(8, Math.round(((1 - factor) / 2) * winWidth));
-        const transformValue = `translate3d(0, calc(var(--cui-top-offset) + ${topGap}px), 0) scale3d(${factor}, ${factor}, 1)`;
+        const layout = resolveAppLayout({
+          safeArea: this.data.safeArea,
+          metrics: m,
+          topBarHeight: this.data.topBarHeight,
+          bottomBarHeight: this.data.bottomBarHeight,
+          detectedTopBarHeight: this.data.detectedTopBarHeight,
+          detectedBottomBarHeight: this.data.detectedBottomBarHeight,
+          topInset: this.data.topInset,
+          bottomInset: this.data.bottomInset,
+        });
+        const yOffset = Math.round((layout.topOffset + topGap) * 100) / 100;
+        const transformValue = `translate3d(0, ${yOffset}px, 0) scale3d(${factor}, ${factor}, 1)`;
         return `-webkit-transform: ${transformValue}; transform: ${transformValue};`;
       },
 

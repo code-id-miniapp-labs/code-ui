@@ -28,7 +28,7 @@ const drawerBehavior = createMachineBehavior({
   key: "drawer",
   deferred: true,
   shouldStart: (props) => Boolean(props.open || props.defaultOpen),
-  omitDataKeys: ["closeTriggerProps"],
+  omitDataKeys: ["closeTriggerProps", "rootProps", "backdropProps", "contentProps"],
   exportApi: true,
   exportApiKeys: ["open", "visible", "setOpen", "openDrawer", "closeDrawer"],
   syncProps: [
@@ -61,9 +61,16 @@ Component(
         return this.data.themeCssVars || "";
       },
 
+      useSimpleClose(): boolean {
+        const api = this.data.drawer;
+        return Boolean(api && api.state !== "closed" && this.data.close === true);
+      },
+
       resolvedClose() {
         const api = this.data.drawer;
-        if (!api || api.state === "closed") return null;
+        if (!api || api.state === "closed" || this.data.close === true) {
+          return null;
+        }
         const classes = this.data.classes as Record<string, string> | undefined;
         return resolveTriggerButtonProps<DrawerCloseProps>(
           this.data.close as boolean | DrawerCloseProps | null | undefined,
@@ -90,6 +97,8 @@ Component(
         const themeFns = drawerTheme({
           placement,
           open: isOpen,
+          animateBackdrop: Boolean(api.animateBackdrop),
+          behind: Boolean(api.behind),
           keyboardOpen: Boolean(api.keyboardOpen),
         });
 
