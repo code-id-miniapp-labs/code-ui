@@ -173,6 +173,16 @@ const COMPONENT_CATALOG: ComponentCatalogItem[] = [
     highlights: ["upload progress", "limits", "dropzone"],
   },
   {
+    id: "signature",
+    name: "Signature",
+    path: "/pages/signature/index",
+    category: "form",
+    categoryLabel: "Form",
+    desc: "Touch-driven Canvas 2D signature pad with simulated pen pressure, undo/redo, PNG/SVG export & Form validation.",
+    icon: "i-lucide-pen-tool",
+    highlights: ["canvas 2d", "undo/redo", "PNG/SVG export"],
+  },
+  {
     id: "form",
     name: "Form",
     path: "/pages/form/index",

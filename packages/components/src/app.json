@@ -39,6 +39,7 @@
     "cui-radio-group": "runtime/radio-group/index",
     "cui-select": "runtime/select/index",
     "cui-select-item": "runtime/select-item/index",
+    "cui-signature": "runtime/signature/index",
     "cui-skeleton": "runtime/skeleton/index",
     "cui-slider": "runtime/slider/index",
     "cui-stepper": "runtime/stepper/index",

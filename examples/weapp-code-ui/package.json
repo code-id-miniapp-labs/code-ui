@@ -51,6 +51,7 @@
     "@code-id-labs/qr-code": "workspace:*",
     "@code-id-labs/radio": "workspace:*",
     "@code-id-labs/radio-group": "workspace:*",
+    "@code-id-labs/signature": "workspace:*",
     "@code-id-labs/stepper": "workspace:*",
     "@code-id-labs/stepper-item": "workspace:*",
     "@code-id-labs/file-upload": "workspace:*",

@@ -190,6 +190,12 @@ declare module "virtual:cui/theme/select-item" {
   export default theme;
 }
 
+declare module "virtual:cui/theme/signature" {
+  import type { default as signatureTheme } from "@code-id-labs/core/src/theme/definitions/signature";
+  const theme: ReturnType<typeof signatureTheme>;
+  export default theme;
+}
+
 declare module "virtual:cui/theme/switch" {
   import type { default as switchTheme } from "@code-id-labs/core/src/theme/definitions/switch";
   const theme: ReturnType<typeof switchTheme>;
