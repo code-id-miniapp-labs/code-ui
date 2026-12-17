@@ -1,5 +1,15 @@
 # weapp-vite-template
 
+## 1.0.37
+
+### Patch Changes
+
+- Updated dependencies [a7321e4]
+- Updated dependencies [764ce01]
+  - @code-id-labs/components@1.9.0
+  - @code-id-labs/plugin-vite@1.9.0
+  - @code-id-labs/composables@1.9.0
+
 ## 1.0.36
 
 ### Patch Changes

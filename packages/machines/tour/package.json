@@ -1,6 +1,6 @@
 {
   "name": "@code-id-labs/tour",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "private": true,
   "description": "Guided product tour and spotlight walkthrough state machine for code-ui",
   "files": [

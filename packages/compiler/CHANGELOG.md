@@ -1,5 +1,11 @@
 # @code-id-labs/compiler
 
+## 0.3.0
+
+### Minor Changes
+
+- a7321e4: feat(signature): add `<c-signature>` Canvas 2D signature pad component with smooth quadratic Bezier rendering, velocity pressure simulation, undo/redo history, SVG path replay, PNG/JPEG/SVG export, floating in-box triggers, dark-mode ink adaptation, and `<c-form>` integration
+
 ## 0.2.0
 
 ### Minor Changes

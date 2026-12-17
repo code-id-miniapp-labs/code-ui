@@ -1,6 +1,6 @@
 {
   "name": "@code-id-labs/drawer",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "private": true,
   "description": "Drawer state machine for code-ui",
   "files": [
