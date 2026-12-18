@@ -1,6 +1,6 @@
 ---
 title: Switch
-description: A toggle switch for switching between checked and unchecked states, with support for labels, descriptions, thumb/loading icons, controlled/uncontrolled state, and form field integration.
+description: Binary toggle control with optional labels, thumb icons, loading state, and form integration.
 ---
 
 ## Overview

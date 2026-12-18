@@ -1,6 +1,6 @@
 ---
 title: ActionSheet
-description: Bottom action sheet dialog for presenting a list of selectable menu items, an optional header, and optional footer action buttons.
+description: Bottom menu sheet with selectable actions, optional header, and footer buttons.
 ---
 
 ## Overview

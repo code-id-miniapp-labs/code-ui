@@ -1,6 +1,6 @@
 ---
 title: PinInput
-description: Multi-cell PIN and one-time-code (OTP) input component supporting configurable length, character type filtering, masking, cell separators, focus management, and form field integration.
+description: Multi-cell PIN and OTP input with masking, separators, type filtering, and focus progression.
 ---
 
 ## Overview

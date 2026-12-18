@@ -1,15 +1,16 @@
 ---
 title: Drawer
-description: "Slide-over modal sheet with backdrop overlay, drag-to-dismiss grabber gesture, keyboard height awareness, and optional background scaling coordination with <c-app>."
+description: Slide-over sheet from any screen edge with swipe-to-dismiss, keyboard lift, and background scaling.
 ---
 
 ## Overview
 
-`c-drawer` is a slide-over modal sheet with a backdrop overlay, drag-to-dismiss grabber gesture, keyboard height awareness, and optional background scaling coordination with `<c-app>`.
+`c-drawer` renders a modal sheet anchored to any screen edge (`"bottom"`, `"top"`, `"left"`, or `"right"`) with a backdrop overlay, WXS grabber swipe-to-dismiss, virtual keyboard tracking, stacked drawer coordination, and optional `<c-app>` background scaling.
 
 - **Related Components**:
   - `<c-app>` — optional parent page wrapper scaled when `shouldScaleBackground` is `true`.
-  - `<c-button>` — rendered internally as the default close trigger when no custom `close` slot is provided.
+  - `<c-icon>` — rendered inside a lightweight native trigger for the default `close="{{true}}"` button.
+  - `<c-button>` — rendered when a custom `DrawerCloseProps` object is passed to `close`.
 
 ::callout{icon="i-lucide-info"}
 This component uses `className` rather than `class` for applying extra classes to the `root` slot.
@@ -221,9 +222,9 @@ Page({
 
 ### Virtual Keyboard & Form Inputs
 
-`c-drawer` listens to `wx.onKeyboardHeightChange` and applies `padding-bottom` + `--keyboard-height` on the drawer `root` container so all placements (`"bottom"`, `"top"`, `"left"`, `"right"`) stay positioned and scrollable above the virtual keyboard without conflicting with WXS grabber drag transforms.
+`c-drawer` tracks `wx.onKeyboardHeightChange` on the topmost open drawer, exposes `--keyboard-height` on `root`, and lifts bottom sheets above the virtual keyboard via WXS `translate3d` without conflicting with grabber drag gestures.
 
-When placing `<c-input>` or `<c-textarea>` inside `<c-drawer>`, set `adjust-position="{{ false }}"` on the input so native WebView page shifting does not double-offset the drawer:
+When placing `<c-input>`, `<c-textarea>`, or `<c-pin-input>` inside `<c-drawer>`, set `adjustPosition="{{false}}"` on the input so native WebView page shifting does not double-offset the drawer:
 
 ```html [index.wxml]
 <c-drawer open="{{isOpen}}" placement="bottom" bind:close="onClose">
@@ -376,7 +377,7 @@ See [Presence](/components/overlay/presence) for the complete custom-component w
 
 ### Custom Styling
 
-Use `ui` to override individual slot classes and `className` (`className`) to add classes to the `root` slot.
+Use `ui` to override individual slot classes and `className` to add classes to the `root` slot.
 
 ```html [index.wxml]
 <c-drawer
@@ -413,6 +414,10 @@ Click any transition inside the active state node to simulate the `drawer` state
 | `scaleBackground` | `string` | `"bg-black"` | Background color or utility class shown behind `<c-app>` while scaled. |
 | `close` | `boolean \| DrawerCloseProps \| null` | `true` | Controls the header close button. `false`/`null` hides it (unless the `close` slot is used); an object forwards props (`icon`, `leadingIcon`, `trailingIcon`, `label`, `loading`, `loadingIcon`, `color`, `variant`, `size`, `disabled`, `ui`, `className`) to `<c-button>`. |
 | `portal` | `boolean` | `true` | Renders the drawer overlay and sheet inside WeChat `<root-portal>` so fixed positioning stays anchored to the viewport above page content and scaling transforms. |
+| `scrollY` | `boolean` | `true` | Enables vertical scrolling on the body `<scroll-view>`. Set `false` for short non-scrollable sheets (such as OTP or confirmation drawers). |
+| `enhanced` | `boolean` | `true` | Enables `<scroll-view enhanced>` when `scrollY` is `true` so `bounces` and `showScrollbar` take effect. |
+| `bounces` | `boolean` | `false` | Controls iOS overscroll bounce inside the body `<scroll-view>`. |
+| `showScrollbar` | `boolean` | `false` | Controls scrollbar indicator visibility inside the body `<scroll-view>`. |
 | `ui` | `Record<string, string>` | `{}` | Per-slot class overrides merged with the resolved theme classes. |
 | `className` | `string` | `""` | Additional class string applied to the `root` slot. |
 
@@ -443,13 +448,13 @@ Customize the `drawer` theme globally in your config or per instance via the `ui
 
 ```ts [cui.config.ts]
 export default defineConfig({
-  ui: {
+  components: {
     drawer: {
       slots: {
-        root: "fixed inset-0 z-drawer flex overflow-hidden overscroll-contain box-border transition-[padding-bottom] duration-150 ease-out",
+        root: "fixed inset-0 z-drawer flex overflow-hidden overscroll-contain box-border",
         backdrop: "fixed inset-0 bg-black/40 transition-opacity duration-300",
         content:
-          "relative z-10 flex bg-default shadow-2xl transition-transform duration-300 ease-out box-border overflow-hidden",
+          "relative z-10 flex bg-default transition-transform duration-300 ease-out box-border overflow-hidden",
         container: "flex flex-col min-w-0 min-h-0 overflow-hidden",
         grabber:
           "flex items-center justify-center cursor-grab active:cursor-grabbing shrink-0 box-border",
@@ -459,9 +464,10 @@ export default defineConfig({
         headerContent: "flex-1 min-w-0",
         closeTrigger:
           "inline-flex items-center justify-center w-8 h-8 rounded-full text-dimmed hover:text-default hover:bg-elevated transition-colors shrink-0",
-        closeButton: "p-0 w-full h-full rounded-full text-inherit",
+        closeButton:
+          "inline-flex items-center justify-center p-0 w-full h-full rounded-full text-inherit",
         closeIcon: "w-4 h-4",
-        body: "min-h-0 w-full box-border overflow-y-auto px-4 pt-3 pb-6 text-sm text-toned overscroll-contain",
+        body: "min-h-0 w-full box-border px-4 pt-3 pb-6 text-sm text-toned overscroll-contain",
         footer:
           "flex items-center justify-end gap-2 px-4 py-3 border-t border-muted shrink-0 box-border w-full pb-[calc(var(--spacing)_*_3_+_env(safe-area-inset-bottom))]",
       },
@@ -506,12 +512,24 @@ export default defineConfig({
         },
         open: {
           true: {
-            backdrop:
-              "cui-drawer-backdrop-enter opacity-100 pointer-events-auto",
-            content: "cui-drawer-open",
+            backdrop: "opacity-100 pointer-events-auto",
           },
           false: {
             backdrop: "opacity-0 pointer-events-none",
+          },
+        },
+        animateBackdrop: {
+          true: {
+            backdrop: "cui-drawer-backdrop-enter",
+          },
+          false: {},
+        },
+        behind: {
+          true: {
+            content: "shadow-none pointer-events-none",
+          },
+          false: {
+            content: "shadow-lg",
           },
         },
         keyboardOpen: {
@@ -522,6 +540,13 @@ export default defineConfig({
         },
       },
       compoundVariants: [
+        {
+          open: true,
+          behind: false,
+          class: {
+            content: "cui-drawer-open",
+          },
+        },
         {
           placement: "bottom",
           keyboardOpen: true,
@@ -598,9 +623,11 @@ export default defineConfig({
       defaultVariants: {
         placement: "bottom",
         open: true,
+        animateBackdrop: true,
+        behind: false,
         keyboardOpen: false,
       },
-    }
-  }
-})
+    },
+  },
+});
 ```

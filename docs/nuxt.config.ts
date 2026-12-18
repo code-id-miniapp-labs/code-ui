@@ -98,11 +98,11 @@ export default defineNuxtConfig({
     domain: "https://github.com/code-id-miniapp-labs/code-ui",
     title: "Code UI",
     description:
-      "@code-ui — a Tailwind-styled WeChat MiniProgram component library.",
+      "Code UI — native WeChat MiniProgram components styled with Tailwind CSS v4.",
     full: {
       title: "Code UI - Full Documentation",
       description:
-        "This is the full documentation for Code UI (@code-ui), a Tailwind-styled WeChat MiniProgram component library.",
+        "Full documentation for Code UI (@code-id-labs/*), a native WeChat MiniProgram component library styled with Tailwind CSS v4.",
     },
     sections: [
       {

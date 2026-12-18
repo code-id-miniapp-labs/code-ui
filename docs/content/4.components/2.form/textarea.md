@@ -1,11 +1,11 @@
 ---
 title: Textarea
-description: Multi-line text input component for WeChat MiniProgram with Code UI (@code-ui) Tailwind-styled theming, optional leading/trailing icons and slots, loading state, clear button, character counter, and form-field integration.
+description: Multi-line text input with character counter, auto-height, clear action, and form integration.
 ---
 
 ## Overview
 
-`c-textarea` is a multi-line text input component for WeChat MiniProgram with Code UI (`@code-ui`) Tailwind-styled theming, optional leading and trailing icons or slots, loading indicator, clear button, character counter, and `<c-form>` / `<c-form-field>` validation integration.
+`c-textarea` wraps WeChat MiniProgram's native `<textarea>` with configurable variants, optional leading and trailing icons or slots, a loading indicator, a clear button, a character counter, and `<c-form>` / `<c-form-field>` validation integration.
 
 ## Usage
 

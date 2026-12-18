@@ -1,6 +1,6 @@
 ---
 title: Modal
-description: Dialog overlay component for WeChat MiniProgram with controlled/uncontrolled open state, backdrop overlay, close button, internal or outer scrolling, fullscreen layout, keyboard-height padding adjustment, and enter/leave transitions.
+description: Dialog overlay with backdrop dismissal, scrollable body, fullscreen mode, and keyboard handling.
 ---
 
 ## Overview

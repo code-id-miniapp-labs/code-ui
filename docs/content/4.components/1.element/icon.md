@@ -1,6 +1,6 @@
 ---
 title: Icon
-description: Renders an Iconify icon, semantic alias, or image/SVG asset path or URL, with support for named or custom sizes, theme or raw CSS colors, and spin animation.
+description: Render Iconify icons, semantic aliases, or image and SVG assets with size and color tokens.
 ---
 
 ## Overview

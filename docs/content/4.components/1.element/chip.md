@@ -1,6 +1,6 @@
 ---
 title: Chip
-description: A small badge, dot indicator, or counter overlay used to annotate anchor content (such as an icon, avatar, or button) or render inline as a standalone indicator.
+description: Corner dot or counter badge anchored to an icon, avatar, or button.
 ---
 
 ## Overview

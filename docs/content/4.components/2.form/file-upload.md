@@ -1,6 +1,6 @@
 ---
 title: FileUpload
-description: File upload component supporting a configurable dropzone or compact trigger button, native WeChat file and media selection, validation, list or grid previews, upload progress bars, file removal, and form field integration.
+description: File and media picker with dropzone or button trigger, previews, progress bars, and validation.
 ---
 
 ## Overview

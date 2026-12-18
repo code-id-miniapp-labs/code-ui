@@ -1,6 +1,6 @@
 ---
 title: Skeleton
-description: A visual placeholder component used to indicate a loading state while content is being fetched or rendered.
+description: Animated placeholder block for content loading states.
 ---
 
 ## Overview

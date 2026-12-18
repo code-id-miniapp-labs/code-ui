@@ -1,6 +1,6 @@
 ---
 title: Accordion
-description: Collapsible panel container that manages expanded/collapsed state across one or more items, supporting both data-driven (items) and declarative compound usage.
+description: Collapsible panel stack supporting single or multiple open sections.
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 ---
 title: CheckboxGroup
-description: Manages a group of checkboxes with shared controlled or uncontrolled selection state, selection bounds, layout orientation, theming, and form field integration.
+description: Manage multiple checkboxes with shared selection state, limits, and form integration.
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 ---
 title: PullDownRefresh
-description: A scrollable container for WeChat MiniProgram that supports pull-to-refresh gestures, configurable thresholds and status text, animated snap/collapse transitions, and optional custom header and loading indicator slots.
+description: Scrollable container with pull-to-refresh gesture thresholds and custom status slots.
 ---
 
 ## Overview

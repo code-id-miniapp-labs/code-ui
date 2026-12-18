@@ -1,6 +1,6 @@
 ---
 title: SwipeCell
-description: Swipeable list cell container for WeChat MiniProgram that reveals left and/or right action panels on horizontal touch drag or programmatic control.
+description: Swipeable list row revealing left or right action panels on horizontal drag.
 ---
 
 ## Overview

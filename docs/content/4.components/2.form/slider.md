@@ -1,6 +1,6 @@
 ---
 title: Slider
-description: Slider input component supporting single-value and range selection, horizontal and vertical orientations, step increments, inverted direction, track marks, and form field integration.
+description: Single-thumb or range slider with horizontal and vertical orientations, steps, and marks.
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 ---
 title: Checkbox
-description: A form-capable checkbox control supporting checked, unchecked, and indeterminate states, optional label/description text, custom indicator icons or slots, and standalone or grouped selection.
+description: Checkbox control with checked, unchecked, and indeterminate states for standalone or grouped forms.
 ---
 
 ## Overview

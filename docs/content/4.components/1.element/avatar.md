@@ -1,6 +1,6 @@
 ---
 title: Avatar
-description: Displays a circular avatar image with automatic fallback to a custom icon slot, a c-icon via the icon prop, a default slot, or computed initials/text when src is omitted or fails to load.
+description: Circular profile image with icon, initials, and text fallbacks.
 ---
 
 ## Overview

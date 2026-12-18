@@ -1,6 +1,6 @@
 ---
 title: FormField
-description: Form field layout and validation wrapper that renders an optional label, required indicator, hint, description, control container, and error or help text while integrating with a form host and child controls.
+description: Field wrapper providing labels, required indicators, hints, help text, and validation errors.
 ---
 
 ## Overview

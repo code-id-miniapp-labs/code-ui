@@ -1,6 +1,6 @@
 ---
 title: Banner
-description: Displays a fixed or inline announcement or notification banner with optional leading icon, image, badge, caption, title, description, action buttons, and dismiss or more controls.
+description: Fixed or inline announcement bar with icons, actions, and dismiss controls.
 ---
 
 ## Overview
