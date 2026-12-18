@@ -1,6 +1,6 @@
 ---
 title: Presence
-description: Mount/unmount animation component (<c-presence>) and helpers (usePresence, createPresenceBehavior) for running exit transitions before removing overlays from the tree.
+description: Presence wrapper and helpers for keeping overlays mounted until exit transitions finish.
 ---
 
 ## Overview

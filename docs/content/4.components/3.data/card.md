@@ -1,6 +1,6 @@
 ---
 title: Card
-description: A structured container component for grouping content into optional header, body, and footer sections with consistent borders, padding, and surface styling.
+description: Surface container with optional header, body, and footer slots.
 ---
 
 ## Overview

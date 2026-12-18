@@ -1,6 +1,6 @@
 ---
 title: RadioGroup
-description: Accessible single-selection radio group container supporting both data-driven rendering and declarative compound composition, with optional form-field integration.
+description: Single-choice radio group supporting data-driven items, compound children, and form integration.
 ---
 
 ## Overview

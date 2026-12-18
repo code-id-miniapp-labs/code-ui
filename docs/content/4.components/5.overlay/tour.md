@@ -5,7 +5,7 @@ description: Guided walkthrough and spotlight overlay supporting tooltip, dialog
 
 ## Overview
 
-`c-tour` renders a step-by-step walkthrough overlay for WeChat MiniProgram (WebView and Skyline).
+`c-tour` renders a step-by-step walkthrough and spotlight overlay for WeChat MiniProgram.
 
 ### Features
 

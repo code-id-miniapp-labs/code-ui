@@ -1,6 +1,6 @@
 ---
 title: Progress
-description: Accessible progress indicator (`c-progress`) for tracking task completion, file uploads, or background loading in linear or circular form, supporting determinate numeric values and indeterminate loading states.
+description: Linear or circular progress indicator for determinate and indeterminate tasks.
 ---
 
 ## Overview

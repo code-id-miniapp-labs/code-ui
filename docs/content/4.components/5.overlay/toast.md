@@ -1,6 +1,6 @@
 ---
 title: Toast
-description: Transient notification component for displaying brief feedback messages with optional icons, titles, descriptions, action buttons, a close trigger, and an animated auto-dismiss progress bar.
+description: Brief notification banner with icons, action buttons, close trigger, and auto-dismiss timer.
 ---
 
 ## Overview

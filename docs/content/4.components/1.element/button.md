@@ -1,13 +1,13 @@
 ---
 title: Button
-description: Code UI button component with Tailwind-styled theming, leading/trailing icons, loading indicator, disabled handling, and native WeChat button integration.
+description: Interactive button with variants, icons, async loading, and native MiniProgram actions.
 ---
 
 ## Overview
 
-`c-button` is a Code UI (`@code-ui`, a Tailwind-styled WeChat MiniProgram component library) button component with configurable theming (`variant`, `color`, `size`, `block`), leading and trailing icons, a loading indicator (including automatic async loading support), disabled state handling, and native WeChat `<button>` integration (`open-type`, `form-type`, hover attributes, and open-ability callbacks).
+`c-button` wraps WeChat MiniProgram's native `<button>` with configurable theming (`variant`, `color`, `size`, `block`), leading and trailing icons, manual or automatic async loading (`loadingAuto`), and forwarded native attributes (`openType`, `formType`, hover options, and open-ability callbacks).
 
-It is a standalone component and renders `c-icon` internally as the fallback for icons and the loading spinner when custom slots are not provided.
+When custom slots are not provided, it renders `c-icon` internally for icons and the loading spinner.
 
 ## Usage
 

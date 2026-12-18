@@ -1,6 +1,6 @@
 ---
 title: AvatarGroup
-description: Displays a stacked horizontal group of overlapping avatars with an optional overflow counter rendered when child avatars exceed max.
+description: Stack overlapping avatars in a horizontal row with an overflow counter.
 ---
 
 ## Overview

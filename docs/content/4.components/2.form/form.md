@@ -1,6 +1,6 @@
 ---
 title: Form
-description: Form container wrapping MiniProgram's native `<form>` element to coordinate descendant field registration, synchronous/asynchronous validation rules, error reporting, dirty/touched tracking, and submit/reset lifecycles.
+description: Form container coordinating field registration, sync and async validation, errors, and submit lifecycles.
 ---
 
 ## Overview

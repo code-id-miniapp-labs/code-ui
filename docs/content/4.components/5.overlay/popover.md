@@ -1,6 +1,6 @@
 ---
 title: Popover
-description: Anchored floating menu / popover surface positioned relative to a trigger element, with collision handling, optional directional arrow, optional <root-portal> rendering, backdrop dismissal, and enter/exit visibility transitions.
+description: Floating surface anchored to a trigger with collision flipping, arrow, and portal support.
 ---
 
 ## Overview

@@ -1,11 +1,11 @@
 ---
 title: Code UI
-description: The intuitive Tailwind CSS v4 component library for WeChat MiniProgram.
+description: Native WeChat MiniProgram components styled with Tailwind CSS v4.
 ---
 
 ::u-page-hero{class="dark:bg-gradient-to-b from-neutral-900 to-neutral-950"}
 ---
-description: Build accessible WeChat MiniProgram interfaces with Tailwind CSS v4, finite state machines, and compile-time WXML optimization.
+description: Native WXML components styled with Tailwind CSS v4, backed by TypeScript state machines and build-time Vite plugins.
 ui:
   container: py-24 sm:py-32 lg:py-36
   wrapper: max-w-4xl mx-auto
@@ -29,7 +29,7 @@ links:
 #headline
   :::u-button
   ---
-  label: 45+ MiniProgram Components
+  label: 42 Components
   color: neutral
   variant: outline
   size: xs
@@ -40,34 +40,34 @@ links:
   :::
 
 #title
-The Intuitive [MiniProgram]{.text-primary .font-lexend} UI Library
+UI Components for [MiniProgram]{.text-primary .font-lexend}
 ::
 
 ::u-page-section{class="border-t border-default dark:bg-neutral-950"}
 ---
-title: Built for WeChat MiniProgram
-description: Designed around native WXML, style isolation, and MiniProgram bundle limits from day one.
+title: How it works
+description: Native WXML components with build-time CSS generation, slot detection, and scoped state machines.
 ui:
   description: max-w-2xl mx-auto
 features:
   - icon: i-lucide-blocks
-    title: 45+ Components
-    description: Buttons, forms, overlays, navigation, calendars, and Canvas 2D signatures ready to use.
+    title: 42 Components
+    description: Elements, forms, overlays, navigation, data display, and feedback components for MiniProgram.
   - icon: i-lucide-cpu
-    title: Finite State Machines
-    description: Interactive logic lives in pure TypeScript machines with batched setData updates.
+    title: State Machines
+    description: Interactive components keep state logic in TypeScript machines with batched setData diffs.
   - icon: i-lucide-palette
     title: Tailwind CSS v4
-    description: Semantic design tokens, slot-level variants, and automatic light and dark modes.
+    description: Semantic color tokens, slot-level variants, and light or dark mode via CSS variables.
   - icon: i-lucide-zap
-    title: Auto-Imported
-    description: Scans WXML at build time to inject usingComponents and prune unused styles.
+    title: Auto-Import
+    description: Scans WXML templates at build time to populate usingComponents and strip unused CSS.
   - icon: i-lucide-sliders-horizontal
-    title: Compile-Time Slots
-    description: Detects named slots statically so components switch cleanly between props and slot content.
+    title: Slot Detection
+    description: Checks which named slots are passed at compile time so prop fallbacks work in WXML.
   - icon: i-lucide-code-2
-    title: Native Runtime
-    description: Runs directly on WXML, WXSS, and TypeScript with no Vue or React overhead.
+    title: Native WXML
+    description: Runs directly on MiniProgram WXML, WXSS, and TypeScript with no frontend framework layer.
 ---
 ::
 
@@ -75,17 +75,17 @@ features:
 ---
 orientation: horizontal
 headline: Theming
-title: Design system ready
-description: Define semantic palettes, defaults, and slot overrides once in your config, or customize any slot per instance.
+title: Global tokens, per-slot overrides
+description: Set color palettes, default variants, and slot classes once in cui.config.ts, or override individual slots on any instance.
 features:
   - icon: i-lucide-swatch-book
-    title: Semantic color tokens
-    description: Configure primary, neutral, and status palettes with CSS variables that inherit across root-portal overlays.
+    title: Semantic palettes
+    description: Map primary, neutral, and status roles to Tailwind palettes or hex values that inherit into root-portal overlays.
   - icon: i-lucide-layers
-    title: Slot-level overrides
-    description: Customize any internal part globally in cui.config.ts or locally with the ui prop.
+    title: Slot transforms
+    description: Override slot classes directly or transform defaults with a function in cui.config.ts or the ui prop.
 links:
-  - label: Learn about theming
+  - label: Theming guide
     to: /theme/theming
     color: neutral
     variant: subtle
@@ -123,18 +123,18 @@ export default defineConfig({
 ---
 orientation: horizontal
 reverse: true
-headline: Developer Experience
-title: Native WXML, less boilerplate
-description: Write templates with typed camelCase props while the Vite plugin handles imports, slot detection, and theme compilation.
+headline: Templates
+title: Direct WXML authoring
+description: Use components in WXML while the Vite plugin handles registration, slot flags, and CSS injection.
 features:
-  - icon: i-lucide-file-code
-    title: Zero manual registration
-    description: Skip maintaining usingComponents maps in every page and component JSON file.
   - icon: i-lucide-check-square
-    title: Unified form controls
-    description: Validation, size inheritance, disabled state, and async loading work across every field.
+    title: Form coordination
+    description: Validation rules, error states, inherited sizes, and async submit loading work across form controls.
+  - icon: i-lucide-terminal
+    title: Typed composables
+    description: Control toasts, color mode, tours, presence transitions, and child component refs from TypeScript.
 links:
-  - label: Explore components
+  - label: Browse components
     to: /components/element/button
     color: neutral
     variant: subtle
@@ -172,15 +172,15 @@ ui:
 ---
   :::u-page-c-t-a
   ---
-  title: Start building with Code UI
-  description: Scaffold a new MiniProgram with our CLI or add Code UI to your existing weapp-vite project.
+  title: Get started with Code UI
+  description: Create a new project with @code-id-labs/cli or add the Vite plugin to an existing weapp-vite setup.
   variant: subtle
   class: dark:bg-neutral-950
   links:
-    - label: Get started
+    - label: Installation
       to: /getting-started/installation
       trailingIcon: i-lucide-arrow-right
-    - label: Browse components
+    - label: Components
       to: /components/element/button
       color: neutral
       variant: outline

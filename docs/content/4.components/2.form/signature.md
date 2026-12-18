@@ -1,6 +1,6 @@
 ---
 title: Signature
-description: Touch-driven Canvas 2D signature pad supporting smooth quadratic Bezier ink, velocity-based pressure simulation, undo/redo history, SVG path replay, PNG/JPEG/SVG export, and form field integration.
+description: Canvas 2D signature pad with smooth strokes, undo/redo history, and PNG, JPEG, or SVG export.
 ---
 
 ## Overview

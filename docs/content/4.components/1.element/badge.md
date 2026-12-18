@@ -1,6 +1,6 @@
 ---
 title: Badge
-description: A compact visual indicator used to display status, counts, tags, or short labels, optionally accompanied by leading and trailing slot content.
+description: Compact label for status indicators, tags, and counts.
 ---
 
 ## Overview

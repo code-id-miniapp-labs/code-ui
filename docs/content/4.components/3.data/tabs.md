@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: Tabbed navigation container that coordinates a tab list and tab panels, supporting horizontal scrollable and vertical layouts, pill and link visual variants, and both data-driven and declarative compound usage.
+description: Horizontal or vertical tabbed navigation with pill and link variants.
 ---
 
 ## Overview

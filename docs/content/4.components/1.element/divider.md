@@ -1,6 +1,6 @@
 ---
 title: Divider
-description: A separator component used to visually divide sections or content horizontally or vertically, with optional text, icons, or custom slot content.
+description: Horizontal or vertical rule with optional label, icon, or custom slot.
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 ---
 title: Input
-description: Styled, accessible single-line text input component wrapping the WeChat MiniProgram native <input>, with controlled/uncontrolled value support, clear button, loading indicator, leading/trailing icons or slots, and form field integration.
+description: Single-line text input with icons, clear button, loading state, and form validation.
 ---
 
 ## Overview

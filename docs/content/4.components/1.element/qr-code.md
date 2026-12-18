@@ -1,6 +1,6 @@
 ---
 title: QrCode
-description: Renders a QR code as an SVG data URL from a string or URL payload with configurable error correction, quiet zone border, encoding options, theme sizing/colors, and an optional centered overlay.
+description: Render a scannable SVG QR code with configurable error correction, colors, and center overlay.
 ---
 
 ## Overview
